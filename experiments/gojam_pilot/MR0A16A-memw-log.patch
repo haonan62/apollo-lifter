@@ -1,0 +1,10 @@
+--- a/components/MR0A16A.v	2026-11-09 16:03:13
++++ b/components/MR0A16A.v	2026-11-09 16:17:23
+@@ -126,6 +126,7 @@
+     always @(E_n or W_n or G_n) begin
+         if (!E_n && G_n && !W_n) begin
+             ram[addr] = write_word;
++            $display("MEMW t=%0t addr=%0o data=%06o", $time, addr, write_word);
+         end else if (!E_n && !G_n && !W_n) begin
+             $display("ERROR: Write and read on MRAM");
+             $finish;
