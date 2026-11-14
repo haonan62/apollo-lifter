@@ -1,0 +1,104 @@
+"""Command line: agclift asm | diff | lift | restart."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from collections import Counter
+
+
+def _main_path(p: str) -> str:
+    return os.path.join(p, "MAIN.agc") if os.path.isdir(p) else p
+
+
+def cmd_asm(args) -> int:
+    from .asm.assembler import assemble
+    a = assemble(_main_path(args.source))
+    for d in a.diags:
+        if d.level == "fatal" or args.verbose:
+            print(d, file=sys.stderr)
+    print(f"{len(a.rope)} words, {a.fatal_count()} fatal errors, {a.passes_run} passes")
+    if args.out:
+        with open(args.out, "w") as f:
+            img = a.image()
+            for b, bank in enumerate(img):
+                f.write(f"BANK={b:o}\n")
+                for i in range(0, len(bank), 8):
+                    f.write(" ".join("@    " if w is None else f"{w:05o}" for w in bank[i:i + 8]) + "\n")
+        print(f"wrote {args.out}")
+    return 1 if a.fatal_count() else 0
+
+
+def cmd_diff(args) -> int:
+    from .asm import rope
+    from .asm.assembler import assemble
+    a = assemble(_main_path(args.source))
+    ref = rope.load_verilog(args.ref) if args.ref.endswith(".v") else rope.load_binsource(args.ref)
+    diffs = list(rope.diff(a.image(), ref))
+    banks = Counter(b for b, *_ in diffs)
+    print(f"{len(diffs)} differing words")
+    shown = set()
+    for b, o, ours, theirs in diffs:
+        if b in shown and not args.all:
+            continue
+        shown.add(b)
+        w = a.rope.get((b, o))
+        src = w.line.where if w and w.line else "-"
+        print(f"bank {b:02o}: {banks[b]} diffs; first at {rope.fmt_addr(b, o)} ours {ours:05o} ref {theirs:05o}  {src}")
+    return 1 if diffs else 0
+
+
+def cmd_lift(args) -> int:
+    from .lift.cfg import CFG
+    from .lift.program import Program
+    prog = Program.from_source(_main_path(args.source), os.path.basename(os.path.normpath(args.source)))
+    cfg = CFG(prog)
+    print(json.dumps(cfg.stats(), indent=1))
+    return 0
+
+
+def cmd_restart(args) -> int:
+    from .lift.program import Program
+    from .restart import report
+    from .restart.rules import analyze
+    name = os.path.basename(os.path.normpath(args.source))
+    prog = Program.from_source(_main_path(args.source), name)
+    an = analyze(prog)
+    os.makedirs(args.out, exist_ok=True)
+    md = os.path.join(args.out, f"{name.lower()}_restart.md")
+    js = os.path.join(args.out, f"{name.lower()}_restart.json")
+    report.write(an, md, js)
+    c = Counter(x.code for x in an.findings)
+    print(f"{len(an.sites)} phase-change sites; findings: {dict(c)}")
+    print(f"wrote {md} and {js}")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="agclift", description=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("asm", help="assemble a program (directory with MAIN.agc, or a .agc file)")
+    p.add_argument("source")
+    p.add_argument("-o", "--out", help="write the rope as a .binsource-style listing")
+    p.add_argument("-v", "--verbose", action="store_true")
+    p.set_defaults(fn=cmd_asm)
+    p = sub.add_parser("diff", help="assemble and compare with a reference rope (.binsource or .v)")
+    p.add_argument("source")
+    p.add_argument("ref")
+    p.add_argument("--all", action="store_true", help="show every differing word")
+    p.set_defaults(fn=cmd_diff)
+    p = sub.add_parser("lift", help="build the CFG and print statistics")
+    p.add_argument("source")
+    p.set_defaults(fn=cmd_lift)
+    p = sub.add_parser("restart", help="run the restart-safety analysis and write reports")
+    p.add_argument("source")
+    p.add_argument("-o", "--out", default="reports")
+    p.set_defaults(fn=cmd_restart)
+    args = ap.parse_args(argv)
+    return args.fn(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

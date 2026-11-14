@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agclift"
+version = "0.1.0"
+description = "Lift Apollo Guidance Computer code into an analysable IR (restart-safety focus)"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+smt = ["z3-solver"]
+
+[project.scripts]
+agclift = "agclift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: needs third_party/ (run scripts/fetch_sources.sh) and assembles whole programs"]

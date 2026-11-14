@@ -1,0 +1,77 @@
+import os
+
+import pytest
+
+from agclift.restart.phases import decode_param
+from agclift.lift.conventions import phaschng_inline
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LUM = os.path.join(ROOT, "third_party", "virtualagc", "Luminary099", "MAIN.agc")
+
+
+def test_decode_param_types():
+    a = decode_param(0o00214)          # P51-P53: phase 4.21
+    assert (a.type, a.group, a.phase, a.stored) == ("A", 4, 0o21, 0o21)
+    c = decode_param(0o04026)          # type C job in group 6, old priority, return address
+    assert (c.type, c.group, c.kind, c.d, c.a, c.stored) == ("C", 6, "job", False, False, 0o402)
+    c2 = decode_param(0o47014)         # T and L bits, D and A set
+    assert (c2.type, c2.t, c2.l, c2.d, c2.a) == ("C", True, False, True, True)
+    assert phaschng_inline(0o47014) == 4
+    assert phaschng_inline(0o00014) == 1
+
+
+@pytest.fixture(scope="module")
+def analysis():
+    if not os.path.exists(LUM):
+        pytest.skip("run scripts/fetch_sources.sh first")
+    from agclift.lift.program import Program
+    from agclift.restart.rules import analyze
+    return analyze(Program.from_source(LUM, "Luminary099"))
+
+
+@pytest.mark.slow
+def test_site_statistics(analysis):
+    F = analysis.facts
+    assert F["updates"] == 140
+    assert F["by_type"] == {"C": 86, "A": 51, "B": 3}
+    assert F["type_c_kinds"] == {"job": 82, "task": 4}
+    assert F["by_group"] == {1: 2, 2: 37, 3: 9, 4: 71, 5: 9, 6: 12}
+    assert F["t_bit_updates"] == 13
+
+
+@pytest.mark.slow
+def test_emulated_phaschng_matches_spec(analysis):
+    F = analysis.facts
+    assert F["stored_formula_confirmed"] == 140
+    # every single-group PHASCHNG writes PHASE first and -PHASE last
+    assert F["write_order_confirmed"] + sum(
+        1 for x in analysis.findings if x.code == "R0b-tbase-after-commit") >= 140
+
+
+@pytest.mark.slow
+def test_longbase_sites(analysis):
+    where = analysis.facts["longbase_updates"]
+    assert any(w.startswith("BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:") for w in where)
+    assert any(w.startswith("INTEGRATION_INITIALIZATION.agc:") for w in where)
+    assert len(where) == 2
+
+
+@pytest.mark.slow
+def test_restart_tables_consistent(analysis):
+    assert not [x for x in analysis.findings if x.code in ("R1-bbcon", "R1-not-code", "R1-kind", "R1-empty")]
+
+
+@pytest.mark.slow
+def test_restarts_minus_zero_dispatch_selects_job(analysis):
+    # A type C job site relaunches through NOVAC/FINDVAC: the kind dispatch
+    # computes 2 - 2 = -0 and CCS takes the job branch.
+    from agclift.restart.relaunch import run_restarts
+    prog = analysis.prog
+    site = next(s for s in analysis.sites if s.updates[-1].param.type == "C"
+                and s.updates[-1].param.kind == "job")
+    run = analysis.runs[analysis.sites.index(site)]
+    u = site.updates[-1]
+    rr = run_restarts(prog, u.param.group, u.param.stored, run.state)
+    assert rr.error is None
+    assert [a.service for a in rr.actions] in (["NOVAC"], ["FINDVAC"])
+    assert rr.actions[0].target == site.ret
