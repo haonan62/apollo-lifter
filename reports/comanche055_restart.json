@@ -169,6 +169,118 @@
   "r2": {
    "sites_with_candidates": 82,
    "candidate_words": 2738
+  },
+  "r4": {
+   "cleared_by_startsb2": [
+    "1142",
+    "1143",
+    "1144",
+    "ASTNFLAG",
+    "ATTCADR",
+    "CADRSTOR",
+    "CLPASS",
+    "DELAYLOC",
+    "DSPCNT",
+    "DSPLIST",
+    "DSPLOCK",
+    "EXTVBACT",
+    "FLAGWRD4",
+    "IMUCADR",
+    "LGYRO",
+    "MARKSTAT",
+    "MONSAVE",
+    "MONSAVE1",
+    "NOUNREG",
+    "OPTCADR",
+    "R1SAVE",
+    "RADCADR",
+    "REQRET",
+    "VERBREG"
+   ],
+   "locks": {
+    "IMUCADR": {
+     "writers": 1,
+     "redone": 1,
+     "dropped": 0,
+     "no_active_group": 0
+    },
+    "OPTCADR": {
+     "writers": 1,
+     "redone": 1,
+     "dropped": 0,
+     "no_active_group": 0
+    },
+    "RADCADR": {
+     "writers": 0,
+     "redone": 0,
+     "dropped": 0,
+     "no_active_group": 0
+    },
+    "ATTCADR": {
+     "writers": 2,
+     "redone": 2,
+     "dropped": 0,
+     "no_active_group": 0
+    },
+    "LGYRO": {
+     "writers": 4,
+     "redone": 4,
+     "dropped": 0,
+     "no_active_group": 0
+    },
+    "DSPLOCK": {
+     "writers": 6,
+     "redone": 5,
+     "dropped": 0,
+     "no_active_group": 1
+    },
+    "MARKSTAT": {
+     "writers": 10,
+     "redone": 9,
+     "dropped": 0,
+     "no_active_group": 1
+    },
+    "EXTVBACT": {
+     "writers": 7,
+     "redone": 6,
+     "dropped": 0,
+     "no_active_group": 1
+    }
+   },
+   "channels_after": {
+    "11": "77603",
+    "12": "77777",
+    "13": "74777",
+    "14": "77777"
+   }
+  },
+  "r5": {
+   "longbase_sites_checked": 2
+  },
+  "r6": {
+   "delays_checked": 82,
+   "delays_computed_at_run_time": 12
+  },
+  "r7": {
+   "phase_state_from": [
+    "P76.agc:136",
+    "ORBITAL_INTEGRATION.agc:741"
+   ],
+   "hardware": {
+    "reference": "ENDRSTRT; relaunches [NOVAC ENDSTATE +14, NOVAC INTOTHIS +18, NOVAC DSPMMJB]",
+    "injection_points": 843,
+    "same_outcome": 843
+   },
+   "abort": null
+  },
+  "r8": {
+   "on": 1,
+   "flag_first": 1
+  },
+  "r9": {
+   "phaschng_writes_nonnegative": 167,
+   "direct_writers_checked": 12,
+   "direct_writers_unresolved": 7
   }
  },
  "findings": [
@@ -6056,6 +6168,98 @@
      "UPSVFLAG"
     ]
    }
+  },
+  {
+   "rule": "R4",
+   "code": "R4-gyro",
+   "severity": "info",
+   "where": null,
+   "loc": null,
+   "label": null,
+   "message": "STARTSB2 clears ATTCADR, DSPLOCK, EXTVBACT, IMUCADR, LGYRO, MARKSTAT, OPTCADR, RADCADR but keeps channel 14 bits 77777 (bit 6 = gyro enable): after a restart LGYRO says the gyros are free while gyro enable is still on",
+   "detail": {
+    "ch14_after": 32767
+   }
+  },
+  {
+   "rule": "R6",
+   "code": "R6-not-checked",
+   "severity": "info",
+   "where": null,
+   "loc": null,
+   "label": null,
+   "message": "how long a T-bit phase stays active (TIME1 wraps after 163.84 s) needs timing and is not checked",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "FRESH_START_AND_RESTART.agc:970",
+   "loc": "04,2173",
+   "label": "POOH +10",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "P40-P47.agc:575",
+   "loc": "24,2675",
+   "label": "DOTVCON +11",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "UPDATE_PROGRAM.agc:387",
+   "loc": "27,3572",
+   "label": "TIMEDIDL +9",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "P11.agc:176",
+   "loc": "34,2012",
+   "label": "P11 +8",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "P11.agc:189",
+   "loc": "34,2025",
+   "label": "REP11A-1",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "SERVICER207.agc:276",
+   "loc": "37,2750",
+   "label": "PIPSDONE +3",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "SERVICER207.agc:340",
+   "loc": "37,3032",
+   "label": "NOSAVPIP +12",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
   }
  ]
 }

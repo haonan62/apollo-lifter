@@ -184,6 +184,127 @@
   "r2": {
    "sites_with_candidates": 77,
    "candidate_words": 3216
+  },
+  "r4": {
+   "cleared_by_startsb2": [
+    "1327",
+    "1330",
+    "ASTNFLAG",
+    "ATTCADR",
+    "CADRSTOR",
+    "CLPASS",
+    "DELAYLOC",
+    "DSPCNT",
+    "DSPLIST",
+    "DSPLOCK",
+    "EXTVBACT",
+    "FLAGWRD4",
+    "IMUCADR",
+    "LGYRO",
+    "MARKSTAT",
+    "MONSAVE",
+    "MONSAVE1",
+    "NOUNREG",
+    "OPTCADR",
+    "R1SAVE",
+    "RADCADR",
+    "REQRET",
+    "VERBREG"
+   ],
+   "locks": {
+    "IMUCADR": {
+     "writers": 1,
+     "redone": 1,
+     "dropped": 0,
+     "no_active_group": 0
+    },
+    "OPTCADR": {
+     "writers": 0,
+     "redone": 0,
+     "dropped": 0,
+     "no_active_group": 0
+    },
+    "RADCADR": {
+     "writers": 2,
+     "redone": 2,
+     "dropped": 0,
+     "no_active_group": 0
+    },
+    "ATTCADR": {
+     "writers": 2,
+     "redone": 2,
+     "dropped": 0,
+     "no_active_group": 0
+    },
+    "LGYRO": {
+     "writers": 4,
+     "redone": 0,
+     "dropped": 4,
+     "no_active_group": 0
+    },
+    "DSPLOCK": {
+     "writers": 6,
+     "redone": 5,
+     "dropped": 0,
+     "no_active_group": 1
+    },
+    "MARKSTAT": {
+     "writers": 12,
+     "redone": 5,
+     "dropped": 2,
+     "no_active_group": 5
+    },
+    "EXTVBACT": {
+     "writers": 6,
+     "redone": 6,
+     "dropped": 0,
+     "no_active_group": 0
+    }
+   },
+   "channels_after": {
+    "11": "30001",
+    "12": "27470",
+    "13": "74160",
+    "14": "00040"
+   }
+  },
+  "r5": {
+   "longbase_sites_checked": 2
+  },
+  "r6": {
+   "delays_checked": 58,
+   "delays_computed_at_run_time": 10
+  },
+  "r7": {
+   "phase_state_from": [
+    "P76.agc:136",
+    "INTEGRATION_INITIALIZATION.agc:1107"
+   ],
+   "hardware": {
+    "reference": "ENDRSTRT; relaunches [NOVAC GRP2PC +4, NOVAC INTOTHIS +16, NOVAC DSPMMJB]",
+    "injection_points": 502,
+    "same_outcome": 502
+   },
+   "abort": {
+    "from": "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3181",
+    "reference": "GOTOPOOH; relaunches [NOVAC DSPMMJB]",
+    "injection_points": 503,
+    "outcomes": {
+     "abort lost": 27,
+     "abort resumes via GOPOODOO, which ends at GOTOPOOH": 82,
+     "same": 394
+    }
+   }
+  },
+  "r8": {
+   "on": 2,
+   "flag_first": 4,
+   "off": 2
+  },
+  "r9": {
+   "phaschng_writes_nonnegative": 140,
+   "direct_writers_checked": 22,
+   "direct_writers_unresolved": 12
   }
  },
  "findings": [
@@ -6532,6 +6653,232 @@
      "DAPBOOLS"
     ]
    }
+  },
+  {
+   "rule": "R4",
+   "code": "R4-gyro",
+   "severity": "info",
+   "where": null,
+   "loc": null,
+   "label": null,
+   "message": "STARTSB2 clears ATTCADR, DSPLOCK, EXTVBACT, IMUCADR, LGYRO, MARKSTAT, OPTCADR, RADCADR but keeps channel 14 bits 00040 (bit 6 = gyro enable): after a restart LGYRO says the gyros are free while gyro enable is still on",
+   "detail": {
+    "ch14_after": 32
+   }
+  },
+  {
+   "rule": "R4",
+   "code": "R4-dropped",
+   "severity": "info",
+   "where": "IMU_MODE_SWITCHING_ROUTINES.agc:454",
+   "loc": "07,3342",
+   "label": "GWAKE2 +6",
+   "message": "LGYRO is written here; a restart clears it and no active group's restart point writes it again",
+   "detail": {
+    "lock": "LGYRO"
+   }
+  },
+  {
+   "rule": "R4",
+   "code": "R4-dropped",
+   "severity": "info",
+   "where": "IMU_MODE_SWITCHING_ROUTINES.agc:524",
+   "loc": "07,3425",
+   "label": "STRTGYR2 +12",
+   "message": "LGYRO is written here; a restart clears it and no active group's restart point writes it again",
+   "detail": {
+    "lock": "LGYRO"
+   }
+  },
+  {
+   "rule": "R4",
+   "code": "R4-dropped",
+   "severity": "info",
+   "where": "IMU_MODE_SWITCHING_ROUTINES.agc:531",
+   "loc": "07,3432",
+   "label": "NORESET +2",
+   "message": "LGYRO is written here; a restart clears it and no active group's restart point writes it again",
+   "detail": {
+    "lock": "LGYRO"
+   }
+  },
+  {
+   "rule": "R4",
+   "code": "R4-dropped",
+   "severity": "info",
+   "where": "IMU_MODE_SWITCHING_ROUTINES.agc:538",
+   "loc": "07,3440",
+   "label": "GSELECT +5",
+   "message": "LGYRO is written here; a restart clears it and no active group's restart point writes it again",
+   "detail": {
+    "lock": "LGYRO"
+   }
+  },
+  {
+   "rule": "R4",
+   "code": "R4-dropped",
+   "severity": "info",
+   "where": "AOTMARK.agc:586",
+   "loc": "07,2525",
+   "label": "SURFSTOR +4",
+   "message": "MARKSTAT is written here; a restart clears it and no active group's restart point writes it again",
+   "detail": {
+    "lock": "MARKSTAT"
+   }
+  },
+  {
+   "rule": "R4",
+   "code": "R4-dropped",
+   "severity": "info",
+   "where": "AOTMARK.agc:683",
+   "loc": "07,2644",
+   "label": "SURFEND +3",
+   "message": "MARKSTAT is written here; a restart clears it and no active group's restart point writes it again",
+   "detail": {
+    "lock": "MARKSTAT"
+   }
+  },
+  {
+   "rule": "R6",
+   "code": "R6-not-checked",
+   "severity": "info",
+   "where": null,
+   "loc": null,
+   "label": null,
+   "message": "how long a T-bit phase stays active (TIME1 wraps after 163.84 s) needs timing and is not checked",
+   "detail": {}
+  },
+  {
+   "rule": "R7",
+   "code": "R7-abort-lost",
+   "severity": "warning",
+   "where": "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3181",
+   "loc": "4227",
+   "label": "DSPABORT",
+   "message": "a restart during the first 27 instructions of POODOO (from PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3181 to ALARM_AND_ABORT.agc:165) relaunches the aborting program (ENDRSTRT; relaunches [NOVAC GRP2PC +4, NOVAC INTOTHIS +16, NOVAC DSPMMJB]) instead of finishing the abort",
+   "detail": {
+    "points": 27
+   }
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "ALARM_AND_ABORT.agc:166",
+   "loc": "5664",
+   "label": "NEG7 +4",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "FRESH_START_AND_RESTART.agc:654",
+   "loc": "6004",
+   "label": "? +3",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "FRESH_START_AND_RESTART.agc:873",
+   "loc": "04,2175",
+   "label": "POOH +10",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "UPDATE_PROGRAM.agc:392",
+   "loc": "04,3600",
+   "label": "TIMEDIDL +9",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "P70-P71.agc:143",
+   "loc": "05,3412",
+   "label": "ABRTJASK +4",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "P70-P71.agc:202",
+   "loc": "05,3467",
+   "label": "ABRTJASK +49",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "SERVICER.agc:433",
+   "loc": "27,3354",
+   "label": "SERVIDLE +27",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:319",
+   "loc": "36,2315",
+   "label": "TIG-30 +15",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:338",
+   "loc": "36,2334",
+   "label": "ULLGNOT +7",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:879",
+   "loc": "36,3115",
+   "label": "IGNITE +11",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "SERVICER.agc:140",
+   "loc": "37,3510",
+   "label": "REDO5.5 +29",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
+  },
+  {
+   "rule": "R9",
+   "code": "R9-unresolved",
+   "severity": "info",
+   "where": "SERVICER.agc:165",
+   "loc": "37,3533",
+   "label": "GNUFAZE5 +2",
+   "message": "direct DXCH into a phase pair from a computed value",
+   "detail": {}
   }
  ]
 }

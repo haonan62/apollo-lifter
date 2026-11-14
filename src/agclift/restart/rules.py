@@ -90,7 +90,7 @@ def _excluded(prog: Program) -> set[int]:
     return ex
 
 
-def analyze(prog: Program, cfg: CFG | None = None) -> Analysis:
+def analyze(prog: Program, cfg: CFG | None = None, properties: bool = True) -> Analysis:
     cfg = cfg or CFG(prog)
     sites = find_sites(cfg)
     findings: list[Finding] = []
@@ -172,7 +172,11 @@ def analyze(prog: Program, cfg: CFG | None = None) -> Analysis:
         "r3": r3,
         "r2": r2,
     }
-    return Analysis(prog, cfg, sites, runs, table_runs, site_relaunch, flow, findings, facts)
+    an = Analysis(prog, cfg, sites, runs, table_runs, site_relaunch, flow, findings, facts)
+    if properties:
+        from .properties import check_all
+        facts.update(check_all(an))
+    return an
 
 
 # ---------------------------------------------------------------------------

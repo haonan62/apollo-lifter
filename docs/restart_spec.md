@@ -159,6 +159,21 @@ asynchronous sources may also zero the word being accessed.
 | **R8** I/O re-issued | Windows where `ENGONBIT` and the engine channel disagree. |
 | **R9** no negative phases | Every writer stores a non-negative `PHASEg`. |
 
+## 8a. Status of each property (agclift, Luminary 099)
+
+| ID | Checked by | Result |
+|---|---|---|
+| R0 | emulated PHASCHNG + phase dataflow | 25 cross-bank PHSNAME tears; 5 `2PHSCHNG` TBASE-after-commit windows |
+| R1 | table decode + emulated RESTARTS | all entries consistent |
+| R2 | must-write dataflow (first cut) | 77 candidate sites |
+| R3 | phase dataflow + reachability | 51 unprotected, 36 possibly duplicated (candidates) |
+| R4 | emulated STARTSB2 | locks cleared; CH14 keeps only gyro enable (bit 6); LGYRO never re-taken by a restart point |
+| R5 | phase dataflow | no conflict found |
+| R6 | constant delays + relaunched tasks | all within 1..16250 cs; activity duration not checked |
+| R7 | GOJAM injected at every instruction boundary | hardware restart converges; POODOO abort lost if hit in its first 27 instructions |
+| R8 | engine-command sites | flag always updated first |
+| R9 | emulated writes + direct writers | no negative or inconsistent pairs (12 computed writers unchecked) |
+
 ## 9. Site statistics (Luminary 099)
 
 140 `PHASCHNG`/`2PHSCHNG` call sites: 86 type C (82 jobs, 4 tasks), 51 type A,

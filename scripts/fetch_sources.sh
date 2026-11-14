@@ -13,7 +13,7 @@ if [ ! -d "$TP/virtualagc/.git" ]; then
 fi
 cd "$TP/virtualagc"
 git sparse-checkout init --cone
-git sparse-checkout set Luminary099 Comanche055 yaYUL
+git sparse-checkout set Luminary099 Luminary116 Luminary131 Luminary210 Comanche055 yaYUL
 git checkout -q "$VAGC_REV"
 if [ ! -d "$TP/agc_simulation/.git" ]; then
   git clone --filter=blob:none --no-checkout https://github.com/virtualagc/agc_simulation "$TP/agc_simulation"

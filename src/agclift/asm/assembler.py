@@ -682,6 +682,7 @@ class Assembler:
         else:
             if k.constant:
                 k = pseudo_to_struct(k.value)
+            target = k.value          # the operand itself, before any K+1 encoding
             if flags & T.KPLUS1:
                 k = inc_pc(k, 1)
             i = k.sreg
@@ -706,7 +707,7 @@ class Assembler:
                         i |= 0o6000
                         self._diag(self._cur, "fatal", "operand out of range")
             out.words[0] = opcode | i
-            out.target = k.value
+            out.target = target
         self._finish_general(inp, out, opcode, flags, k)
 
     def _finish_general(self, inp, out, opcode, flags, k: Addr) -> None:

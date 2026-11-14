@@ -20,14 +20,19 @@ def load_binsource(path: str) -> Image:
     """Read a Virtual AGC .binsource file (octal listing transcription).
 
     Words are 5-digit octal; `@` marks an unused word. `BANK=n` starts bank n.
+    After `PARITY=1`, words are 6 digits: the 5-digit word, then its parity bit.
     """
     img = empty_image()
     bank = None
     off = 0
+    parity = False
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             line = line.split(";")[0].strip()
             if not line:
+                continue
+            if line.startswith("PARITY="):
+                parity = line.split("=")[1].strip() == "1"
                 continue
             m = re.match(r"BANK=([0-7]+)", line)
             if m:
@@ -38,8 +43,11 @@ def load_binsource(path: str) -> Image:
             for tok in line.split():
                 if tok == "@":
                     off += 1
-                elif re.fullmatch(r"[0-7]{5}", tok):
+                elif not parity and re.fullmatch(r"[0-7]{5}", tok):
                     img[bank][off] = int(tok, 8)
+                    off += 1
+                elif parity and re.fullmatch(r"[0-7]{6}", tok):
+                    img[bank][off] = int(tok[:5], 8)     # sixth digit is the parity bit
                     off += 1
     return img
 

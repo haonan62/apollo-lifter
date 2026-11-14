@@ -69,6 +69,7 @@ class Emu:
         self.index = 0
         self.index_pending = False
         self.inhint = False
+        self.in_rupt = False
         self.steps = 0
         self.writes: list[Write] = []
         self.trace: list[int] = []
@@ -76,6 +77,7 @@ class Emu:
         self.stubs: dict[int, Stub] = {}      # rope loc -> stub
         self.stopped: str | None = None
         self._pc_loc = -1
+        self._prefetch: tuple[int, int] | None = None
 
     # ---- memory ----
 
@@ -192,6 +194,27 @@ class Emu:
             return self.fixed_loc(self.z)
         return None
 
+    def gojam(self) -> None:
+        """Hardware restart between instructions, as yaAGC models it: Q gets Z,
+        Z goes to 4000, interrupts are enabled, channels 5, 6 and 10-14 are
+        cleared, erasable memory is untouched."""
+        self.reg16[Q] = self.z
+        self.z = 0o4000
+        self.erasable[Z] = self.z
+        self.inhint = False
+        self.extend = False
+        self.index_pending = False
+        self._prefetch = None
+        for c in (5, 6, 0o10, 0o11, 0o12, 0o13, 0o14):
+            self.channels[c] = 0
+        self.stopped = None
+
+    def snapshot(self) -> dict:
+        return {"erasable": list(self.erasable), "reg16": dict(self.reg16),
+                "channels": list(self.channels), "z": self.z, "extend": self.extend,
+                "index": self.index, "index_pending": self.index_pending,
+                "inhint": self.inhint, "prefetch": self._prefetch}
+
     def stub(self, name: str, inline: int = 0, handler=None, stop: bool = False) -> None:
         self.stubs[self.prog.loc(name)] = Stub(name, inline, handler, stop)
 
@@ -222,7 +245,11 @@ class Emu:
             return
         self._pc_loc = loc if loc is not None else -1 - self.erasable_pseudo(self.z)
         self.trace.append(self._pc_loc)
-        word = self.read(self.z)
+        if self._prefetch is not None and self._prefetch[1] == self.z:
+            word = self._prefetch[0]
+        else:
+            word = self.read(self.z)
+        self._prefetch = None
         here = self.z
         self.z = (self.z + 1) & 0o7777
         self.erasable[Z] = self.z
@@ -257,6 +284,9 @@ class Emu:
         elif op == "EXTEND":
             self.extend = True
         elif op in ("TC", "RETURN"):
+            # The next instruction is fetched during TC's own memory cycle, before
+            # Q changes: that is why TC Q (RETURN) executes the old return address.
+            self._prefetch = (self.read(k), k)
             self.reg16[Q] = self.z
             self.z = k
         elif op == "TCF":
@@ -271,7 +301,12 @@ class Emu:
             self.index_pending = True
             self.extend = ext
         elif op == "RESUME":
-            raise EmuError("RESUME not modelled")
+            # leave interrupt state: execute the saved instruction (BRUPT) as if
+            # it were at ZRUPT - 1, then continue from ZRUPT
+            zr = self.erasable[0o15] & 0o7777
+            self.z = (zr - 1) & 0o7777
+            self._prefetch = (self.erasable[0o17], self.z)
+            self.in_rupt = False
         elif op == "CA":
             self._set_a(self.read16(k))
         elif op == "CS":

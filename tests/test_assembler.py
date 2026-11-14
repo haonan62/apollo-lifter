@@ -94,6 +94,9 @@ def test_provenance_records_source_line(tmp_path):
 GOLDEN = [
     ("Luminary099", "Luminary099.binsource", "Luminary099.v"),
     ("Comanche055", "Comanche055.binsource", "Comanche055.v"),
+    ("Luminary116", "Luminary116.binsource", "Luminary116.v"),
+    ("Luminary131", "Luminary131.binsource", "Luminary131.v"),
+    ("Luminary210", "Luminary210.binsource", "Luminary210.v"),
 ]
 
 

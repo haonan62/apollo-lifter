@@ -13,6 +13,12 @@ RULE_TITLES = {
     "R1": "R1 — valid restart targets",
     "R2": "R2 — safe re-execution (first cut)",
     "R3": "R3 — lost or duplicated work",
+    "R4": "R4 — device locks",
+    "R5": "R5 — the single LONGBASE",
+    "R6": "R6 — time-base range",
+    "R7": "R7 — restarts during restarts",
+    "R8": "R8 — re-issued engine command",
+    "R9": "R9 — no negative phases",
 }
 
 CODE_TEXT = {
@@ -33,6 +39,19 @@ CODE_TEXT = {
     "R2-reexec": "Words written after a phase point and read first by the relaunched code",
     "R3-unprotected": "Request no active group redoes after a restart",
     "R3-maybe-duplicate": "Request several groups may redo after a restart",
+    "R4-gyro": "Gyro lock versus channel 14",
+    "R4-dropped": "Lock taken here is cleared by a restart and not taken again",
+    "R4-emu": "STARTSB2 emulation",
+    "R5-two-longbase": "Two groups may depend on LONGBASE",
+    "R6-delay": "Waitlist delay out of range",
+    "R6-not-checked": "Not checked",
+    "R7-hardware": "Second hardware restart changes the outcome",
+    "R7-abort-lost": "Abort lost if a restart hits it early",
+    "R8-no-flag": "Engine command without an ENGONFLG update",
+    "R8-mismatch": "Engine command contradicts ENGONFLG",
+    "R9-negative": "Negative phase stored",
+    "R9-inconsistent": "Inconsistent phase pair stored",
+    "R9-unresolved": "Direct phase write with a computed value (not checked)",
 }
 
 
@@ -81,11 +100,28 @@ def to_markdown(an: Analysis) -> str:
              f"(relaunches the old point, harmless); {r0['cross_bank_tears']} can tear across banks.")
     L.append(f"- **R3 summary:** {F['r3']}.")
     L.append(f"- **R2 summary:** {F['r2']}.")
+    if "r4" in F:
+        r4 = F["r4"]
+        L.append(f"- **R4:** emulating STARTSB2 shows it clears {', '.join(r4['cleared_by_startsb2'])}; "
+                 f"channels afterwards (from all ones): {r4['channels_after']}. Lock writers: {r4['locks']}.")
+        L.append(f"- **R5:** {F['r5']}. **R6:** {F['r6']}.")
+        r7 = F["r7"]
+        hw = r7["hardware"]
+        L.append(f"- **R7, hardware restart** (phase table from {', '.join(r7['phase_state_from'])}): a second "
+                 f"GOJAM at each of {hw['injection_points']} instruction boundaries gives the same outcome in "
+                 f"{hw['same_outcome']} cases (reference: {hw['reference']}).")
+        if r7.get("abort"):
+            ab = r7["abort"]
+            L.append(f"- **R7, abort** from `{ab['from']}`: {ab['injection_points']} injection points, "
+                     f"outcomes {ab['outcomes']} (reference: {ab['reference']}).")
+        else:
+            L.append("- **R7, abort:** not run (no GOPOODOO, or no POODOO call whose abort emulates to completion).")
+        L.append(f"- **R8:** engine commands {F['r8']}. **R9:** {F['r9']}.")
     L.append("")
     by_rule: dict[str, list[Finding]] = {}
     for x in an.findings:
         by_rule.setdefault(x.rule, []).append(x)
-    for rule in ("R0", "R1", "R2", "R3"):
+    for rule in ("R0", "R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9"):
         xs = by_rule.get(rule, [])
         L.append(f"## {RULE_TITLES[rule]}")
         L.append("")

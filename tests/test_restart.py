@@ -75,3 +75,22 @@ def test_restarts_minus_zero_dispatch_selects_job(analysis):
     assert rr.error is None
     assert [a.service for a in rr.actions] in (["NOVAC"], ["FINDVAC"])
     assert rr.actions[0].target == site.ret
+
+
+@pytest.mark.slow
+def test_r4_to_r9(analysis):
+    F = analysis.facts
+    # STARTSB2 clears the device locks
+    for lock in ("IMUCADR", "OPTCADR", "RADCADR", "ATTCADR", "LGYRO", "DSPLOCK"):
+        assert lock in F["r4"]["cleared_by_startsb2"]
+    # a second hardware restart at any instruction boundary changes nothing
+    hw = F["r7"]["hardware"]
+    assert hw["same_outcome"] == hw["injection_points"] > 400
+    # an early restart loses a POODOO abort; a later one resumes it to P00
+    outs = F["r7"]["abort"]["outcomes"]
+    assert outs.get("abort lost", 0) > 0
+    assert any("GOTOPOOH" in k for k in outs)
+    # every engine command follows its ENGONFLG update; no negative or broken phases
+    assert F["r8"].get("flag_first", 0) == 4 and "mismatch" not in F["r8"] and "no_flag" not in F["r8"]
+    assert F["r9"]["phaschng_writes_nonnegative"] == 140
+    assert not [x for x in analysis.findings if x.code in ("R9-negative", "R9-inconsistent", "R6-delay")]
