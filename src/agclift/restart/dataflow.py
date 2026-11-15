@@ -69,9 +69,12 @@ def thread_succ(cfg: CFG, nid: NodeId):
     layer or service routines (their conventions stand in for their bodies)."""
     n = cfg.nodes[nid]
     inside_ui = in_ui(cfg, nid)
-    for e in n.succ:
+    infeasible = getattr(cfg, "infeasible", ())
+    for i, e in enumerate(n.succ):
         if e.dst is None or e.kind not in THREAD_EDGES:
             continue
+        if (nid, i) in infeasible:
+            continue          # a CCS branch no stored value takes (conc.values)
         if e.kind == "call":
             if cfg.nodes.get(e.dst) is None or in_os(cfg, e.dst):
                 continue
@@ -131,7 +134,8 @@ def reach_spawn(cfg: CFG, start: NodeId, limit: int = 200000) -> set[NodeId]:
 class PhaseFlow:
     def __init__(self, cfg: CFG, sites: list[Site], relaunch: dict[int, list[int]],
                  direct: dict[NodeId, set[int]]):
-        """relaunch: site index -> code locs a restart after that site would start.
+        """relaunch: phase token (site index, or "dir@loc" for a direct write) ->
+        code locs a restart after it would start.
         direct: node -> groups it writes the phase pair of directly."""
         self.cfg = cfg
         self.sites = sites
@@ -226,13 +230,11 @@ class PhaseFlow:
                     t = cfg.node_at(ev.target)
                     if t is not None and not in_layer(cfg, t):
                         outs.append((t, st_out))
-            # code a restart after this site relaunches starts with the new setting
-            i = self.site_at.get(u)
-            if i is not None:
-                for loc in self.relaunch.get(i, ()):
-                    t = cfg.node_at(loc)
-                    if t is not None and not in_layer(cfg, t):
-                        outs.append((t, st_out))
+            # code a restart after this site (or direct write) relaunches starts with the new setting
+            for loc in self.relaunch_at(u):
+                t = cfg.node_at(loc)
+                if t is not None and not in_layer(cfg, t):
+                    outs.append((t, st_out))
             for v, s in outs:
                 cur = self.state.get(v)
                 if cur is None:
@@ -250,6 +252,17 @@ class PhaseFlow:
                 if changed:
                     self.state[v] = new
                     work.append(v)
+
+    def relaunch_at(self, nid: NodeId) -> list[int]:
+        """Code locs a restart right after nid relaunches: a phase-change site's,
+        or a direct phase write's (token "dir@loc")."""
+        out = []
+        i = self.site_at.get(nid)
+        if i is not None:
+            out += self.relaunch.get(i, ())
+        if nid in self.direct:
+            out += self.relaunch.get(f"dir@{nid[0]}", ())
+        return out
 
     def at(self, nid: NodeId, group: int) -> frozenset:
         st = self.state.get(nid)

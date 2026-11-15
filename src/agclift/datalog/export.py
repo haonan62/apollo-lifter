@@ -61,7 +61,7 @@ def export(an) -> dict[str, set]:
         for g, t in eff.items():
             F["sets"].add((nid_num(nid), g, t))
     for i, locs in flow.relaunch.items():
-        src = flow.sites[i].node.id
+        src = (int(i[4:]), 0) if isinstance(i, str) else flow.sites[i].node.id
         for loc in locs:
             t = cfg.node_at(loc)
             if t is not None and not in_layer(cfg, t):

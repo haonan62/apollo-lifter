@@ -71,6 +71,59 @@ def _direct_writers(prog: Program, cfg: CFG) -> dict[NodeId, set[int]]:
     return out
 
 
+def _direct_phase(prog: Program, cfg: CFG, nid: NodeId, g: int) -> int | None:
+    """PHASEg stored by a direct `DXCH -PHASEg`: L is the phase (the pair is
+    -PHASE, PHASE). Recognises `CA/CAF K; TS L; ...` and `EXTEND; DCA K` with K
+    a fixed constant, walking back over instructions that leave L alone."""
+    n = cfg.nodes[nid]
+    if n.kind != "basic" or n.op != "DXCH" or n.indexed:
+        return None
+    if n.instr.k != prog.erasable_symbols.get(f"-PHASE{g}"):
+        return None
+    from ..lift.decode import decode
+    for d in range(1, 8):
+        w = prog.word(nid[0] - d)
+        if w is None or w.kind != "basic":
+            return None
+        i = decode(w.value, w.extend)
+        if i.op == "DCA":
+            c = loc_of_fixed_pseudo(w.target) if w.target is not None else None
+            v = prog.value(c + 1) if c is not None else None
+            return v & W.MASK15 if v is not None else None
+        if i.op == "TS" and i.k == 1:            # TS L: A before it
+            for d2 in range(d + 1, d + 4):
+                w2 = prog.word(nid[0] - d2)
+                if w2 is None or w2.kind != "basic":
+                    return None
+                i2 = decode(w2.value, w2.extend)
+                if i2.op in ("EXTEND", "INHINT", "RELINT"):
+                    continue
+                if i2.op == "CA" and w2.target is not None:
+                    c = loc_of_fixed_pseudo(w2.target)
+                    v = prog.value(c) if c is not None else None
+                    return v & W.MASK15 if v is not None else None
+                return None
+            return None
+        if i.op in ("LXCH", "DCS", "DXCH", "MP", "DV", "QXCH", "ROR", "RAND", "READ", "WOR", "WAND", "RXOR",
+                    "TC", "TCF", "CCS", "BZF", "BZMF") \
+                or (i.k == 1 and i.op not in ("CA", "CS", "AD", "SU", "MASK")):
+            return None                          # L may change, or control flow joins
+        if prog.labels_at.get(nid[0] - d + 1) and d > 1:
+            return None                          # a label in between: other paths join
+    return None
+
+
+def _tok_node(cfg: CFG, sites: list[Site], tok) -> NodeId:
+    """The node that sets a phase token: a site's call, or a direct writer."""
+    if isinstance(tok, str):
+        return (int(tok[4:]), 0)
+    return sites[tok].node.id
+
+
+def _tok_where(prog: Program, sites: list[Site], tok) -> str:
+    return prog.where(int(tok[4:])) if isinstance(tok, str) else prog.where(sites[tok].loc)
+
+
 def _excluded(prog: Program) -> set[int]:
     """Erasable words not treated as persistent state by R2."""
     ex = set(range(0, 0o61))
@@ -149,14 +202,47 @@ def analyze(prog: Program, cfg: CFG | None = None, properties: bool = True) -> A
             locs.extend(a.target for a in rr.actions if a.target is not None)
         relaunch_locs[i] = locs
 
+    # --- direct writes of a phase pair (DXCH -PHASEg) with constant values:
+    # their token "dir@loc" relaunches like a site does
     direct = _direct_writers(prog, cfg)
+    dir_phase: dict[str, dict[int, int]] = {}
+    for nid, gs in direct.items():
+        tok = f"dir@{nid[0]}"
+        for g in gs:
+            v = _direct_phase(prog, cfg, nid, g)
+            if v is None:
+                continue
+            dir_phase.setdefault(tok, {})[g] = v
+            if v == 0 or W.is_neg(v):
+                site_relaunch.setdefault(tok, {})
+                continue
+            key = (g, v, ())
+            rr = restarts_cache.get(key)
+            if rr is None:
+                rr = run_restarts(prog, g, v, {})
+                restarts_cache[key] = rr
+            if rr.error:
+                continue
+            site_relaunch.setdefault(tok, {})[g] = rr
+            relaunch_locs.setdefault(tok, []).extend(a.target for a in rr.actions if a.target is not None)
+
+    # --- thread contexts, and CCS / TS-skip edges no stored value takes
+    from ..conc.threads import Threads
+    from ..conc.values import SignRanges
+    actions = [a for per in site_relaunch.values() for rr in per.values() for a in rr.actions]
+    extra = [(_tok_node(cfg, sites, i), cfg.node_at(loc)) for i in relaunch_locs
+             for loc in relaunch_locs[i] if cfg.node_at(loc) is not None]
+    signs = SignRanges(cfg, Threads(cfg, actions), extra)
+    pruned = signs.prune()
+    threads = Threads(cfg, actions)       # again, on the pruned graph
+
     flow = PhaseFlow(cfg, sites, relaunch_locs, direct)
     pairs = PairFlow(flow)
 
     table_runs = _r1(prog, cfg, sites, runs, findings)
     r0 = _r0(prog, cfg, sites, runs, flow, findings)
     r3_class: dict[int, str] = {}
-    r3 = _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, r3_class)
+    r3 = _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, r3_class, dir_phase)
     r2 = _r2(prog, cfg, sites, flow, site_relaunch, findings)
 
     ups = [u for s in sites for u in s.updates]
@@ -172,6 +258,8 @@ def analyze(prog: Program, cfg: CFG | None = None, properties: bool = True) -> A
         "stored_formula_confirmed": formula_ok,
         "write_order_confirmed": order_ok,
         "direct_phase_writers": [prog.where(n[0]) for n in sorted(direct)],
+        "direct_phase_values": {prog.where(int(t[4:])): {g: f"{v:o}" for g, v in d.items()}
+                                for t, d in sorted(dir_phase.items())},
         "table_phases_run": len(table_runs),
         "cfg": cfg.stats(),
         "r0": r0,
@@ -179,12 +267,20 @@ def analyze(prog: Program, cfg: CFG | None = None, properties: bool = True) -> A
         "r2": r2,
     }
     facts["pair_flow"] = pairs.stats()
+    facts["values"] = {**signs.stats(),
+                       "pruned": [f"{prog.where(n[0])} {br} ({prog.erasable_names.get(a, f'{a:04o}')})"
+                                  for n, br, a in pruned]}
     an = Analysis(prog, cfg, sites, runs, table_runs, site_relaunch, flow, findings, facts)
     an.pairs = pairs
     an.r3_class = r3_class        # request loc -> R3 category
+    an.threads = threads
+    an.dir_phase = dir_phase
+    an.signs = signs
     if properties:
         from .properties import check_all
+        from .interference import check as check_interference
         facts.update(check_all(an))
+        facts.update(check_interference(an, threads))
     return an
 
 
@@ -384,7 +480,8 @@ def _display_words(prog: Program, cfg: CFG) -> set[int]:
     return out
 
 
-def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict) -> dict:
+def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict, dir_phase=None) -> dict:
+    dir_phase = dir_phase or {}
     reach_cache: dict[int, set[NodeId]] = {}
 
     def reach_of(loc):
@@ -463,7 +560,7 @@ def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict) -
 
     def stored(tok, g):
         if isinstance(tok, str):
-            return None
+            return dir_phase.get(tok, {}).get(g)
         for u in sites[tok].updates:
             if u.param.group == g:
                 return u.param.stored
@@ -537,8 +634,6 @@ def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict) -
                 if t == TOP:
                     unknown = True
                     continue
-                if isinstance(t, str):
-                    continue
                 rr = site_relaunch.get(t, {}).get(g)
                 if rr is None:
                     continue          # group cleared at that site
@@ -567,10 +662,10 @@ def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict) -
             findings.append(Finding(
                 "R3", "R3-duplicate", n.loc,
                 f"{what}: groups {g1} and {g2} can be in force together here "
-                f"(set at {prog.where(sites[t1].loc)} and {prog.where(sites[t2].loc)}), and each one's "
+                f"(set at {_tok_where(prog, sites, t1)} and {_tok_where(prog, sites, t2)}), and each one's "
                 f"restart point leads back here, so a restart may request this twice",
                 {"groups": sorted({g for d in dup for g in d[:2]}),
-                 "example": [prog.where(sites[t1].loc), prog.where(sites[t2].loc)]}))
+                 "example": [_tok_where(prog, sites, t1), _tok_where(prog, sites, t2)]}))
         elif len(groups) >= 2:
             counts["protected-separately"] += 1
             classes[n.loc] = "protected-separately"   # several groups protect it, never together

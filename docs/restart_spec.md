@@ -158,6 +158,8 @@ asynchronous sources may also zero the word being accessed.
 | **R7** restarts during restarts | `GOJAM` inside `GOPROG3`, `GOPOODOO`, or the erasable-test window still converges. |
 | **R8** I/O re-issued | Windows where `ENGONBIT` and the engine channel disagree. |
 | **R9** no negative phases | Every writer stores a non-negative `PHASEg`. |
+| **R10** protection until started | A restart clears the Waitlist and Executive, so requested work must stay protected from the request until it starts, through the requester's later phase changes, and a job's remaining work must stay protected when a task it scheduled moves the job's group on. |
+| **R11** no lost updates | A job does not read a word and overwrite it with interrupts enabled in between when interrupt-context code (tasks, handlers) writes the same word. |
 
 ## 8a. Status of each property (agclift, Luminary 099)
 
@@ -165,14 +167,16 @@ asynchronous sources may also zero the word being accessed.
 |---|---|---|
 | R0 | emulated PHASCHNG + phase dataflow | 25 cross-bank PHSNAME tears; 5 `2PHSCHNG` TBASE-after-commit windows |
 | R1 | table decode + emulated RESTARTS | all entries consistent |
-| R2 | must-write dataflow with callee summaries | 67 candidate sites, 1202 data words (flag words listed apart) |
-| R3 | phase flow, pairwise joint flow, phase guards; cross-checked in Datalog | 15 unprotected state-changing requests, 1 window (`ENGOFTSK`), 5 duplicates (1 known false positive) |
+| R2 | must-write dataflow with callee summaries | 67 candidate sites, 1185 data words (flag words listed apart) |
+| R3 | phase flow (with resolved direct writes and pruned CCS/TS edges), pairwise joint flow, phase guards; cross-checked in Datalog | 15 unprotected state-changing requests, 1 window (`ENGOFTSK`), 4 duplicates |
 | R4 | emulated STARTSB2 | locks cleared; CH14 keeps only gyro enable (bit 6); LGYRO never re-taken by a restart point |
 | R5 | phase dataflow | no conflict found |
 | R6 | constant delays + relaunched tasks | all within 1..16250 cs; activity duration not checked |
 | R7 | GOJAM injected at every instruction boundary | hardware restart converges; POODOO abort lost if hit in its first 27 instructions |
 | R8 | engine-command sites | flag always updated first |
 | R9 | emulated writes + direct writers | no negative or inconsistent pairs (12 computed writers unchecked) |
+| R10 | thread contexts + requester walk | `P40ZOOM` throttle-up not redone by 3.3 (`ZOOM = P40ZOOMA`; changed in Luminary 116); `ENGOFF1` after P12's 4.2 |
+| R11 | thread contexts, inhibit flow, same-symbol interrupt writers | 1 certain (`DAPBOOLS` in P70), 29 where interrupts are only possibly enabled |
 
 ## 9. Site statistics (Luminary 099)
 

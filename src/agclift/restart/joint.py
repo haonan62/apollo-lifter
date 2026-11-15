@@ -190,12 +190,10 @@ class PairFlow:
                     t = cfg.node_at(ev.target)
                     if t is not None and not in_layer(cfg, t):
                         add(t, out)
-            i = fl.site_at.get(u)
-            if i is not None:
-                for loc in fl.relaunch.get(i, ()):
-                    t = cfg.node_at(loc)
-                    if t is not None and not in_layer(cfg, t):
-                        add(t, out)
+            for loc in fl.relaunch_at(u):
+                t = cfg.node_at(loc)
+                if t is not None and not in_layer(cfg, t):
+                    add(t, out)
 
     def together(self, nid: NodeId, g1: int, g2: int) -> set[tuple]:
         """Token pairs (t1, t2) that groups g1 and g2 may hold together at nid."""

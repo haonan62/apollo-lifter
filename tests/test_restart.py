@@ -120,3 +120,64 @@ def test_datalog_agrees_with_python(analysis):
     assert d["in_force_only_python"] == d["in_force_only_datalog"] == 0
     assert d["in_force_python"] > 100000
     assert d["r3_agree"]
+
+
+@pytest.mark.slow
+def test_value_signs_prune_dvcntr(analysis):
+    prog, cfg = analysis.prog, analysis.cfg
+    # DVCNTR is loaded with CAF FOUR / CAF ONE and decremented through CCS: never -0,
+    # so LOTHRUST's CCS DVCNTR cannot take the -0 branch that skipped the COMFAIL guard
+    assert any(p.startswith("SERVICER.agc:310 ccs+4") for p in analysis.facts["values"]["pruned"])
+    assert analysis.facts["values"]["ts_overflow_skips_pruned"] > 500
+    dups = [prog.where(x.loc) for x in analysis.findings if x.code == "R3-duplicate"]
+    assert "SERVICER.agc:320" not in dups
+
+
+@pytest.mark.slow
+def test_thread_contexts(analysis):
+    prog, cfg, th = analysis.prog, analysis.cfg, analysis.threads
+    at = lambda name: cfg.node_at(prog.loc(name))
+    assert th.kinds[at("SERVICER")] == {"job"}
+    assert th.kinds[at("T4RUPT")] == {"rupt"} and th.kinds[at("ENGOFTSK")] == {"rupt"}
+    assert th.in_rupt(at("DAPIDLER"))                     # a T5RUPT entry stored into T5ADR
+    # COPYCYC returns inhibited ("STILL UNDER INHINT"), so LOTHRUST runs inhibited
+    assert th.enabled_out[at("LOTHRUST")] == frozenset("I")
+    assert th.in_restart(at("GOPROG"))
+
+
+@pytest.mark.slow
+def test_direct_phase_writes_resolved(analysis):
+    vals = analysis.facts["direct_phase_values"]
+    bbb = "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
+    assert vals[f"{bbb}:338"] == {4: "2"}        # CAF TWO; TS L; CS TWO; DXCH -PHASE4: 4.2SPOT
+    assert vals[f"{bbb}:319"] == {1: "3"}        # 1.3SPOT protects ULLGTASK
+    assert vals["SERVICER.agc:140"] == {2: "21"}
+
+
+@pytest.mark.slow
+def test_r10_r11(analysis):
+    prog = analysis.prog
+    by = {}
+    for x in analysis.findings:
+        if x.rule in ("R10", "R11"):
+            by.setdefault(x.code, []).append(prog.where(x.loc))
+    # 3.3's restart point is ZOOM = P40ZOOMA, which only clears group 3: the
+    # pending throttle-up (P40ZOOM) is not redone (Luminary 116 changed ZOOM)
+    assert "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:486" in by["R10-pending"]
+    # P70 clears DAPBOOLS bits with CS/MASK/TS while the DAP may write it
+    assert "P70-P71.agc:155" in by["R11-flag"]
+    assert not [w for w in by.get("R11-data", []) + by.get("R11-flag", []) if w.startswith("FRESH_START")]
+
+
+L116 = os.path.join(ROOT, "third_party", "virtualagc", "Luminary116", "MAIN.agc")
+
+
+@pytest.mark.slow
+def test_luminary116_zoom_restart_fixed():
+    if not os.path.exists(L116):
+        pytest.skip("run scripts/fetch_sources.sh first")
+    from agclift.lift.program import Program
+    from agclift.restart.rules import analyze
+    an = analyze(Program.from_source(L116, "Luminary116"))
+    pending = [an.prog.where(x.loc) for x in an.findings if x.code == "R10-pending"]
+    assert not [w for w in pending if w.startswith("BURN,_BABY")]

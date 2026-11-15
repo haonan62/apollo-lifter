@@ -117,6 +117,50 @@ files and `restart.dl`; with Soufflé installed they also run as
     example all 699,162 in-force facts on Luminary 099. The cross-check also
     found a leak in the Python return summaries, now fixed.
 
+**Milestone 4: concurrency and value signs** (`src/agclift/conc/`,
+`src/agclift/restart/interference.py`)
+- **Thread contexts** (`conc/threads.py`). Every node is tagged job,
+  interrupt (handlers and Waitlist tasks) or restart context:
+  - interrupt entries are the interrupt vectors, Waitlist targets, and
+    `T5ADR` dispatch constants;
+  - job entries are Executive targets;
+  - roots with no predecessor are classified by their exits (`RESUME`,
+    `TASKOVER`, `NOQRSM` versus `ENDOFJOB`, `JOBSLEEP`).
+
+  For job code it tracks whether interrupts may be enabled after each node
+  (`INHINT`/`RELINT`, with the inhibit state each OS service returns in, read
+  from the source: `WAITLIST` and `NOVAC` return inhibited, `PHASCHNG` and
+  `UPFLAG` do `RELINT`). It also marks where another job may run: `CHANG1`,
+  every interpretive word, sleeps, display waits.
+- **Value signs** (`conc/values.py`). At each `CCS X` in a thread:
+  - the signs X can hold come from the writes that reach the `CCS` along
+    sequential flow, plus every interrupt-context write;
+  - each write's value comes from a short backward evaluation (constants,
+    `CCS`'s diminished absolute value, `INCR`);
+  - words the crew can load through a noun are left unknown.
+
+  CCS branches no reaching value takes are pruned from the CFG, and so are
+  `TS` overflow skips whose A was just loaded (846 on Luminary 099). This
+  removes the `DVCNTR` −0 path behind milestone 3's known false-positive
+  duplicate.
+- **Direct phase writes resolved.** `CAF K; TS L; COM; DXCH -PHASEg` and
+  `DCA` forms now give the phase they store (32 of 34 on Luminary 099), and
+  their restart points are used like a site's: in the phase flow, R3, R10 and
+  the Datalog export.
+- **R10, protection across threads.**
+  - **R10-pending.** Protection must hold until requested work starts, since a
+    restart clears the Waitlist. Each Waitlist request R3 found protected is
+    followed through the requester's own code. A later phase change after
+    which no group's restart point redoes the request is reported.
+  - **R10-handoff.** A job's task moves the job's group on while the job still
+    has work that nothing else protects.
+- **R11, lost updates.** A job reads a word and overwrites it (`TS`,
+  interpretive `STORE`) with interrupts enabled in between, while interrupt
+  code writes the same word under the same symbol. The symbol check matters
+  because `EQUALS` overlays let programs that never coexist share a word.
+  Findings are warnings when interrupts are certainly enabled and info when
+  only possibly.
+
 ## Results on Luminary 099
 
 These are from `reports/luminary099_restart.md`; the other four builds have
@@ -132,22 +176,40 @@ their own reports.
 - **R0, `TBASE` set after the commit.** At 5 `2PHSCHNG` sites, `TBASE` is
   written after the phase pair is committed.
 - **R1.** All restart-table entries decode to the code their source names.
-- **R3, lost or duplicated work.** 133 Waitlist/Executive requests outside the
+- **R3, lost or duplicated work.** 135 Waitlist/Executive requests outside the
   display layer:
   - 30 where no group's setting is known;
-  - 41 protected directly, 2 protected by different groups in different
-    contexts, and 22 protected later through work a restart point schedules;
+  - 48 protected directly, 3 protected by different groups in different
+    contexts, and 17 protected later through work a restart point schedules;
   - **15 unprotected requests that change program state**, among them
     `TWIDDLE STARTP47` (nothing protects P47's start during the Waitlist
-    delay) and `TWIDDLE TIG-5`;
+    delay);
   - 1 window: `TWIDDLE ENGOFTSK` in P40 is scheduled just before the
     `2PHSCHNG` that protects it;
   - 5 display-only, 6 crew-keyed and 6 ground-test losses, reported as info;
-  - **5 duplicates**, down from 36. One is a known false positive:
-    `LOTHRUST`'s `NOVAC COMFAIL` is reachable without its `CCS PHASE4` guard
-    only if `DVCNTR` is −0, which a down-counter never is.
-- **R2.** 67 sites with 1202 candidate data words, down from 77 sites and
-  3157 words. Another 290 flag-word candidates are listed separately.
+  - **4 duplicates.** Milestone 3's `LOTHRUST` false positive is gone, because
+    the `DVCNTR` −0 branch is now pruned. `TWIDDLE TIG-5` is no longer
+    unprotected: the `DXCH -PHASE4` that stores 4.2 is now resolved, and 4.2
+    restarts at `TIG-5`.
+- **R10, a lost throttle-up.**
+  - At `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:486` P40 requests the
+    `P40ZOOM` task (throttle up), and the next `2PHSCHNG` sets 3.3, "FOR ZOOM
+    RESTART".
+  - The 3.3 table entry relaunches `ZOOM`, but in Luminary 099
+    `ZOOM = P40ZOOMA`, which only clears group 3 (`TC PHASCHNG; OCT 3`). A
+    restart between ignition and the zoom therefore does not redo the
+    throttle-up.
+  - In Luminary 116, 131 and 210 `ZOOM` is a routine (`CHECKMM`, then
+    `P40ZOOM` or `P63ZOOM`) that throttles up. R10 reports this request in
+    Luminary 099 only.
+  - The other R10 candidate, `TWIDDLE ENGOFF1` in ascent guidance (P12's
+    later 4.2 phase change), is in every Luminary build.
+- **R11.** 1 certain lost-update candidate: P70 clears `DAPBOOLS` bits with
+  `CS`/`MASK`/`TS` while the DAP also writes it. Another 29 are info, where
+  interrupts are only possibly enabled; 6 more pairs were dropped as `EQUALS`
+  overlays.
+- **R2.** 67 sites with 1185 candidate data words, down from 77 sites and
+  3157 in milestone 2. Another 290 flag-word candidates are listed separately.
 - **R4.** `STARTSB2` clears `IMUCADR`, `OPTCADR`, `RADCADR`, `ATTCADR`,
   `LGYRO` and `DSPLOCK`, and leaves only bit 6 (gyro enable) set in channel
   14. No active group's restart point retakes `LGYRO` after any of its 4
@@ -168,16 +230,24 @@ their own reports.
 
 ## Limitations
 
-- **Sequential flows only.** The phase flow does not model one job or task
-  changing a group while another runs, so R2 and R3 findings are candidates,
-  not proofs.
-- **No value ranges.** The flow only knows values through phase tokens. A
-  counter that is never −0 (`DVCNTR`), or which flag bit a word holds, is not
-  tracked. R2 works on whole words and tracks flag words only per word.
+- **Concurrency is partly modelled.**
+  - R10 and R11 model job versus interrupt context, interrupt inhibition and
+    job switch points.
+  - They don't model which programs can be active at once in a mission, or
+    timing: a pending task with a short delay has usually run before the next
+    phase change.
+  - The phase flow behind R2/R3 is still sequential.
+  - R10 does not follow calls, because without calling context returns join
+    unrelated programs, and callee summaries include abort paths.
+- **Value signs, not ranges.**
+  - Only the sign of a word is tracked, and only at `CCS`.
+  - Values before the first write, ground loads, and another job's writes are
+    not modelled.
+  - Flag bits are still per word.
 - **File-based layers.** The service layers and the crew/ground-test
   categories are identified by source file name.
 - **No interpretive mode tracking.** Interpretive store widths are
-  approximate.
+  approximate. The sign analysis assumes a store may write up to six words.
 - **Unresolved transfers.** 207 transfers can't be resolved statically
   (computed jumps, code in erasable, push-down targets). The CFG lists them.
 - **Partial emulator.** It covers basic instructions only: no interrupts,
@@ -187,5 +257,6 @@ their own reports.
   which the GOJAM pilot showed are possible, are covered only by R0's
   torn-`PHSNAME` check.
 - **R6 bound only.** R6 doesn't check how long a T-bit phase stays active.
-- **Not yet done.** Value-range and bit-level dataflow, bounded model checking
-  (z3), and confirmation on the gate-level replica are later milestones.
+- **Not yet done.** Bounded model checking (z3), timing-aware interference,
+  and confirmation on the gate-level replica or yaAGC (for example, injecting
+  a restart between the `P40ZOOM` request and the zoom) are later milestones.
