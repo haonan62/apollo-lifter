@@ -11,7 +11,7 @@ from .rules import Analysis, Finding
 RULE_TITLES = {
     "R0": "R0 — commit discipline",
     "R1": "R1 — valid restart targets",
-    "R2": "R2 — safe re-execution (first cut)",
+    "R2": "R2 — safe re-execution (candidates)",
     "R3": "R3 — lost or duplicated work",
     "R4": "R4 — device locks",
     "R5": "R5 — the single LONGBASE",
@@ -37,8 +37,12 @@ CODE_TEXT = {
     "R1-emu": "RESTARTS could not be emulated",
     "R1-table-checked": "Restart-table entries checked",
     "R2-reexec": "Words written after a phase point and read first by the relaunched code",
-    "R3-unprotected": "Request no active group redoes after a restart",
-    "R3-maybe-duplicate": "Request several groups may redo after a restart",
+    "R3-unprotected": "Request no active group redoes after a restart (it changes program state)",
+    "R3-window": "Request protected only once a phase change a few instructions later commits",
+    "R3-duplicate": "Request two groups in force together would both redo after a restart",
+    "R3-unprotected-display": "Lost request that only updates the display",
+    "R3-unprotected-crew": "Lost request from a crew-keyed extended verb (ended by design)",
+    "R3-unprotected-ground-test": "Lost request from a ground-test program",
     "R4-gyro": "Gyro lock versus channel 14",
     "R4-dropped": "Lock taken here is cleared by a restart and not taken again",
     "R4-emu": "STARTSB2 emulation",
@@ -98,8 +102,16 @@ def to_markdown(an: Analysis) -> str:
     L.append(f"- **R0 summary:** {r0['silent_pairs']} (site, predecessor) pairs keep the stored phase; "
              f"{r0['benign_same_bank_tears']} site/group pairs can tear PHSNAME only within one bank "
              f"(relaunches the old point, harmless); {r0['cross_bank_tears']} can tear across banks.")
-    L.append(f"- **R3 summary:** {F['r3']}.")
+    L.append(f"- **R3 summary** (requests by category): {F['r3']}. Joint flow over group pairs: "
+             f"{F['pair_flow']}.")
     L.append(f"- **R2 summary:** {F['r2']}.")
+    if "datalog" in F:
+        d = F["datalog"]
+        L.append(f"- **Datalog cross-check** (`restart.dl` on the exported facts): "
+                 f"{d['in_force_datalog']} phase-in-force facts against {d['in_force_python']} from the "
+                 f"Python flow ({d['in_force_only_python']} only in Python, {d['in_force_only_datalog']} "
+                 f"only in Datalog); R3 protected/unprotected sets "
+                 f"{'agree' if d['r3_agree'] else 'DISAGREE'}.")
     if "r4" in F:
         r4 = F["r4"]
         L.append(f"- **R4:** emulating STARTSB2 shows it clears {', '.join(r4['cleared_by_startsb2'])}; "

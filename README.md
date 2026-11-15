@@ -41,10 +41,17 @@ PYTHONPATH=src python3 -m agclift restart third_party/virtualagc/Luminary099
 ```
 
 ```bash
+PYTHONPATH=src python3 -m agclift datalog third_party/virtualagc/Luminary099 -o out/datalog
+```
+
+```bash
 python3 -m pytest -q
 ```
 
-`restart` writes `reports/<program>_restart.md` and `.json`.
+`restart` writes `reports/<program>_restart.md` and `.json`, and runs the
+Datalog cross-check unless given `--no-datalog`. `datalog` writes the fact
+files and `restart.dl`; with Soufflé installed they also run as
+`souffle -F out/datalog/facts -D out/datalog out/datalog/restart.dl`.
 
 ## What is in place
 
@@ -76,6 +83,40 @@ python3 -m pytest -q
 - **R8.** `ENGONFLG` is updated before every engine on/off write.
 - **R9.** No negative phases or broken pairs.
 
+**Milestone 3: precise R2/R3 and Datalog**
+- **Service layers.** Phase flow and reachability no longer descend into the
+  display layer (Pinball, display interface), the interpreter, or alarm/abort
+  code. Which way those go depends on values, such as the verb requested or the
+  key pressed. Following them joined unrelated programs: `NVSUB` reached the
+  extended verbs through `ENTER`/`VERBFAN`.
+- **Pairwise joint phase flow** (`src/agclift/restart/joint.py`). For every
+  pair of groups, the phase settings they may hold *together*, with relational
+  callee summaries. R3 reports a duplicate only when both groups' restart
+  points lead back to the request in the same context.
+- **Phase guards.** The duplicate check prunes `CCS PHASEg` branches that
+  disagree with the context. That's how the code itself avoids re-requesting
+  protected work.
+- **R3 categories.**
+  - protected later: a restart point schedules work that requests it again;
+  - window: protected once a phase change a few instructions later commits;
+  - display-only loss;
+  - crew-keyed extended verbs;
+  - ground-test programs.
+- **R2.**
+  - Callee must-write summaries: a callee's writes count for the caller that
+    called it.
+  - Flag words are reported apart from data words, because R2 works on whole
+    words, not bits.
+- **CFG.** `TC` through a cell that `QXCH` saved `Q` into is a return. This cut
+  unresolved transfers from 271 to 207.
+- **Datalog** (`src/agclift/datalog/`).
+  - Fact export, and `restart.dl` in Soufflé syntax, which recomputes the
+    phase-in-force relation and R3's protection test.
+  - A small built-in engine (stratified negation, semi-naive) to run it.
+  - The Datalog and Python results agree exactly on all five builds, for
+    example all 699,162 in-force facts on Luminary 099. The cross-check also
+    found a leak in the Python return summaries, now fixed.
+
 ## Results on Luminary 099
 
 These are from `reports/luminary099_restart.md`; the other four builds have
@@ -91,11 +132,22 @@ their own reports.
 - **R0, `TBASE` set after the commit.** At 5 `2PHSCHNG` sites, `TBASE` is
   written after the phase pair is committed.
 - **R1.** All restart-table entries decode to the code their source names.
-- **R2 and R3** give candidate lists for review:
-  - 77 sites where relaunched code would re-read words written after the
-    phase point;
-  - 51 requests no active group would redo after a restart;
-  - 36 requests several groups may redo.
+- **R3, lost or duplicated work.** 133 Waitlist/Executive requests outside the
+  display layer:
+  - 30 where no group's setting is known;
+  - 41 protected directly, 2 protected by different groups in different
+    contexts, and 22 protected later through work a restart point schedules;
+  - **15 unprotected requests that change program state**, among them
+    `TWIDDLE STARTP47` (nothing protects P47's start during the Waitlist
+    delay) and `TWIDDLE TIG-5`;
+  - 1 window: `TWIDDLE ENGOFTSK` in P40 is scheduled just before the
+    `2PHSCHNG` that protects it;
+  - 5 display-only, 6 crew-keyed and 6 ground-test losses, reported as info;
+  - **5 duplicates**, down from 36. One is a known false positive:
+    `LOTHRUST`'s `NOVAC COMFAIL` is reachable without its `CCS PHASE4` guard
+    only if `DVCNTR` is −0, which a down-counter never is.
+- **R2.** 67 sites with 1202 candidate data words, down from 77 sites and
+  3157 words. Another 290 flag-word candidates are listed separately.
 - **R4.** `STARTSB2` clears `IMUCADR`, `OPTCADR`, `RADCADR`, `ATTCADR`,
   `LGYRO` and `DSPLOCK`, and leaves only bit 6 (gyro enable) set in channel
   14. No active group's restart point retakes `LGYRO` after any of its 4
@@ -116,12 +168,17 @@ their own reports.
 
 ## Limitations
 
-- **Imprecise dataflow.** The phase dataflow does not track calling context
-  and does not model concurrency between jobs and tasks. R2 and R3 findings
-  are therefore candidates, not proofs.
+- **Sequential flows only.** The phase flow does not model one job or task
+  changing a group while another runs, so R2 and R3 findings are candidates,
+  not proofs.
+- **No value ranges.** The flow only knows values through phase tokens. A
+  counter that is never −0 (`DVCNTR`), or which flag bit a word holds, is not
+  tracked. R2 works on whole words and tracks flag words only per word.
+- **File-based layers.** The service layers and the crew/ground-test
+  categories are identified by source file name.
 - **No interpretive mode tracking.** Interpretive store widths are
   approximate.
-- **Unresolved transfers.** 271 transfers can't be resolved statically
+- **Unresolved transfers.** 207 transfers can't be resolved statically
   (computed jumps, code in erasable, push-down targets). The CFG lists them.
 - **Partial emulator.** It covers basic instructions only: no interrupts,
   timing or interpreter.
@@ -130,6 +187,5 @@ their own reports.
   which the GOJAM pilot showed are possible, are covered only by R0's
   torn-`PHSNAME` check.
 - **R6 bound only.** R6 doesn't check how long a T-bit phase stays active.
-- **Not yet done.** Context-sensitive phase flow for R2 and R3, value
-  dataflow, Datalog export, bounded model checking, and confirmation on the
-  gate-level replica are later milestones.
+- **Not yet done.** Value-range and bit-level dataflow, bounded model checking
+  (z3), and confirmation on the gate-level replica are later milestones.

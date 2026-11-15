@@ -108,9 +108,12 @@ CONVENTIONS: dict[str, Conv] = {c.name: c for c in [
     # display routines (reached through BANKCALL): terminate / proceed / enter
     *[Conv(n, 0, _D3) for n in ("GOFLASH", "GOPERF1", "GOPERF2", "GOPERF3", "GOPERF4",
                                 "GOPERFS", "GOMARKF", "GOMARK2", "GOMARK3", "GOMARK4",
-                                "GOXDSPF")],
+                                "GOXDSPF", "REFLASH", "PRIODSP")],
     *[Conv(n, 0, _D4) for n in ("GOFLASHR", "GOPERF1R", "GOPERF2R", "GOPERF4R", "GOPERFRS",
-                                "GOMARKFR", "GOMARK2R", "GOMARK3R", "GOXDSPFR")],
+                                "GOMARKFR", "GOMARK2R", "GOMARK3R", "GOXDSPFR",
+                                "REFLASHR", "PRIODSPR")],
+    # "REGODSP DOES A TCF ENDOFJOB" (BURN, BABY, BURN): re-display, then end the job
+    Conv("REGODSP", 0, NEVER),
 ]}
 
 

@@ -4,14 +4,17 @@ R0  commit discipline: phase updates whose `-PHASE` write does not change the
     pair, so a restart inside the update is not caught by alarm 1107.
 R1  valid targets: every restart-table entry decodes to the code its source
     names, and every reachable table phase relaunches sensible code.
-R2  safe re-execution (first cut): erasable words written after a phase point
-    that the relaunched code reads before writing.
+R2  safe re-execution (candidates): erasable words written after a phase point
+    that the relaunched code reads before writing (must-write analysis with
+    callee summaries; flag words reported apart).
 R3  lost or duplicated work: Waitlist/Executive requests that no active group
-    would redo after a restart, or that two groups would both redo.
+    would redo after a restart, or that two groups in force together (pairwise
+    joint flow, phase guards) would both redo.
 """
 
 from __future__ import annotations
 
+import re
 from collections import Counter, deque
 from dataclasses import dataclass, field
 
@@ -19,7 +22,8 @@ from .. import words as W
 from ..lift.cfg import CFG, NodeId
 from ..lift.effects import node_effects
 from ..lift.program import Program, fmt_erasable, fmt_loc, loc_of_fixed_pseudo
-from .dataflow import SPAWN_SERVICES, TOP, PhaseFlow, in_os, reach, thread_succ
+from .dataflow import SPAWN_SERVICES, TOP, PhaseFlow, in_layer, in_os, in_ui, reach, reach_spawn, thread_succ
+from .joint import PairFlow
 from .phases import Site, find_sites
 from .relaunch import PhaschngRun, RestartsRun, run_phaschng, run_restarts, two_cadr_loc
 
@@ -147,10 +151,12 @@ def analyze(prog: Program, cfg: CFG | None = None, properties: bool = True) -> A
 
     direct = _direct_writers(prog, cfg)
     flow = PhaseFlow(cfg, sites, relaunch_locs, direct)
+    pairs = PairFlow(flow)
 
     table_runs = _r1(prog, cfg, sites, runs, findings)
     r0 = _r0(prog, cfg, sites, runs, flow, findings)
-    r3 = _r3(prog, cfg, sites, flow, site_relaunch, findings)
+    r3_class: dict[int, str] = {}
+    r3 = _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, r3_class)
     r2 = _r2(prog, cfg, sites, flow, site_relaunch, findings)
 
     ups = [u for s in sites for u in s.updates]
@@ -172,7 +178,10 @@ def analyze(prog: Program, cfg: CFG | None = None, properties: bool = True) -> A
         "r3": r3,
         "r2": r2,
     }
+    facts["pair_flow"] = pairs.stats()
     an = Analysis(prog, cfg, sites, runs, table_runs, site_relaunch, flow, findings, facts)
+    an.pairs = pairs
+    an.r3_class = r3_class        # request loc -> R3 category
     if properties:
         from .properties import check_all
         facts.update(check_all(an))
@@ -347,7 +356,35 @@ def _r0(prog, cfg, sites, runs, flow, findings) -> dict:
 # ---------------------------------------------------------------------------
 # R3
 
-def _r3(prog, cfg, sites, flow, site_relaunch, findings) -> dict:
+# Requests whose loss after a restart is by design rather than a program defect:
+# extended verbs are keyed by the crew (a restart ends them, and the crew keys
+# the verb again); the IMU performance tests are ground-test programs.
+WINDOW = 40          # nodes searched after a request for the phase change that covers it
+
+ORIGIN_FILES = {
+    "EXTENDED_VERBS.agc": "crew",
+    "IMU_PERFORMANCE_TESTS_1.agc": "ground-test", "IMU_PERFORMANCE_TESTS_2.agc": "ground-test",
+    "IMU_PERFORMANCE_TESTS_3.agc": "ground-test", "IMU_PERFORMANCE_TESTS_4.agc": "ground-test",
+}
+ORIGIN_TEXT = {
+    "crew": "the request belongs to a crew-keyed extended verb, which a restart ends by design",
+    "ground-test": "the request belongs to a ground-test program (IMU performance tests)",
+}
+
+
+def _display_words(prog: Program, cfg: CFG) -> set[int]:
+    """Erasable words the display layer writes (DSPTAB, NOUN/VERB registers ...)."""
+    out = set()
+    for nid, n in cfg.nodes.items():
+        if in_ui(cfg, nid):
+            out |= node_effects(prog, n).writes
+    for nm in ("DISPDEX",):
+        if nm in prog.erasable_symbols:
+            out.add(prog.erasable_symbols[nm])
+    return out
+
+
+def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict) -> dict:
     reach_cache: dict[int, set[NodeId]] = {}
 
     def reach_of(loc):
@@ -356,15 +393,143 @@ def _r3(prog, cfg, sites, flow, site_relaunch, findings) -> dict:
             reach_cache[loc] = reach(cfg, nid, limit=60000) if nid is not None else set()
         return reach_cache[loc]
 
+    spawn_cache: dict[int, set[NodeId]] = {}
+
+    def eventually(loc):
+        if loc not in spawn_cache:
+            nid = cfg.node_at(loc)
+            spawn_cache[loc] = reach_spawn(cfg, nid) if nid is not None else set()
+        return spawn_cache[loc]
+
+    excluded = _excluded(prog)
+    display = _display_words(prog, cfg)
+    kind_cache: dict[int, tuple[str, list[str]]] = {}
+
+    def request_kind(target: int | None) -> tuple[str, list[str]]:
+        """'display' if the requested job/task only writes display or scratch
+        words and schedules nothing else; otherwise 'state' and what it writes."""
+        if target is None or cfg.node_at(target) is None:
+            return "unknown", []
+        if target not in kind_cache:
+            w: set[int] = set()
+            spawns = False
+            for u in reach(cfg, cfg.node_at(target), stop=lambda x: x in flow.site_at, limit=4000):
+                w |= node_effects(prog, cfg.nodes[u]).writes
+                spawns |= any(e.service in SPAWN_SERVICES for e in cfg.nodes[u].events)
+            state = sorted(prog.erasable_names.get(a, fmt_erasable(a)) for a in w - excluded - display)
+            kind_cache[target] = ("state" if state or spawns else "display", state)
+        return kind_cache[target]
+
+    def origin(nid) -> str | None:
+        f = prog.word(nid[0]).line.file
+        return ORIGIN_FILES.get(f)
+
+    def covered_after(nid, target) -> tuple[int, int] | None:
+        """If the request is followed, on every path of at most WINDOW nodes, by
+        a phase change whose restart relaunches the requested code itself:
+        (instructions in the gap, site index). Paths may only run through
+        straight-line code and calls to modelled routines."""
+        best = None
+        frontier = [(nid, 0)]
+        seen = {nid}
+        while frontier:
+            u, d = frontier.pop()
+            if u != nid and u in flow.site_at:
+                i = flow.site_at[u]
+                hit = any(a.target == target for rr in site_relaunch.get(i, {}).values()
+                          for a in rr.actions)
+                if not hit:
+                    return None
+                best = (max(d, best[0]) if best else d, i)
+                continue
+            succ = [e.dst for e in thread_succ(cfg, u) if e.kind in ("fall", "ret", "skip", "branch")]
+            if not succ or d >= WINDOW:
+                return None
+            for v in succ:
+                if v not in seen:
+                    seen.add(v)
+                    frontier.append((v, d + 1))
+        return best
+
+    # Phase guards: `CCS PHASEg` takes +1 if group g's stored phase is positive,
+    # +2 if it is +0. Code such as LOTHRUST ("COMFAIL JOB ACTIVE?") uses them to
+    # avoid requesting work a group already protects.
+    phase_addr = {prog.erasable_symbols[f"PHASE{g}"]: g for g in range(1, 7)
+                  if f"PHASE{g}" in prog.erasable_symbols}
+    guard: dict[NodeId, int] = {}
+    for gid, gn in cfg.nodes.items():
+        if gn.kind == "basic" and gn.op == "CCS" and gn.instr is not None and gn.instr.k in phase_addr:
+            guard[gid] = phase_addr[gn.instr.k]
+
+    def stored(tok, g):
+        if isinstance(tok, str):
+            return None
+        for u in sites[tok].updates:
+            if u.param.group == g:
+                return u.param.stored
+        return None
+
+    def reach_in_context(start: NodeId, goal: NodeId, ctx: dict[int, object], limit=60000) -> bool:
+        """Does start reach goal when the groups in ctx hold those tokens, pruning
+        phase guards that disagree and following phase changes on the way?"""
+        key0 = tuple(sorted(ctx.items(), key=lambda kv: kv[0]))
+        seen = {(start, key0)}
+        dq = deque([(start, key0)])
+        while dq and len(seen) < limit:
+            u, key = dq.popleft()
+            if u == goal:
+                return True
+            c = dict(key)
+            i = flow.site_at.get(u)
+            if i is not None:
+                for up in sites[i].updates:
+                    if up.param.group in c:
+                        c[up.param.group] = i
+            for g in flow.direct.get(u, ()):
+                if g in c:
+                    c[g] = f"dir@{u[0]}"
+            nkey = tuple(sorted(c.items(), key=lambda kv: kv[0]))
+            g = guard.get(u)
+            want = None
+            if g is not None and g in c:
+                sp = stored(c[g], g)
+                if sp is not None:
+                    want = "ccs+1" if sp > 0 else "ccs+2"
+            for e in thread_succ(cfg, u):
+                if want is not None and e.note != want:
+                    continue
+                st = (e.dst, nkey)
+                if st not in seen:
+                    seen.add(st)
+                    dq.append(st)
+        return False
+
+    def leads_back(tok, g, ctx, nid, target) -> bool:
+        rr = site_relaunch.get(tok, {}).get(g)
+        if rr is None:
+            return False
+        for a in rr.actions:
+            if a.target is None:
+                continue
+            if a.target == target:
+                return True
+            t = cfg.node_at(a.target)
+            if t is not None and reach_in_context(t, nid, ctx):
+                return True
+        return False
+
     counts = Counter()
     for nid, n in sorted(cfg.nodes.items()):
-        if in_os(cfg, nid) or nid not in flow.state:
+        if in_layer(cfg, nid) or nid not in flow.state:
+            if any(e.service in SPAWN_SERVICES for e in n.events) and in_ui(cfg, nid):
+                counts["display-layer"] += 1          # not classified: inside the display layer
             continue
         evs = [e for e in n.events if e.service in SPAWN_SERVICES]
         if not evs:
             continue
         ev = evs[0]
-        protecting = []
+        protecting: dict[int, set] = {}
+        later = False             # re-requested by work a restart point schedules
         unknown = False
         active = False
         for g in range(1, 7):
@@ -380,26 +545,81 @@ def _r3(prog, cfg, sites, flow, site_relaunch, findings) -> dict:
                 active = True
                 targets = [a.target for a in rr.actions if a.target is not None]
                 if ev.target in targets or any(nid in reach_of(x) for x in targets):
-                    protecting.append((g, t))
-        groups = sorted({g for g, _ in protecting})
+                    protecting.setdefault(g, set()).add(t)
+                elif any(nid in eventually(x) for x in targets):
+                    later = True
+        groups = sorted(protecting)
         what = f"{n.callee} {prog.name_at(ev.target) if ev.target is not None else '?'}"
-        if len(groups) >= 2:
+        # duplicates: two groups whose restart points both lead back here, in force together
+        dup = []
+        for i, g1 in enumerate(groups):
+            for g2 in groups[i + 1:]:
+                both = [(t1, t2) for t1, t2 in pairs.together(nid, g1, g2)
+                        if t1 in protecting[g1] and t2 in protecting[g2]
+                        and leads_back(t1, g1, {g1: t1, g2: t2}, nid, ev.target)
+                        and leads_back(t2, g2, {g1: t1, g2: t2}, nid, ev.target)]
+                if both:
+                    dup.append((g1, g2, both[0]))
+        if dup:
             counts["duplicated"] += 1
-            findings.append(Finding("R3", "R3-maybe-duplicate", n.loc,
-                                    f"{what}: groups {groups} may each be active here, and each one's "
-                                    f"restart point leads back here (not checked for the same context)",
-                                    {"groups": groups}, "info"))
+            classes[n.loc] = "duplicated"
+            g1, g2, (t1, t2) = dup[0]
+            findings.append(Finding(
+                "R3", "R3-duplicate", n.loc,
+                f"{what}: groups {g1} and {g2} can be in force together here "
+                f"(set at {prog.where(sites[t1].loc)} and {prog.where(sites[t2].loc)}), and each one's "
+                f"restart point leads back here, so a restart may request this twice",
+                {"groups": sorted({g for d in dup for g in d[:2]}),
+                 "example": [prog.where(sites[t1].loc), prog.where(sites[t2].loc)]}))
+        elif len(groups) >= 2:
+            counts["protected-separately"] += 1
+            classes[n.loc] = "protected-separately"   # several groups protect it, never together
         elif groups:
             counts["protected"] += 1
+            classes[n.loc] = "protected"
+        elif later:
+            counts["protected-later"] += 1
+            classes[n.loc] = "protected-later"   # a restart point schedules work that re-requests it
+        elif active and (win := covered_after(nid, ev.target)) is not None:
+            gap, i = win
+            counts["window"] += 1
+            classes[n.loc] = "window"
+            findings.append(Finding(
+                "R3", "R3-window", n.loc,
+                f"{what}: protected only once the phase change at {prog.where(sites[i].loc)} commits "
+                f"({gap - 1} instruction(s) in between, plus the phase change's own entry); a restart "
+                f"before that relaunches the old phase and loses the request",
+                {"gap": gap - 1, "site": prog.where(sites[i].loc)}, "info"))
         elif active:
-            counts["unprotected"] += 1
-            findings.append(Finding("R3", "R3-unprotected", n.loc,
-                                    f"{what}: no active group's restart point leads back here; "
-                                    f"a restart after it loses the request", {}))
+            kind, state = request_kind(ev.target)
+            org = origin(nid)
+            if org is not None and kind != "display":
+                kind = org
+            counts[f"unprotected-{kind}"] += 1
+            classes[n.loc] = f"unprotected-{kind}"
+            if kind in ORIGIN_TEXT:
+                findings.append(Finding(
+                    "R3", f"R3-unprotected-{kind}", n.loc,
+                    f"{what}: no active group's restart point leads back here; {ORIGIN_TEXT[kind]}",
+                    {"writes": state}, "info"))
+            elif kind == "display":
+                findings.append(Finding(
+                    "R3", "R3-unprotected-display", n.loc,
+                    f"{what}: no active group's restart point leads back here, but the request "
+                    f"only updates the display; a restart after it loses that display update", {}, "info"))
+            else:
+                findings.append(Finding(
+                    "R3", "R3-unprotected", n.loc,
+                    f"{what}: no active group's restart point leads back here; a restart after it "
+                    f"loses the request"
+                    + (f" (it writes {', '.join(state[:6])}{' ...' if len(state) > 6 else ''})" if state else ""),
+                    {"writes": state}))
         elif unknown:
             counts["unknown"] += 1
+            classes[n.loc] = "unknown"
         else:
             counts["no-active-group"] += 1
+            classes[n.loc] = "no-active-group"
     return dict(counts)
 
 
@@ -422,6 +642,13 @@ def _region(cfg, start: NodeId, group: int, flow_sites: dict[NodeId, set[int]], 
     return order
 
 
+def _flag_words(prog: Program) -> set[int]:
+    """Words that hold independent flag bits. R2 works on whole words, so a flag
+    word set in the window and read on relaunch usually concerns different bits."""
+    pat = re.compile(r"^(FLAGWRD\d+|FLGWRD\d+|DAPBOOLS|RCSFLAGS|STATE)$")
+    return {a for nm, a in prog.erasable_symbols.items() if pat.match(nm)}
+
+
 def _r2(prog, cfg, sites, flow, site_relaunch, findings) -> dict:
     excluded = _excluded(prog)
     eff_cache: dict[NodeId, object] = {}
@@ -437,19 +664,31 @@ def _r2(prog, cfg, sites, flow, site_relaunch, findings) -> dict:
     for nid, gs in flow.direct.items():
         groups_at.setdefault(nid, set()).update(gs)
 
-    def exposed_reads(start: NodeId, group: int) -> set[int]:
-        nodes = _region(cfg, start, group, groups_at)
+    msum_cache: dict[NodeId, set[int] | None] = {}
+
+    def callees(u) -> list[NodeId]:
+        return [e.dst for e in cfg.nodes[u].succ if e.kind == "call" and e.dst is not None
+                and e.dst in cfg.nodes]
+
+    def solve_must(nodes: list[NodeId], start: NodeId, edges) -> dict[NodeId, set[int]]:
+        """Words written on every path from start to each node. On a return edge
+        the callee's must-write summary is added (context-sensitive: a callee's
+        writes count for the caller that called it, not for every caller)."""
         inset = set(nodes)
-        preds: dict[NodeId, list[NodeId]] = {n: [] for n in nodes}
+        preds: dict[NodeId, list[tuple[NodeId, str]]] = {n: [] for n in nodes}
         for u in nodes:
-            if u != start and group in groups_at.get(u, ()):
-                continue
-            for e in thread_succ(cfg, u):
+            for e in edges(u):
                 if e.dst in inset:
-                    preds[e.dst].append(u)
+                    preds[e.dst].append((u, e.kind))
+        out_ret: dict[NodeId, set[int]] = {}
+        for u in nodes:
+            extra = set()
+            for c in callees(u):
+                extra |= must_summary(c)
+            out_ret[u] = extra
         allw = set()
         for u in nodes:
-            allw |= eff(u).writes
+            allw |= eff(u).writes | out_ret[u]
         must = {n: set(allw) for n in nodes}
         must[start] = set()
         changed = True
@@ -458,17 +697,44 @@ def _r2(prog, cfg, sites, flow, site_relaunch, findings) -> dict:
             for u in nodes:
                 if u == start:
                     continue
-                ps = preds[u]
-                if not ps:
-                    m = set()
-                else:
-                    m = None
-                    for p in ps:
-                        out = must[p] | eff(p).writes
-                        m = out if m is None else (m & out)
+                m = None
+                for p, kind in preds[u]:
+                    out = must[p] | eff(p).writes
+                    if kind == "ret":
+                        out = out | out_ret[p]
+                    m = out if m is None else (m & out)
+                m = m or set()
                 if m != must[u]:
                     must[u] = m
                     changed = True
+        return must
+
+    def must_summary(entry: NodeId) -> set[int]:
+        """Words a routine writes on every path from its entry to a RETURN."""
+        if entry in msum_cache:
+            return msum_cache[entry] or set()
+        msum_cache[entry] = None          # recursion: assume nothing
+        nodes = list(reach(cfg, entry, limit=1500))
+        if len(nodes) >= 1500:
+            msum_cache[entry] = set()
+            return set()
+        must = solve_must(nodes, entry, lambda u: thread_succ(cfg, u))
+        exits = [u for u in nodes if any(e.kind == "return" for e in cfg.nodes[u].succ)]
+        res: set[int] | None = None
+        for x in exits:
+            w = must[x] | eff(x).writes
+            res = w if res is None else (res & w)
+        msum_cache[entry] = res or set()
+        return msum_cache[entry]
+
+    def exposed_reads(start: NodeId, group: int) -> set[int]:
+        nodes = _region(cfg, start, group, groups_at)
+
+        def edges(u):
+            if u != start and group in groups_at.get(u, ()):
+                return ()
+            return thread_succ(cfg, u)
+        must = solve_must(nodes, start, edges)
         exp = set()
         for u in nodes:
             exp |= (eff(u).reads - must[u])
@@ -480,8 +746,9 @@ def _r2(prog, cfg, sites, flow, site_relaunch, findings) -> dict:
             w |= eff(u).writes
         return w
 
-    total = 0
-    sites_with = 0
+    flags = _flag_words(prog)
+    total = flag_total = 0
+    sites_with = flag_only = 0
     for i, s in enumerate(sites):
         if s.ret is None or cfg.node_at(s.ret) is None:
             continue
@@ -494,14 +761,23 @@ def _r2(prog, cfg, sites, flow, site_relaunch, findings) -> dict:
             for t in targets:
                 hz |= (exposed_reads(cfg.node_at(t), g) & ww)
             hz -= excluded
-            if hz:
-                sites_with += 1
-                total += len(hz)
-                names = sorted(prog.erasable_names.get(a, fmt_erasable(a)) for a in hz)
-                findings.append(Finding(
-                    "R2", "R2-reexec", s.loc,
-                    f"group {g}: {len(hz)} word(s) written after this phase point are read by the "
-                    f"relaunched code before it writes them: {', '.join(names[:8])}"
-                    + (" ..." if len(names) > 8 else ""),
-                    {"group": g, "vars": names}, "info"))
-    return {"sites_with_candidates": sites_with, "candidate_words": total}
+            fl = hz & flags
+            data = hz - flags
+            flag_total += len(fl)
+            if not data:
+                if fl:
+                    flag_only += 1
+                continue
+            sites_with += 1
+            total += len(data)
+            names = sorted(prog.erasable_names.get(a, fmt_erasable(a)) for a in data)
+            fnames = sorted(prog.erasable_names.get(a, fmt_erasable(a)) for a in fl)
+            findings.append(Finding(
+                "R2", "R2-reexec", s.loc,
+                f"group {g}: {len(data)} word(s) written after this phase point are read by the "
+                f"relaunched code before it writes them: {', '.join(names[:8])}"
+                + (" ..." if len(names) > 8 else "")
+                + (f" (and {len(fl)} flag word(s), not tracked by bit)" if fl else ""),
+                {"group": g, "vars": names, "flag_words": fnames}, "info"))
+    return {"sites_with_candidates": sites_with, "candidate_words": total,
+            "flag_word_candidates": flag_total, "sites_with_flag_words_only": flag_only}

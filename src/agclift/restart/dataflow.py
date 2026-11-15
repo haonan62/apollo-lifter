@@ -22,10 +22,21 @@ from .phases import Site
 
 TOP = "TOP"
 
-# OS internals: their effects are modelled by the conventions, so flow does not
-# descend into them.
+# OS internals: their effects are modelled by the conventions (and, for the
+# interpreter, by the interpretive nodes), so flow does not descend into them.
 OS_FILES = {"EXECUTIVE.agc", "WAITLIST.agc", "PHASE_TABLE_MAINTENANCE.agc",
-            "RESTARTS_ROUTINE.agc", "INTER-BANK_COMMUNICATION.agc"}
+            "RESTARTS_ROUTINE.agc", "INTER-BANK_COMMUNICATION.agc", "INTERPRETER.agc"}
+
+# The display layer (Pinball and the display interface). Which way a display
+# call goes depends on values (the verb and noun requested, the key the crew
+# presses), so following its bodies joins unrelated programs: NVSUB reaches the
+# extended verbs through ENTER/VERBFAN. Flow treats a display call like a
+# service call: the caller continues at its return points.
+UI_FILES = {"PINBALL_GAME__BUTTONS_AND_LIGHTS.agc", "DISPLAY_INTERFACE_ROUTINES.agc"}
+
+# Alarms and aborts: an alarm returns to its caller; an abort leaves the thread
+# for the software restart (WHIMPER/ENEMA), whose effects are not the thread's.
+ABORT_FILES = {"ALARM_AND_ABORT.agc"}
 
 THREAD_EDGES = {"fall", "branch", "skip", "call", "ret", "table", "interp", "exit", "rtb"}
 SPAWN_SERVICES = {"waitlist", "longcall", "novac", "findvac", "twiddle"}
@@ -36,17 +47,43 @@ def in_os(cfg: CFG, nid: NodeId) -> bool:
     return w is not None and w.line is not None and w.line.file in OS_FILES
 
 
+def in_ui(cfg: CFG, nid: NodeId) -> bool:
+    w = cfg.prog.word(nid[0])
+    return w is not None and w.line is not None and w.line.file in UI_FILES
+
+
+def _in_abort(cfg: CFG, nid: NodeId) -> bool:
+    w = cfg.prog.word(nid[0])
+    return w is not None and w.line is not None and w.line.file in ABORT_FILES
+
+
+def in_layer(cfg: CFG, nid: NodeId) -> bool:
+    """OS internals, the display layer or alarms/aborts: flow does not descend into them."""
+    w = cfg.prog.word(nid[0])
+    return w is not None and w.line is not None and (
+        w.line.file in OS_FILES or w.line.file in UI_FILES or w.line.file in ABORT_FILES)
+
+
 def thread_succ(cfg: CFG, nid: NodeId):
-    """Successors within a thread, not descending into OS internals or service routines."""
+    """Successors within a thread, not descending into OS internals, the display
+    layer or service routines (their conventions stand in for their bodies)."""
     n = cfg.nodes[nid]
+    inside_ui = in_ui(cfg, nid)
     for e in n.succ:
         if e.dst is None or e.kind not in THREAD_EDGES:
             continue
-        if e.kind == "call" and n.callee is not None and n.callee not in ("BANKCALL", "IBNKCALL"):
-            # calls into modelled services: the convention stands in for the body
-            if cfg.nodes.get(e.dst) is None or in_os(cfg, e.dst) or _is_service_entry(cfg, e.dst):
+        if e.kind == "call":
+            if cfg.nodes.get(e.dst) is None or in_os(cfg, e.dst):
                 continue
+            if n.callee not in (None, "BANKCALL", "IBNKCALL") and _is_service_entry(cfg, e.dst):
+                continue
+            if n.callee in ("BANKCALL", "IBNKCALL") and _is_service_entry(cfg, e.dst):
+                continue          # BANKCALL to GOFLASH etc.: the convention's returns stand in
         if in_os(cfg, e.dst):
+            continue
+        if not inside_ui and in_ui(cfg, e.dst):
+            continue
+        if _in_abort(cfg, e.dst) and not _in_abort(cfg, nid):
             continue
         yield e
 
@@ -67,6 +104,27 @@ def reach(cfg: CFG, start: NodeId, stop=None, limit: int = 200000) -> set[NodeId
             if e.dst not in seen:
                 seen.add(e.dst)
                 dq.append(e.dst)
+    return seen
+
+
+def reach_spawn(cfg: CFG, start: NodeId, limit: int = 200000) -> set[NodeId]:
+    """Like reach, but also into the jobs and tasks the reached code schedules:
+    everything a relaunched thread may eventually run, directly or through
+    the work it requests."""
+    seen = {start}
+    dq = deque([start])
+    while dq and len(seen) < limit:
+        u = dq.popleft()
+        nxt = [e.dst for e in thread_succ(cfg, u)]
+        for ev in cfg.nodes[u].events:
+            if ev.service in SPAWN_SERVICES and ev.target is not None:
+                t = cfg.node_at(ev.target)
+                if t is not None and not in_layer(cfg, t):
+                    nxt.append(t)
+        for v in nxt:
+            if v not in seen:
+                seen.add(v)
+                dq.append(v)
     return seen
 
 
@@ -102,6 +160,8 @@ class PhaseFlow:
         if entry in self._summaries:
             return self._summaries[entry]
         self._summaries[entry] = {}
+        if in_layer(self.cfg, entry):
+            return {}                 # OS, display and abort routines: their conventions stand in
         out: dict[int, set] = {}
         for u in reach(self.cfg, entry, limit=20000):
             i = self.site_at.get(u)
@@ -118,7 +178,7 @@ class PhaseFlow:
         cfg = self.cfg
         preds: dict[NodeId, int] = {}
         for nid in cfg.nodes:
-            for e in thread_succ(cfg, nid) if not in_os(cfg, nid) else ():
+            for e in thread_succ(cfg, nid) if not in_layer(cfg, nid) else ():
                 preds[e.dst] = preds.get(e.dst, 0) + 1
         # Known job/task/relaunch entries get their state from where they were
         # scheduled; other code with no predecessor starts unknown (TOP).
@@ -136,12 +196,14 @@ class PhaseFlow:
                     spawned.add(t)
         self.spawned = spawned
         top = {g: frozenset([TOP]) for g in range(1, 7)}
+        self.seeds: set[NodeId] = set()
         work = deque()
         for nid in cfg.nodes:
-            if in_os(cfg, nid):
+            if in_layer(cfg, nid):
                 continue
             if preds.get(nid, 0) == 0 and nid not in spawned:
                 self.state[nid] = dict(top)
+                self.seeds.add(nid)
                 work.append(nid)
         while work:
             u = work.popleft()
@@ -162,14 +224,14 @@ class PhaseFlow:
             for ev in n.events:
                 if ev.service in SPAWN_SERVICES and ev.target is not None:
                     t = cfg.node_at(ev.target)
-                    if t is not None and not in_os(cfg, t):
+                    if t is not None and not in_layer(cfg, t):
                         outs.append((t, st_out))
             # code a restart after this site relaunches starts with the new setting
             i = self.site_at.get(u)
             if i is not None:
                 for loc in self.relaunch.get(i, ()):
                     t = cfg.node_at(loc)
-                    if t is not None and not in_os(cfg, t):
+                    if t is not None and not in_layer(cfg, t):
                         outs.append((t, st_out))
             for v, s in outs:
                 cur = self.state.get(v)

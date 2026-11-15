@@ -142,6 +142,14 @@ class CFG:
 
     def _build(self) -> None:
         words = self.prog.words
+        # Return cells: erasable words a QXCH saves Q into. `TC cell` then
+        # returns through the saved address (e.g. "EXTEND; QXCH RTRN ... TC RTRN").
+        self.return_cells: set[int] = set()
+        for w in words.values():
+            if w.kind == "basic" and w.extend:
+                i = decode(w.value, True)
+                if i.op == "QXCH":
+                    self.return_cells.add(i.k)
         for loc in sorted(words):
             w = words[loc]
             if w.kind == "basic":
@@ -263,6 +271,9 @@ class CFG:
             self.unresolved.append((n.id, "TC A/L"))
             return
         target = self._target_loc(loc, i.k, w.target)
+        if target is None and i.k in self.return_cells:
+            n.succ.append(Edge(None, "return", f"TC {i.k:04o} (saved Q)"))
+            return
         if target is None:
             # into erasable: GOLOC-style code built at run time, or a computed address
             n.succ.append(Edge(None, "erasable_call", f"TC {i.k:04o}"))

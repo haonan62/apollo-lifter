@@ -165,8 +165,8 @@ asynchronous sources may also zero the word being accessed.
 |---|---|---|
 | R0 | emulated PHASCHNG + phase dataflow | 25 cross-bank PHSNAME tears; 5 `2PHSCHNG` TBASE-after-commit windows |
 | R1 | table decode + emulated RESTARTS | all entries consistent |
-| R2 | must-write dataflow (first cut) | 77 candidate sites |
-| R3 | phase dataflow + reachability | 51 unprotected, 36 possibly duplicated (candidates) |
+| R2 | must-write dataflow with callee summaries | 67 candidate sites, 1202 data words (flag words listed apart) |
+| R3 | phase flow, pairwise joint flow, phase guards; cross-checked in Datalog | 15 unprotected state-changing requests, 1 window (`ENGOFTSK`), 5 duplicates (1 known false positive) |
 | R4 | emulated STARTSB2 | locks cleared; CH14 keeps only gyro enable (bit 6); LGYRO never re-taken by a restart point |
 | R5 | phase dataflow | no conflict found |
 | R6 | constant delays + relaunched tasks | all within 1..16250 cs; activity duration not checked |

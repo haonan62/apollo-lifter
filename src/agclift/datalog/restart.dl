@@ -1,0 +1,68 @@
+// Restart-phase flow and R3 protection over facts exported by agclift.
+//
+// Runs under Soufflé (souffle -F facts -D out restart.dl) or agclift's own
+// engine (agclift datalog). Nodes are numbers (loc * 4 + slot); phase tokens are
+// symbols: "s<i>" for phase-change site i, "dir@<loc>" for a direct write to
+// the phase pair, "TOP" for unknown history.
+
+.decl node(n:number, where:symbol)
+.decl group(g:number)
+.decl tedge(a:number, b:number)            // successor within a thread
+.decl retcall(a:number, b:number, c:number) // a returns to b after calling c
+.decl spawn(a:number, t:number)            // a schedules a job or task at t
+.decl relaunch(a:number, t:number)         // a restart after site a relaunches t
+.decl sets(n:number, g:number, tok:symbol) // n sets group g's phase to tok
+.decl seed(n:number)                       // entry with no known history
+.decl relaunch_g(tok:symbol, g:number, t:number) // with tok in force for g, a restart relaunches t
+.decl has_relaunch(tok:symbol, g:number)   // tok leaves group g active
+.decl request(n:number, t:number)          // n asks the Executive/Waitlist to run t
+.input node
+.input group
+.input tedge
+.input retcall
+.input spawn
+.input relaunch
+.input sets
+.input seed
+.input relaunch_g
+.input has_relaunch
+.input request
+
+// --- phase setting in force on entry to each node (may-analysis) ----------
+.decl sets_g(n:number, g:number)
+.decl in_force(n:number, g:number, tok:symbol)
+.decl out_force(n:number, g:number, tok:symbol)
+.decl callee(c:number)
+.decl sreach(c:number, n:number)
+.decl summary(c:number, g:number, tok:symbol)
+.output in_force
+
+sets_g(N, G) :- sets(N, G, _).
+in_force(N, G, "TOP") :- seed(N), group(G).
+out_force(N, G, T) :- in_force(N, G, T), !sets_g(N, G).
+out_force(N, G, T) :- sets(N, G, T), in_force(N, _, _).
+in_force(M, G, T) :- out_force(N, G, T), tedge(N, M).
+in_force(T, G, X) :- out_force(N, G, X), spawn(N, T).
+in_force(T, G, X) :- out_force(N, G, X), relaunch(N, T).
+
+// a call may make any phase update its callee can reach (weak update on return)
+callee(C) :- retcall(_, _, C).
+sreach(C, C) :- callee(C).
+sreach(C, M) :- sreach(C, N), tedge(N, M).
+summary(C, G, T) :- sreach(C, N), sets(N, G, T).
+in_force(M, G, T) :- retcall(N, M, C), out_force(N, _, _), summary(C, G, T).
+
+// --- R3: is each request redone by an active group's restart point? -------
+.decl treach(r:number, n:number)
+.decl active(n:number)
+.decl protected(n:number)
+.decl unprotected(n:number)
+.output protected
+.output unprotected
+
+treach(R, R) :- relaunch_g(_, _, R).
+treach(R, M) :- treach(R, N), tedge(N, M).
+active(N) :- request(N, _), in_force(N, G, T), has_relaunch(T, G).
+protected(N) :- request(N, R), in_force(N, G, T), relaunch_g(T, G, R).
+protected(N) :- request(N, _), in_force(N, G, T), relaunch_g(T, G, R), treach(R, N).
+unprotected(N) :- active(N), !protected(N).

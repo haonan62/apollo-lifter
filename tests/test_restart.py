@@ -94,3 +94,29 @@ def test_r4_to_r9(analysis):
     assert F["r8"].get("flag_first", 0) == 4 and "mismatch" not in F["r8"] and "no_flag" not in F["r8"]
     assert F["r9"]["phaschng_writes_nonnegative"] == 140
     assert not [x for x in analysis.findings if x.code in ("R9-negative", "R9-inconsistent", "R6-delay")]
+
+
+@pytest.mark.slow
+def test_r3_contexts(analysis):
+    prog = analysis.prog
+    by = {}
+    for x in analysis.findings:
+        if x.rule == "R3":
+            by.setdefault(x.code, []).append(prog.where(x.loc))
+    # the engine-off task is scheduled just before the 2PHSCHNG that protects it
+    assert by.get("R3-window") == ["P40-P47.agc:593"]
+    # duplicates need both groups in force together: SERVICER's own FINDVAC is not one
+    dups = by.get("R3-duplicate", [])
+    assert "SERVICER.agc:107" not in dups and dups
+    # Pinball's key path no longer joins every program to the extended verbs
+    assert not [w for w in dups if w.startswith("EXTENDED_VERBS.agc")]
+    assert all(w.startswith("EXTENDED_VERBS.agc") for w in by.get("R3-unprotected-crew", []))
+
+
+@pytest.mark.slow
+def test_datalog_agrees_with_python(analysis):
+    from agclift.datalog.export import crosscheck, run
+    d = crosscheck(analysis, run(analysis))
+    assert d["in_force_only_python"] == d["in_force_only_datalog"] == 0
+    assert d["in_force_python"] > 100000
+    assert d["r3_agree"]

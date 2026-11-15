@@ -1,4 +1,4 @@
-"""Command line: agclift asm | diff | lift | restart."""
+"""Command line: agclift asm | diff | lift | restart | datalog."""
 
 from __future__ import annotations
 
@@ -66,6 +66,9 @@ def cmd_restart(args) -> int:
     name = os.path.basename(os.path.normpath(args.source))
     prog = Program.from_source(_main_path(args.source), name)
     an = analyze(prog)
+    if not args.no_datalog:
+        from .datalog.export import crosscheck, run
+        an.facts["datalog"] = crosscheck(an, run(an))
     os.makedirs(args.out, exist_ok=True)
     md = os.path.join(args.out, f"{name.lower()}_restart.md")
     js = os.path.join(args.out, f"{name.lower()}_restart.json")
@@ -73,6 +76,23 @@ def cmd_restart(args) -> int:
     c = Counter(x.code for x in an.findings)
     print(f"{len(an.sites)} phase-change sites; findings: {dict(c)}")
     print(f"wrote {md} and {js}")
+    return 0
+
+
+def cmd_datalog(args) -> int:
+    import shutil
+    from .datalog.export import RULES, crosscheck, run
+    from .lift.program import Program
+    from .restart.rules import analyze
+    name = os.path.basename(os.path.normpath(args.source))
+    an = analyze(Program.from_source(_main_path(args.source), name), properties=False)
+    facts = os.path.join(args.out, "facts")
+    out = run(an, facts)
+    shutil.copy(RULES, os.path.join(args.out, "restart.dl"))
+    print(f"wrote facts to {facts} and rules to {os.path.join(args.out, 'restart.dl')}")
+    print(f"souffle: souffle -F {facts} -D {args.out} {os.path.join(args.out, 'restart.dl')}")
+    for k, v in crosscheck(an, out).items():
+        print(f"  {k}: {v}")
     return 0
 
 
@@ -95,7 +115,12 @@ def main(argv=None) -> int:
     p = sub.add_parser("restart", help="run the restart-safety analysis and write reports")
     p.add_argument("source")
     p.add_argument("-o", "--out", default="reports")
+    p.add_argument("--no-datalog", action="store_true", help="skip the Datalog cross-check")
     p.set_defaults(fn=cmd_restart)
+    p = sub.add_parser("datalog", help="export restart facts, run restart.dl, cross-check with the Python analysis")
+    p.add_argument("source")
+    p.add_argument("-o", "--out", required=True, help="directory for facts/ and restart.dl")
+    p.set_defaults(fn=cmd_datalog)
     args = ap.parse_args(argv)
     return args.fn(args)
 
