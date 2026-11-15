@@ -613,6 +613,9 @@ def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict, d
             t = cfg.node_at(a.target)
             if t is not None and reach_in_context(t, nid, ctx):
                 return True
+            tn = cfg.node_at(target) if target is not None else None
+            if t is not None and tn is not None and reach_in_context(t, tn, ctx):
+                return True
         return False
 
     counts = Counter()
@@ -639,7 +642,11 @@ def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict, d
                     continue          # group cleared at that site
                 active = True
                 targets = [a.target for a in rr.actions if a.target is not None]
-                if ev.target in targets or any(nid in reach_of(x) for x in targets):
+                # redone if the restart relaunches the work, reaches this request
+                # again, or runs the work's own code (REDO6.7 falls into DYNMDISP)
+                tnode = cfg.node_at(ev.target) if ev.target is not None else None
+                if ev.target in targets or any(nid in reach_of(x) or (tnode is not None and tnode in reach_of(x))
+                                               for x in targets):
                     protecting.setdefault(g, set()).add(t)
                 elif any(nid in eventually(x) for x in targets):
                     later = True
@@ -665,7 +672,8 @@ def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict, d
                 f"(set at {_tok_where(prog, sites, t1)} and {_tok_where(prog, sites, t2)}), and each one's "
                 f"restart point leads back here, so a restart may request this twice",
                 {"groups": sorted({g for d in dup for g in d[:2]}),
-                 "example": [_tok_where(prog, sites, t1), _tok_where(prog, sites, t2)]}))
+                 "example": [_tok_where(prog, sites, t1), _tok_where(prog, sites, t2)],
+                 "tokens": {g1: t1, g2: t2}}))
         elif len(groups) >= 2:
             counts["protected-separately"] += 1
             classes[n.loc] = "protected-separately"   # several groups protect it, never together

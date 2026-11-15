@@ -23,6 +23,10 @@ sh scripts/fetch_sources.sh
 python3 -m pip install pytest
 ```
 
+`agclift confirm` also needs a C compiler. It builds the yaAGC CPU core
+(`third_party/virtualagc/yaAGC`, GPL v2, fetched by the same script) into
+`build/agcsim/` on first use. Nothing of yaAGC is committed or distributed.
+
 ## Commands
 
 Run from the repo root with `PYTHONPATH=src` (or `pip install -e .`, which
@@ -45,10 +49,15 @@ PYTHONPATH=src python3 -m agclift datalog third_party/virtualagc/Luminary099 -o 
 ```
 
 ```bash
+PYTHONPATH=src python3 -m agclift confirm third_party/virtualagc/Luminary099
+```
+
+```bash
 python3 -m pytest -q
 ```
 
-`restart` writes `reports/<program>_restart.md` and `.json`, and runs the
+`confirm` replays the R3, R10 and R7 findings on yaAGC and writes
+`reports/<program>_confirm.md` and `.json`. `restart` writes `reports/<program>_restart.md` and `.json`, and runs the
 Datalog cross-check unless given `--no-datalog`. `datalog` writes the fact
 files and `restart.dl`; with Soufflé installed they also run as
 `souffle -F out/datalog/facts -D out/datalog out/datalog/restart.dl`.
@@ -161,6 +170,38 @@ files and `restart.dl`; with Soufflé installed they also run as
   Findings are warnings when interrupts are certainly enabled and info when
   only possibly.
 
+**Milestone 5: findings replayed on yaAGC** (`src/agclift/sim/`)
+- **Harness.**
+  - `agcshim.c` links yaAGC's CPU core (`agc_engine.c`) in place of its socket
+    layer and adds the instrumentation the experiments need: per-location
+    execution counts, output-channel logging, erasable access, state cloning,
+    and the same `GOJAM` yaAGC performs on a hardware alarm.
+  - `Sim` (ctypes) loads the rope agclift itself assembled, and checks it word
+    for word against what yaAGC loaded.
+  - Two pieces of setup took debugging. Channel 7's superbank bits must be
+    latched in `ChannelOutput`, as yaAGC's `SocketAPI.c` does; without that,
+    Pinball in banks 40–43 is unreachable and the computer TC-traps every
+    40 ms. Power-up needs consistent phase pairs, otherwise all-zero erasable
+    sends `GOPROG` into an infinite interpretive `GOTO`.
+
+    All five builds then power up into P00 and idle with no restarts.
+- **Experiments** (`sim/scenarios.py`). Phase tables are never written by
+  hand: they come from running the program's own `PHASCHNG`/`2PHSCHNG` call
+  sites in yaAGC.
+  - **`check_request`:** for each group setting the static flow says may be in
+    force, install it, perform the request from the instruction that loads its
+    delay or priority, then compare a control run (back to the idle job) with
+    a `GOJAM`.
+  - **`restart_after_site`:** a restart right after a given phase change.
+  - **`abort_sweep`:** a `GOJAM` at every instruction boundary of an abort
+    through `POODOO`.
+- **`agclift confirm`** runs these for every R3-unprotected, R3-duplicate and
+  R10-pending finding, plus the R7 abort window, and reports agreement.
+- **Static fix found by the replay.** yaAGC redid `FINDVAC DYNMDISP`:
+  `REDO6.7` doesn't request it again but falls into `DYNMDISP`'s own code. R3,
+  and its Datalog rule, now count relaunched code that runs the requested
+  work's code as protection.
+
 ## Results on Luminary 099
 
 These are from `reports/luminary099_restart.md`; the other four builds have
@@ -179,18 +220,18 @@ their own reports.
 - **R3, lost or duplicated work.** 135 Waitlist/Executive requests outside the
   display layer:
   - 30 where no group's setting is known;
-  - 48 protected directly, 3 protected by different groups in different
-    contexts, and 17 protected later through work a restart point schedules;
-  - **15 unprotected requests that change program state**, among them
+  - 52 protected directly, 3 protected by different groups in different
+    contexts, and 15 protected later through work a restart point schedules;
+  - **13 unprotected requests that change program state**, among them
     `TWIDDLE STARTP47` (nothing protects P47's start during the Waitlist
     delay);
   - 1 window: `TWIDDLE ENGOFTSK` in P40 is scheduled just before the
     `2PHSCHNG` that protects it;
   - 5 display-only, 6 crew-keyed and 6 ground-test losses, reported as info;
   - **4 duplicates.** Milestone 3's `LOTHRUST` false positive is gone, because
-    the `DVCNTR` −0 branch is now pruned. `TWIDDLE TIG-5` is no longer
-    unprotected: the `DXCH -PHASE4` that stores 4.2 is now resolved, and 4.2
-    restarts at `TIG-5`.
+    the `DVCNTR` −0 branch is now pruned. The `TWIDDLE TIG-5` at line 302 is no
+    longer unprotected: the `DXCH -PHASE4` that stores 4.2 is now resolved, and
+    4.2 restarts at `TIG-5`. The one at line 652 still is.
 - **R10, a lost throttle-up.**
   - At `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:486` P40 requests the
     `P40ZOOM` task (throttle up), and the next `2PHSCHNG` sets 3.3, "FOR ZOOM
@@ -208,6 +249,25 @@ their own reports.
   `CS`/`MASK`/`TS` while the DAP also writes it. Another 29 are info, where
   interrupts are only possibly enabled; 6 more pairs were dropped as `EQUALS`
   overlays.
+- **Replayed on yaAGC** (`reports/luminary099_confirm.md`):
+  - **R3 unprotected:** yaAGC agrees on 12 of 13. With every possible group
+    setting in turn, the work starts without a restart and never after one.
+    The other request (a `LONGCALL`) is inconclusive.
+  - **R3 duplicates:** 2 of 4 reproduce. `NOVAC 1/ACCJOB` starts 3 times
+    after the restart, against once without it. The other 2 restart neither
+    time.
+  - **R10:** both agree. `P40ZOOM` is lost in Luminary 099. Run directly, the
+    3.3 restart point schedules `ZOOM = P40ZOOMA`, `P40ZOOM` never runs and
+    `THRUST` stays 0. In Luminary 116, 131 and 210 the same restart runs
+    `P40ZOOM` 5.0 s later (`ZOOMTIME` after `TBASE3`), sets `THRUST` to
+    `BIT13` and writes channel 14 bit 4.
+  - **R7:** a `GOJAM` at each of 542 boundaries of the `POODOO` abort loses it
+    at the call and the first 27 instructions, up to the `DXCH -PHASE4` that
+    sets 4.35 (`ALARM_AND_ABORT.agc:166`). That is the static result.
+  - **Other builds:** R3 unprotected agrees on 55 requests and is inconclusive
+    on 4; R10 agrees on 5 of 5. Duplicates reproduce in only 8 of 45, so R3's
+    duplicate check over-reports. The abort window matches R7 on all four
+    Luminary builds.
 - **R2.** 67 sites with 1185 candidate data words, down from 77 sites and
   3157 in milestone 2. Another 290 flag-word candidates are listed separately.
 - **R4.** `STARTSB2` clears `IMUCADR`, `OPTCADR`, `RADCADR`, `ATTCADR`,
@@ -257,6 +317,12 @@ their own reports.
   which the GOJAM pilot showed are possible, are covered only by R0's
   torn-`PHSNAME` check.
 - **R6 bound only.** R6 doesn't check how long a T-bit phase stays active.
-- **Not yet done.** Bounded model checking (z3), timing-aware interference,
-  and confirmation on the gate-level replica or yaAGC (for example, injecting
-  a restart between the `P40ZOOM` request and the zoom) are later milestones.
+- **Replays start from P00.** `confirm` installs the phase table and performs
+  the request, but the rest of the program state is that of an idle computer
+  after power-up, and restarts land between instructions (as in yaAGC). A
+  verdict says what the restart logic does with that phase table. It doesn't
+  replay a mission: a 2PHSCHNG's other group may run its restart point on
+  unset state, as Luminary 210's P40 group 4 does, which loops on restarts.
+- **Not yet done.** Bounded model checking (z3) of the restart model,
+  timing-aware interference, and mid-instruction restarts on the gate-level
+  replica are later milestones.

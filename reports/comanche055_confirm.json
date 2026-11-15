@@ -1,0 +1,541 @@
+{
+ "program": "Comanche055",
+ "checks": [
+  {
+   "code": "R3-duplicate",
+   "where": "SXTMARK.agc:139",
+   "request": "NOVAC MKVB51",
+   "mode": "pair",
+   "verdict": "once",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "1": "P20-P25.agc:700",
+      "2": "P20-P25.agc:401"
+     },
+     "control": 1,
+     "after_restart": 1
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "SXTMARK.agc:357",
+   "request": "NOVAC MARKDISP",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "1": "R60,R62.agc:145",
+      "2": "P20-P25.agc:2918"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "SXTMARK.agc:503",
+   "request": "NOVAC MKVB51",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "1": "R60,R62.agc:145",
+      "2": "P20-P25.agc:2918"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "SXTMARK.agc:571",
+   "request": "WAITLIST ENDMARKS",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 0.05,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "1": "R60,R62.agc:145",
+      "2": "P20-P25.agc:2918"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "SXTMARK.agc:616",
+   "request": "WAITLIST MARKDIF",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 3.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "1": "R60,R62.agc:145",
+      "2": "P20-P25.agc:2918"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": "delay computed at run time; 3 s used"
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "IMU_MODE_SWITCHING_ROUTINES.agc:449",
+   "request": "WAITLIST STRTGYRO",
+   "mode": "pair",
+   "verdict": "duplicated",
+   "delay_s": 0.04,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "3": "P11.agc:204",
+      "5": "IMU_CALIBRATION_AND_ALIGNMENT.agc:991"
+     },
+     "control": 1,
+     "after_restart": 2
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "KEYRUPT,_UPRUPT.agc:58",
+   "request": "NOVAC CHARIN",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "1": "R60,R62.agc:145",
+      "2": "P20-P25.agc:2918"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "P51-P53.agc:527",
+   "request": "FINDVAC R53JOB",
+   "mode": "pair",
+   "verdict": "once",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "1": "P20-P25.agc:700",
+      "2": "P20-P25.agc:401"
+     },
+     "control": 1,
+     "after_restart": 1
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "CM_ENTRY_DIGITAL_AUTOPILOT.agc:1118",
+   "request": "WAITLIST JETCALL",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 3.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "4": "CM_ENTRY_DIGITAL_AUTOPILOT.agc:617"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": "delay computed at run time; 3 s used"
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "KALCMANU_STEERING.agc:182",
+   "request": "WAITLIST UPDTCALL",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 3.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "1": "P20-P25.agc:700",
+      "2": "P20-P25.agc:401"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": "delay computed at run time; 3 s used"
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "ANGLFIND.agc:634",
+   "request": "WAITLIST ENDMANU",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 0.02,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "1": "P20-P25.agc:700",
+      "2": "P20-P25.agc:401"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "R30.agc:123",
+   "request": "WAITLIST TICKTEST",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 0.08,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:647"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:836"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "R30.agc:134",
+   "request": "FINDVAC V82GOFF1",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:647"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:836"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "R30.agc:254",
+   "request": "NOVAC ENDEXT",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:647"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:836"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "R30.agc:260",
+   "request": "WAITLIST TICKTEST",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 1.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:647"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:836"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "P40-P47.agc:802",
+   "request": "FINDVAC S40.9",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "3": "P40-P47.agc:631",
+      "4": "P40-P47.agc:986"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "P61-P67.agc:401",
+   "request": "NOVAC P65.1",
+   "mode": "pair",
+   "verdict": "once",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "4": "REENTRY_CONTROL.agc:770",
+      "5": "P61-P67.agc:405"
+     },
+     "control": 1,
+     "after_restart": 1
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "R31.agc:48",
+   "request": "FINDVAC STATEST",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:647"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:836"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "P11.agc:226",
+   "request": "WAITLIST ATERTASK",
+   "mode": "pair",
+   "verdict": "once",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "3": "P11.agc:221",
+      "4": "P11.agc:242"
+     },
+     "control": 1,
+     "after_restart": 1
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "P11.agc:362",
+   "request": "WAITLIST READACCS",
+   "mode": "pair",
+   "verdict": "once",
+   "delay_s": 3.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "3": "P11.agc:334",
+      "5": "IMU_CALIBRATION_AND_ALIGNMENT.agc:558"
+     },
+     "control": 1,
+     "after_restart": 1
+    }
+   ],
+   "note": "delay computed at run time; 3 s used"
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "P11.agc:430",
+   "request": "FINDVAC ATERJOB",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "3": "P11.agc:242",
+      "4": "P11.agc:242"
+     },
+     "control": 8,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "SERVICER207.agc:307",
+   "request": "WAITLIST QUIKREAD",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "3": "P11.agc:204",
+      "5": "SERVICER207.agc:276"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "SERVICER207.agc:329",
+   "request": "WAITLIST SETJTAG",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 1.2,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "3": "P11.agc:204",
+      "5": "SERVICER207.agc:276"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "SERVICER207.agc:348",
+   "request": "WAITLIST READACCS",
+   "mode": "pair",
+   "verdict": "duplicated",
+   "delay_s": 2.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "3": "P11.agc:204",
+      "5": "SERVICER207.agc:340"
+     },
+     "control": 1,
+     "after_restart": 2
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "SERVICER207.agc:353",
+   "request": "FINDVAC SERVICER",
+   "mode": "pair",
+   "verdict": "once",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "3": "P11.agc:204",
+      "5": "SERVICER207.agc:340"
+     },
+     "control": 3,
+     "after_restart": 2
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "abort": null,
+ "summary": {
+  "R3-duplicate once": 6,
+  "R3-duplicate lost": 11,
+  "R3-duplicate duplicated": 2,
+  "R3-unprotected lost": 6
+ }
+}

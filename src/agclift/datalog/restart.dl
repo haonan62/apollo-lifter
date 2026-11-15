@@ -65,4 +65,5 @@ treach(R, M) :- treach(R, N), tedge(N, M).
 active(N) :- request(N, _), in_force(N, G, T), has_relaunch(T, G).
 protected(N) :- request(N, R), in_force(N, G, T), relaunch_g(T, G, R).
 protected(N) :- request(N, _), in_force(N, G, T), relaunch_g(T, G, R), treach(R, N).
+protected(N) :- request(N, W), in_force(N, G, T), relaunch_g(T, G, R), treach(R, W).   // runs the work's code
 unprotected(N) :- active(N), !protected(N).

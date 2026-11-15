@@ -189,9 +189,9 @@
   "r3": {
    "display-layer": 13,
    "unknown": 22,
-   "protected": 46,
-   "duplicated": 15,
-   "protected-later": 11,
+   "protected": 43,
+   "duplicated": 19,
+   "protected-later": 10,
    "unprotected-state": 6,
    "window": 2,
    "protected-separately": 3,
@@ -373,8 +373,8 @@
    "job_nodes_inhibited": 982
   },
   "r10": {
-   "checked": 35,
-   "stays-protected": 35,
+   "checked": 36,
+   "stays-protected": 36,
    "handoff": 0,
    "writers_by_context": {
     "1": {
@@ -425,10 +425,10 @@
    "in_force_datalog": 700844,
    "in_force_only_python": 0,
    "in_force_only_datalog": 0,
-   "protected_python": 64,
-   "protected_datalog": 64,
-   "unprotected_python": 31,
-   "unprotected_datalog": 31,
+   "protected_python": 65,
+   "protected_datalog": 65,
+   "unprotected_python": 30,
+   "unprotected_datalog": 30,
    "r3_agree": true
   }
  },
@@ -1200,6 +1200,30 @@
    "rule": "R3",
    "code": "R3-duplicate",
    "severity": "warning",
+   "where": "SXTMARK.agc:139",
+   "loc": "07,2056",
+   "label": "MKVACFND +21",
+   "message": "NOVAC MKVB51: groups 1 and 2 can be in force together here (set at P20-P25.agc:700 and P20-P25.agc:401), and each one's restart point leads back here, so a restart may request this twice",
+   "detail": {
+    "groups": [
+     1,
+     2,
+     4
+    ],
+    "example": [
+     "P20-P25.agc:700",
+     "P20-P25.agc:401"
+    ],
+    "tokens": {
+     "1": 127,
+     "2": 88
+    }
+   }
+  },
+  {
+   "rule": "R3",
+   "code": "R3-duplicate",
+   "severity": "warning",
    "where": "SXTMARK.agc:357",
    "loc": "07,2203",
    "label": "MARKET +11",
@@ -1213,7 +1237,11 @@
     "example": [
      "R60,R62.agc:145",
      "P20-P25.agc:2918"
-    ]
+    ],
+    "tokens": {
+     "1": 75,
+     "2": 94
+    }
    }
   },
   {
@@ -1233,7 +1261,11 @@
     "example": [
      "R60,R62.agc:145",
      "P20-P25.agc:2918"
-    ]
+    ],
+    "tokens": {
+     "1": 75,
+     "2": 94
+    }
    }
   },
   {
@@ -1253,7 +1285,11 @@
     "example": [
      "R60,R62.agc:145",
      "P20-P25.agc:2918"
-    ]
+    ],
+    "tokens": {
+     "1": 75,
+     "2": 94
+    }
    }
   },
   {
@@ -1273,7 +1309,11 @@
     "example": [
      "R60,R62.agc:145",
      "P20-P25.agc:2918"
-    ]
+    ],
+    "tokens": {
+     "1": 75,
+     "2": 94
+    }
    }
   },
   {
@@ -1292,7 +1332,11 @@
     "example": [
      "P11.agc:204",
      "IMU_CALIBRATION_AND_ALIGNMENT.agc:991"
-    ]
+    ],
+    "tokens": {
+     "3": 111,
+     "5": 103
+    }
    }
   },
   {
@@ -1312,7 +1356,11 @@
     "example": [
      "R60,R62.agc:145",
      "P20-P25.agc:2918"
-    ]
+    ],
+    "tokens": {
+     "1": 75,
+     "2": 94
+    }
    }
   },
   {
@@ -1332,7 +1380,11 @@
     "example": [
      "P20-P25.agc:700",
      "P20-P25.agc:401"
-    ]
+    ],
+    "tokens": {
+     "1": 127,
+     "2": 88
+    }
    }
   },
   {
@@ -1384,7 +1436,11 @@
     "example": [
      "P20-P25.agc:700",
      "P20-P25.agc:401"
-    ]
+    ],
+    "tokens": {
+     "1": 127,
+     "2": 88
+    }
    }
   },
   {
@@ -1404,7 +1460,11 @@
     "example": [
      "P20-P25.agc:700",
      "P20-P25.agc:401"
-    ]
+    ],
+    "tokens": {
+     "1": 127,
+     "2": 88
+    }
    }
   },
   {
@@ -1829,7 +1889,11 @@
     "example": [
      "P40-P47.agc:631",
      "P40-P47.agc:986"
-    ]
+    ],
+    "tokens": {
+     "3": 42,
+     "4": 50
+    }
    }
   },
   {
@@ -1843,6 +1907,29 @@
    "detail": {
     "gap": 0,
     "site": "P40-P47.agc:868"
+   }
+  },
+  {
+   "rule": "R3",
+   "code": "R3-duplicate",
+   "severity": "warning",
+   "where": "P61-P67.agc:401",
+   "loc": "26,2444",
+   "label": "P65 +3",
+   "message": "NOVAC P65.1: groups 4 and 5 can be in force together here (set at REENTRY_CONTROL.agc:770 and P61-P67.agc:405), and each one's restart point leads back here, so a restart may request this twice",
+   "detail": {
+    "groups": [
+     4,
+     5
+    ],
+    "example": [
+     "REENTRY_CONTROL.agc:770",
+     "P61-P67.agc:405"
+    ],
+    "tokens": {
+     "4": 63,
+     "5": 69
+    }
    }
   },
   {
@@ -1971,7 +2058,57 @@
     "example": [
      "P11.agc:221",
      "P11.agc:242"
-    ]
+    ],
+    "tokens": {
+     "3": 112,
+     "4": 113
+    }
+   }
+  },
+  {
+   "rule": "R3",
+   "code": "R3-duplicate",
+   "severity": "warning",
+   "where": "P11.agc:362",
+   "loc": "34,2243",
+   "label": "MATRXJOB +84",
+   "message": "WAITLIST READACCS: groups 3 and 5 can be in force together here (set at P11.agc:334 and IMU_CALIBRATION_AND_ALIGNMENT.agc:558), and each one's restart point leads back here, so a restart may request this twice",
+   "detail": {
+    "groups": [
+     3,
+     5
+    ],
+    "example": [
+     "P11.agc:334",
+     "IMU_CALIBRATION_AND_ALIGNMENT.agc:558"
+    ],
+    "tokens": {
+     "3": 114,
+     "5": 98
+    }
+   }
+  },
+  {
+   "rule": "R3",
+   "code": "R3-duplicate",
+   "severity": "warning",
+   "where": "P11.agc:430",
+   "loc": "34,2321",
+   "label": "ATERTASK +1",
+   "message": "FINDVAC ATERJOB: groups 3 and 4 can be in force together here (set at P11.agc:242 and P11.agc:242), and each one's restart point leads back here, so a restart may request this twice",
+   "detail": {
+    "groups": [
+     3,
+     4
+    ],
+    "example": [
+     "P11.agc:242",
+     "P11.agc:242"
+    ],
+    "tokens": {
+     "3": 113,
+     "4": 113
+    }
    }
   },
   {
@@ -1990,7 +2127,11 @@
     "example": [
      "P11.agc:204",
      "SERVICER207.agc:276"
-    ]
+    ],
+    "tokens": {
+     "3": 111,
+     "5": "dir@32232"
+    }
    }
   },
   {
@@ -2009,7 +2150,11 @@
     "example": [
      "P11.agc:204",
      "SERVICER207.agc:276"
-    ]
+    ],
+    "tokens": {
+     "3": 111,
+     "5": "dir@32232"
+    }
    }
   },
   {
@@ -2019,7 +2164,7 @@
    "where": "SERVICER207.agc:348",
    "loc": "37,3040",
    "label": "CHEKAVEG +5",
-   "message": "WAITLIST READACCS: groups 3 and 5 can be in force together here (set at P11.agc:204 and SERVICER207.agc:340), and each one's restart point leads back here, so a restart may request this twice",
+   "message": "WAITLIST READACCS: groups 3 and 5 can be in force together here (set at P11.agc:204 and SERVICER207.agc:276), and each one's restart point leads back here, so a restart may request this twice",
    "detail": {
     "groups": [
      3,
@@ -2027,8 +2172,12 @@
     ],
     "example": [
      "P11.agc:204",
-     "SERVICER207.agc:340"
-    ]
+     "SERVICER207.agc:276"
+    ],
+    "tokens": {
+     "3": 111,
+     "5": "dir@32232"
+    }
    }
   },
   {
@@ -2038,7 +2187,7 @@
    "where": "SERVICER207.agc:353",
    "loc": "37,3044",
    "label": "MAKESERV +1",
-   "message": "FINDVAC SERVICER: groups 3 and 5 can be in force together here (set at P11.agc:204 and SERVICER207.agc:340), and each one's restart point leads back here, so a restart may request this twice",
+   "message": "FINDVAC SERVICER: groups 3 and 5 can be in force together here (set at P11.agc:204 and SERVICER207.agc:276), and each one's restart point leads back here, so a restart may request this twice",
    "detail": {
     "groups": [
      3,
@@ -2046,8 +2195,12 @@
     ],
     "example": [
      "P11.agc:204",
-     "SERVICER207.agc:340"
-    ]
+     "SERVICER207.agc:276"
+    ],
+    "tokens": {
+     "3": 111,
+     "5": "dir@32232"
+    }
    }
   },
   {

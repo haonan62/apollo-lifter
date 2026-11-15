@@ -1,4 +1,4 @@
-"""Command line: agclift asm | diff | lift | restart | datalog."""
+"""Command line: agclift asm | diff | lift | restart | datalog | confirm."""
 
 from __future__ import annotations
 
@@ -56,6 +56,24 @@ def cmd_lift(args) -> int:
     prog = Program.from_source(_main_path(args.source), os.path.basename(os.path.normpath(args.source)))
     cfg = CFG(prog)
     print(json.dumps(cfg.stats(), indent=1))
+    return 0
+
+
+def cmd_confirm(args) -> int:
+    from .lift.program import Program
+    from .restart.rules import analyze
+    from .sim import confirm
+    name = os.path.basename(os.path.normpath(args.source))
+    an = analyze(Program.from_source(_main_path(args.source), name))
+    res = confirm.confirm(an, abort=not args.no_abort)
+    os.makedirs(args.out, exist_ok=True)
+    md = os.path.join(args.out, f"{name.lower()}_confirm.md")
+    js = os.path.join(args.out, f"{name.lower()}_confirm.json")
+    confirm.write(res, md, js)
+    print(f"checks: {res['summary']}")
+    if res.get("abort"):
+        print(f"abort: {res['abort']}")
+    print(f"wrote {md} and {js}")
     return 0
 
 
@@ -117,6 +135,11 @@ def main(argv=None) -> int:
     p.add_argument("-o", "--out", default="reports")
     p.add_argument("--no-datalog", action="store_true", help="skip the Datalog cross-check")
     p.set_defaults(fn=cmd_restart)
+    p = sub.add_parser("confirm", help="replay restart findings on the yaAGC core (needs yaAGC sources)")
+    p.add_argument("source")
+    p.add_argument("-o", "--out", default="reports")
+    p.add_argument("--no-abort", action="store_true", help="skip the R7 abort sweep")
+    p.set_defaults(fn=cmd_confirm)
     p = sub.add_parser("datalog", help="export restart facts, run restart.dl, cross-check with the Python analysis")
     p.add_argument("source")
     p.add_argument("-o", "--out", required=True, help="directory for facts/ and restart.dl")

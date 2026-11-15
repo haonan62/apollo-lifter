@@ -249,9 +249,9 @@
    "unprotected-crew": 6,
    "display-layer": 13,
    "unknown": 30,
-   "protected": 48,
-   "protected-later": 17,
-   "unprotected-state": 15,
+   "protected": 52,
+   "protected-later": 15,
+   "unprotected-state": 13,
    "duplicated": 4,
    "unprotected-display": 5,
    "protected-separately": 3,
@@ -483,10 +483,10 @@
    "in_force_datalog": 660366,
    "in_force_only_python": 0,
    "in_force_only_datalog": 0,
-   "protected_python": 55,
-   "protected_datalog": 55,
-   "unprotected_python": 50,
-   "unprotected_datalog": 50,
+   "protected_python": 59,
+   "protected_datalog": 59,
+   "unprotected_python": 46,
+   "unprotected_datalog": 46,
    "r3_agree": true
   }
  },
@@ -1506,7 +1506,11 @@
     "example": [
      "P20-P25.agc:937",
      "P40-P47.agc:276"
-    ]
+    ],
+    "tokens": {
+     "2": 68,
+     "4": 121
+    }
    }
   },
   {
@@ -1525,7 +1529,11 @@
     "example": [
      "P20-P25.agc:1327",
      "P51-P53.agc:675"
-    ]
+    ],
+    "tokens": {
+     "2": 49,
+     "4": 20
+    }
    }
   },
   {
@@ -1544,7 +1552,11 @@
     "example": [
      "P20-P25.agc:1327",
      "P51-P53.agc:675"
-    ]
+    ],
+    "tokens": {
+     "2": 49,
+     "4": 20
+    }
    }
   },
   {
@@ -1781,128 +1793,6 @@
    "rule": "R3",
    "code": "R3-unprotected",
    "severity": "warning",
-   "where": "P20-P25.agc:1012",
-   "loc": "24,3101",
-   "label": "R21LEM9 +4",
-   "message": "FINDVAC R21LEM10: no active group's restart point leads back here; a restart after it loses the request (it writes -COSB, 1/ACOSTT, 1102, 1110, 1112, 1127 ...)",
-   "detail": {
-    "writes": [
-     "-COSB",
-     "1/ACOSTT",
-     "1102",
-     "1110",
-     "1112",
-     "1127",
-     "1135",
-     "1221",
-     "1227",
-     "1235",
-     "ADDRWD",
-     "ALPHAM",
-     "ALPHAV",
-     "ATP",
-     "BASETHV",
-     "BASETIME",
-     "BETAM",
-     "BETAV",
-     "CDUSPOT",
-     "CDUSPOTX",
-     "CDUSPOTZ",
-     "DELTTFAP",
-     "DELX",
-     "DESCOUNT",
-     "DESRET",
-     "DIFEQCNT",
-     "DSKYFLAG",
-     "DT/2",
-     "E3,1503",
-     "E3,1511",
-     "E3,1517",
-     "E3,1521",
-     "E3,1527",
-     "E3,1535",
-     "E3,1543",
-     "E3,1551",
-     "E3,1553",
-     "E3,1761",
-     "E3,1767",
-     "E4,1432",
-     "E4,1440",
-     "E4,1462",
-     "E4,1470",
-     "E4,1472",
-     "E4,1474",
-     "E4,1476",
-     "E4,1500",
-     "E4,1505",
-     "E4,1514",
-     "E4,1522",
-     "E4,1530",
-     "E4,1577",
-     "E5,1643",
-     "E5,1645",
-     "E5,1647",
-     "E5,1715",
-     "E5,1723",
-     "END-E4",
-     "EPSILONT",
-     "FLAGWRD0",
-     "FLAGWRD3",
-     "FLAGWRD8",
-     "FLAGWRD9",
-     "FLGWRD10",
-     "FV",
-     "GOUT",
-     "H",
-     "HPERX",
-     "IRETURN",
-     "KEPRTN",
-     "KEYTEMP2",
-     "LASTYCMD",
-     "LMPOS",
-     "LOSCOUNT",
-     "LOSSM",
-     "LOSVDT/4",
-     "LS21X",
-     "MLOSV",
-     "MODEA",
-     "MODEB",
-     "NORRMON",
-     "PBODY",
-     "PIPTIME",
-     "RADCADR",
-     "RCV",
-     "RDES",
-     "REPOSCNT",
-     "REPOSTM",
-     "RN",
-     "RRECT",
-     "RRINDEX",
-     "RRRET",
-     "RTSTMAX",
-     "SINB",
-     "SQ",
-     "TAU.",
-     "TC",
-     "TDELTAV",
-     "TEMK",
-     "TET",
-     "TNUV",
-     "VCV",
-     "VEC1",
-     "VN",
-     "VRECT",
-     "XKEP",
-     "XKEPNEW",
-     "YV",
-     "ZV"
-    ]
-   }
-  },
-  {
-   "rule": "R3",
-   "code": "R3-unprotected",
-   "severity": "warning",
    "where": "RADAR_LEADIN_ROUTINES.agc:46",
    "loc": "25,2006",
    "label": "RADSAMP +3",
@@ -2017,30 +1907,11 @@
     "example": [
      "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:129",
      "THE_LUNAR_LANDING.agc:210"
-    ]
-   }
-  },
-  {
-   "rule": "R3",
-   "code": "R3-unprotected",
-   "severity": "warning",
-   "where": "P40-P47.agc:272",
-   "loc": "36,3336",
-   "label": "P41NORM +20",
-   "message": "FINDVAC DYNMDISP: no active group's restart point leads back here; a restart after it loses the request (it writes 1/ACOSTT, ADDRWD, CDUSPOT, CDUSPOTX, CDUSPOTZ, DELVCTL ...)",
-   "detail": {
-    "writes": [
-     "1/ACOSTT",
-     "ADDRWD",
-     "CDUSPOT",
-     "CDUSPOTX",
-     "CDUSPOTZ",
-     "DELVCTL",
-     "NORRMON",
-     "OMEGA",
-     "SQ",
-     "TEMK"
-    ]
+    ],
+    "tokens": {
+     "3": 86,
+     "4": 90
+    }
    }
   },
   {

@@ -1,0 +1,1071 @@
+{
+ "program": "Luminary099",
+ "checks": [
+  {
+   "code": "R3-unprotected",
+   "where": "IMU_MODE_SWITCHING_ROUTINES.agc:102",
+   "request": "WAITLIST IMUZERO2",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 0.32,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "INTEGRATION_INITIALIZATION.agc:1098"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:219"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:333"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:411"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:420"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:392"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:500"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "DAP_INTERFACE_SUBROUTINES.agc:98",
+   "request": "NOVAC 1/ACCJOB",
+   "mode": "pair",
+   "verdict": "duplicated",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "P20-P25.agc:937",
+      "4": "P40-P47.agc:276"
+     },
+     "control": 1,
+     "after_restart": 3
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "ATTITUDE_MANEUVER_ROUTINE.agc:1024",
+   "request": "WAITLIST GOODMANU",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 0.02,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "P20-P25.agc:1327",
+      "4": "P51-P53.agc:675"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "KALCMANU_STEERING.agc:186",
+   "request": "WAITLIST UPDTCALL",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 3.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "P20-P25.agc:1327",
+      "4": "P51-P53.agc:675"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": "delay computed at run time; 3 s used"
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "R30.agc:123",
+   "request": "WAITLIST TICKTEST",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 0.08,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "R30.agc:134",
+   "request": "FINDVAC V82GOFF1",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "R30.agc:244",
+   "request": "NOVAC ENDEXT",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "R30.agc:250",
+   "request": "WAITLIST TICKTEST",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 1.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "P20-P25.agc:1003",
+   "request": "LONGCALL R21LEM9",
+   "mode": "each",
+   "verdict": "inconclusive",
+   "delay_s": 3.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:1107"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1327"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1376"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:279"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:302"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:308"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:381"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:400"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:937"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1029"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1186"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1224"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "R60,R62.agc:178"
+     },
+     "control": 0,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "FRESH_START_AND_RESTART.agc:654"
+     },
+     "control": 0,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "RADAR_LEADIN_ROUTINES.agc:46",
+   "request": "WAITLIST RADSAMP",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 3.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "INTEGRATION_INITIALIZATION.agc:1098"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:219"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:333"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:411"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:420"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:392"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:500"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": "delay computed at run time; 3 s used"
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "RADAR_LEADIN_ROUTINES.agc:51",
+   "request": "NOVAC DORSAMP",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "INTEGRATION_INITIALIZATION.agc:1098"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:219"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:333"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:411"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:420"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:392"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:500"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "P40-P47.agc:1402",
+   "request": "TWIDDLE PITCHOFF",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 3.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "INTEGRATION_INITIALIZATION.agc:1098"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:219"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:333"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:411"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:420"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:392"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:500"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": "delay read from PITTIME; 3 s preset"
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:274",
+   "request": "TWIDDLE TIG-30.1",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 4.9,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "R60,R62.agc:178"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:263"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "5": "ASCENT_GUIDANCE.agc:45"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:706"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "P40-P47.agc:276"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:652",
+   "request": "TWIDDLE TIG-5",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 0.01,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "3": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:635"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:704",
+   "request": "TWIDDLE CLOKTASK",
+   "mode": "pair",
+   "verdict": "duplicated",
+   "delay_s": 3.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "3": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:129",
+      "4": "THE_LUNAR_LANDING.agc:210"
+     },
+     "control": 3,
+     "after_restart": 4
+    }
+   ],
+   "note": "delay computed at run time; 3 s used"
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "P40-P47.agc:371",
+   "request": "TWIDDLE STARTP47",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 3.0,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": "delay read from -EPSILON; 3 s preset"
+  },
+  {
+   "code": "R3-unprotected",
+   "where": "R31.agc:41",
+   "request": "FINDVAC V83CALL",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 0.5,
+   "then": [],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "INTEGRATION_INITIALIZATION.agc:1098"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:219"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:333"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:411"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:420"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:392"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "UPDATE_PROGRAM.agc:500"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "code": "R10-pending",
+   "where": "ASCENT_GUIDANCE.agc:495",
+   "request": "TWIDDLE ENGOFF1",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 3.0,
+   "then": [
+    "P12.agc:172"
+   ],
+   "runs": [
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:168"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:242"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:706"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "ASCENT_GUIDANCE.agc:497"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "P12.agc:128"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "P12.agc:172"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "FRESH_START_AND_RESTART.agc:654"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "5": "ASCENT_GUIDANCE.agc:45"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:706"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": "delay computed at run time; 3 s used"
+  },
+  {
+   "code": "R10-pending",
+   "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:486",
+   "request": "WAITLIST P40ZOOM",
+   "mode": "each",
+   "verdict": "lost",
+   "delay_s": 3.0,
+   "then": [
+    "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:490"
+   ],
+   "runs": [
+    {
+     "setting": {
+      "1": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:319"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:628"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "INTEGRATION_INITIALIZATION.agc:812"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "R60,R62.agc:178"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "3": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:387"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "3": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:411"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "3": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:365"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:168"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:242"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:263"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:393"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:411"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:706"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "P40-P47.agc:276"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "FRESH_START_AND_RESTART.agc:654"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:338"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:879"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "5": "ASCENT_GUIDANCE.agc:45"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:706"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "6": "P40-P47.agc:276"
+     },
+     "control": 1,
+     "after_restart": 0
+    }
+   ],
+   "note": "delay read from ZOOMTIME; 3 s preset"
+  }
+ ],
+ "abort": {
+  "from": "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3181",
+  "points": 542,
+  "completed": 514,
+  "lost": 28,
+  "lost_range": [
+   "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3181",
+   "ALARM_AND_ABORT.agc:166"
+  ],
+  "static_lost": 27
+ },
+ "summary": {
+  "R3-unprotected lost": 12,
+  "R3-duplicate duplicated": 2,
+  "R3-duplicate lost": 2,
+  "R3-unprotected inconclusive": 1,
+  "R10-pending lost": 2
+ }
+}

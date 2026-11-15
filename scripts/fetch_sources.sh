@@ -1,6 +1,6 @@
 #!/bin/sh
 # Fetch third-party inputs into third_party/ (gitignored).
-#   virtualagc:      Luminary099, Comanche055 sources (+ yaYUL as an encoding reference)
+#   virtualagc:      AGC sources (+ yaYUL as an encoding reference, yaAGC core for agclift.sim)
 #   agc_simulation:  reference rope images (roms/*.v)
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -13,7 +13,7 @@ if [ ! -d "$TP/virtualagc/.git" ]; then
 fi
 cd "$TP/virtualagc"
 git sparse-checkout init --cone
-git sparse-checkout set Luminary099 Luminary116 Luminary131 Luminary210 Comanche055 yaYUL
+git sparse-checkout set Luminary099 Luminary116 Luminary131 Luminary210 Comanche055 yaYUL yaAGC
 git checkout -q "$VAGC_REV"
 if [ ! -d "$TP/agc_simulation/.git" ]; then
   git clone --filter=blob:none --no-checkout https://github.com/virtualagc/agc_simulation "$TP/agc_simulation"

@@ -236,10 +236,10 @@
    "unprotected-crew": 10,
    "display-layer": 13,
    "unknown": 26,
-   "protected": 44,
-   "protected-later": 16,
-   "unprotected-state": 17,
-   "duplicated": 6,
+   "protected": 48,
+   "protected-later": 13,
+   "unprotected-state": 15,
+   "duplicated": 7,
    "unprotected-display": 5,
    "protected-separately": 3,
    "window": 1,
@@ -469,10 +469,10 @@
    "in_force_datalog": 705635,
    "in_force_only_python": 0,
    "in_force_only_datalog": 0,
-   "protected_python": 53,
-   "protected_datalog": 53,
-   "unprotected_python": 55,
-   "unprotected_datalog": 55,
+   "protected_python": 58,
+   "protected_datalog": 58,
+   "unprotected_python": 50,
+   "unprotected_datalog": 50,
    "r3_agree": true
   }
  },
@@ -1528,7 +1528,11 @@
     "example": [
      "P20-P25.agc:1219",
      "P40-P47.agc:323"
-    ]
+    ],
+    "tokens": {
+     "2": 68,
+     "4": 121
+    }
    }
   },
   {
@@ -1547,7 +1551,11 @@
     "example": [
      "P20-P25.agc:1340",
      "P51-P53.agc:632"
-    ]
+    ],
+    "tokens": {
+     "2": 47,
+     "4": 19
+    }
    }
   },
   {
@@ -1566,7 +1574,11 @@
     "example": [
      "P20-P25.agc:1340",
      "P51-P53.agc:632"
-    ]
+    ],
+    "tokens": {
+     "2": 47,
+     "4": 19
+    }
    }
   },
   {
@@ -1803,130 +1815,6 @@
    "rule": "R3",
    "code": "R3-unprotected",
    "severity": "warning",
-   "where": "P20-P25.agc:1006",
-   "loc": "24,3103",
-   "label": "R21LEM9 +4",
-   "message": "FINDVAC R21LEM10: no active group's restart point leads back here; a restart after it loses the request (it writes -COSB, 1/ACOSTT, 1101, 1107, 1111, 1126 ...)",
-   "detail": {
-    "writes": [
-     "-COSB",
-     "1/ACOSTT",
-     "1101",
-     "1107",
-     "1111",
-     "1126",
-     "1134",
-     "1220",
-     "1226",
-     "1234",
-     "ADDRWD",
-     "ALPHAM",
-     "ALPHAV",
-     "ATP",
-     "BASETHV",
-     "BASETIME",
-     "BETAM",
-     "BETAV",
-     "CDUSPOT",
-     "CDUSPOTX",
-     "CDUSPOTZ",
-     "DELTTFAP",
-     "DELX",
-     "DESCOUNT",
-     "DESRET",
-     "DIFEQCNT",
-     "DSKYFLAG",
-     "DT/2",
-     "E3,1503",
-     "E3,1511",
-     "E3,1517",
-     "E3,1521",
-     "E3,1527",
-     "E3,1535",
-     "E3,1543",
-     "E3,1551",
-     "E3,1553",
-     "E3,1761",
-     "E3,1767",
-     "E4,1432",
-     "E4,1440",
-     "E4,1462",
-     "E4,1470",
-     "E4,1472",
-     "E4,1474",
-     "E4,1476",
-     "E4,1500",
-     "E4,1505",
-     "E4,1514",
-     "E4,1522",
-     "E4,1530",
-     "E4,1577",
-     "E5,1643",
-     "E5,1645",
-     "E5,1647",
-     "E5,1715",
-     "E5,1723",
-     "EPSILONT",
-     "FLAGWRD0",
-     "FLAGWRD3",
-     "FLAGWRD8",
-     "FLAGWRD9",
-     "FLGWRD10",
-     "FV",
-     "GOUT",
-     "H",
-     "HPERX",
-     "IRETURN",
-     "KEPRTN",
-     "KEYTEMP2",
-     "LASTYCMD",
-     "LMPOS",
-     "LMVEL",
-     "LOSCOUNT",
-     "LOSSM",
-     "LOSVDT/4",
-     "LS21X",
-     "MLOSV",
-     "MODEA",
-     "MODEB",
-     "NORRMON",
-     "PBODY",
-     "PIPTIME",
-     "RADCADR",
-     "RCV",
-     "RDES",
-     "REPOSCNT",
-     "REPOSTM",
-     "RN",
-     "RRECT",
-     "RRINDEX",
-     "RRRET",
-     "SHAFTCMD",
-     "SING",
-     "SQ",
-     "TAU.",
-     "TC",
-     "TDELTAV",
-     "TEMK",
-     "TET",
-     "TNUV",
-     "TRUNNCMD",
-     "VCV",
-     "VMOON",
-     "VN",
-     "VRECT",
-     "XKEP",
-     "XKEPNEW",
-     "YRATE",
-     "YV",
-     "ZV"
-    ]
-   }
-  },
-  {
-   "rule": "R3",
-   "code": "R3-unprotected",
-   "severity": "warning",
    "where": "RADAR_LEADIN_ROUTINES.agc:35",
    "loc": "25,2006",
    "label": "RADSAMP +3",
@@ -1974,7 +1862,11 @@
     "example": [
      "SERVICER.agc:689",
      "P20-P25.agc:725"
-    ]
+    ],
+    "tokens": {
+     "1": 91,
+     "2": 62
+    }
    }
   },
   {
@@ -1998,6 +1890,29 @@
    "label": "ROLLOVER +5",
    "message": "NOVAC TRIMDONE: no active group's restart point leads back here, but the request only updates the display; a restart after it loses that display update",
    "detail": {}
+  },
+  {
+   "rule": "R3",
+   "code": "R3-duplicate",
+   "severity": "warning",
+   "where": "SERVICER.agc:693",
+   "loc": "33,2452",
+   "label": "HIGATASK +3",
+   "message": "FINDVAC HIGATJOB: groups 1 and 5 can be in force together here (set at SERVICER.agc:689 and SERVICER.agc:166), and each one's restart point leads back here, so a restart may request this twice",
+   "detail": {
+    "groups": [
+     1,
+     5
+    ],
+    "example": [
+     "SERVICER.agc:689",
+     "SERVICER.agc:166"
+    ],
+    "tokens": {
+     "1": 91,
+     "5": 89
+    }
+   }
   },
   {
    "rule": "R3",
@@ -2047,7 +1962,11 @@
     "example": [
      "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:383",
      "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:383"
-    ]
+    ],
+    "tokens": {
+     "3": 108,
+     "4": 108
+    }
    }
   },
   {
@@ -2079,30 +1998,11 @@
     "example": [
      "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:119",
      "THE_LUNAR_LANDING.agc:201"
-    ]
-   }
-  },
-  {
-   "rule": "R3",
-   "code": "R3-unprotected",
-   "severity": "warning",
-   "where": "P40-P47.agc:261",
-   "loc": "36,3342",
-   "label": "P41NORM +20",
-   "message": "FINDVAC DYNMDISP: no active group's restart point leads back here; a restart after it loses the request (it writes 1/ACOSTT, ADDRWD, CDUSPOT, CDUSPOTX, CDUSPOTZ, DELVCTL ...)",
-   "detail": {
-    "writes": [
-     "1/ACOSTT",
-     "ADDRWD",
-     "CDUSPOT",
-     "CDUSPOTX",
-     "CDUSPOTZ",
-     "DELVCTL",
-     "NORRMON",
-     "OMEGA",
-     "SQ",
-     "TEMK"
-    ]
+    ],
+    "tokens": {
+     "3": 80,
+     "4": 82
+    }
    }
   },
   {
