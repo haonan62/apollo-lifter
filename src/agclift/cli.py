@@ -1,4 +1,4 @@
-"""Command line: agclift asm | diff | lift | restart | datalog | confirm | model."""
+"""Command line: agclift asm | diff | lift | restart | datalog | confirm | model | timing | replica."""
 
 from __future__ import annotations
 
@@ -116,6 +116,29 @@ def cmd_timing(args) -> int:
     return 0
 
 
+def cmd_replica(args) -> int:
+    from .replica import available, report
+    os.makedirs(args.out, exist_ok=True)
+    if not args.source:
+        if not available():
+            print("agclift replica needs Icarus Verilog and scripts/fetch_sources.sh", file=sys.stderr)
+            return 2
+        name, res = "replica_instructions", report.hardware()
+        text = report.hardware_markdown(res)
+    else:
+        from .lift.program import Program
+        from .restart.rules import analyze
+        base = os.path.basename(os.path.normpath(args.source))
+        an = analyze(Program.from_source(_main_path(args.source), base), properties=False)
+        name, res = f"{base.lower()}_replica", report.rope(an, stride=args.stride, gates=not args.no_gates)
+        text = report.rope_markdown(res)
+        print(f"phase changes: {res['phase_changes']['counts']}")
+    md, js = (os.path.join(args.out, name + x) for x in (".md", ".json"))
+    report.write(res, text, md, js)
+    print(f"wrote {md} and {js}")
+    return 0
+
+
 def cmd_restart(args) -> int:
     from .lift.program import Program
     from .restart import report
@@ -189,6 +212,13 @@ def main(argv=None) -> int:
     p.add_argument("source")
     p.add_argument("-o", "--out", default="reports")
     p.set_defaults(fn=cmd_timing)
+    p = sub.add_parser("replica", help="restarts inside an instruction, on the gate-level replica (needs Icarus "
+                       "Verilog); without a source, measure the instructions and alarms")
+    p.add_argument("source", nargs="?")
+    p.add_argument("-o", "--out", default="reports")
+    p.add_argument("--stride", type=int, default=1, help="try every nth time pulse of the replica's phase change")
+    p.add_argument("--no-gates", action="store_true", help="only the emulator sweeps")
+    p.set_defaults(fn=cmd_replica)
     p = sub.add_parser("datalog", help="export restart facts, run restart.dl, cross-check with the Python analysis")
     p.add_argument("source")
     p.add_argument("-o", "--out", required=True, help="directory for facts/ and restart.dl")

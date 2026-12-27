@@ -241,6 +241,7 @@ class Sym:
         self.index: object = None
         self.steps = 0
         self.writes: list[Write] = []
+        self.reads: list[tuple[int, int, int]] = []      # (step, address, pc) of each erasable read
         self.calls: list[Call] = []
         self.stubs: dict[int, Stub] = {}
         self.stopped: str | None = None
@@ -324,7 +325,10 @@ class Sym:
             if k in self._edited:
                 raise Bound("second read of an editing register")
             self._edited.add(k)
-        return self.peek(self.eaddr(k))
+        e = self.eaddr(k)
+        if e >= 8:
+            self.reads.append((self.steps, e, self._pc))
+        return self.peek(e)
 
     def read16(self, k: int):
         k &= 0o7777

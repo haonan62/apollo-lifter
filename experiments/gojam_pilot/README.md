@@ -100,6 +100,21 @@ the T06–T10 erasure window.
    must restart at memory-cycle granularity and model the
    clear-without-rewrite window.
 
+## Later results
+
+Milestone 8 (`agclift replica`, [measurements](../../reports/replica_instructions.md))
+answers most of the questions below:
+
+- All instructions with erasable operands behave as `DXCH` does.
+- The natural alarm at about 60 ms was RUPT lock (5097 cycles with interrupts
+  inhibited).
+- `VFAIL` was filtered out: it must last a few hundred microseconds. It then
+  raises `GOJAM`, at T12, as the parity and TC-trap alarms do.
+- Parity is checked on read, so an erased word causes a second restart.
+- The 100 ns pulse used here is shorter than a time pulse and can make the
+  replica write to stray addresses after the `GOJAM`. The table above also holds
+  with a 2 us pulse.
+
 ## Caveats and open questions
 
 - Erasure depends on the replica's clear-then-rewrite emulation of core. It is

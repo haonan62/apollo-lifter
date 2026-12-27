@@ -8,8 +8,8 @@ end. The outcome after the injected restart (what is relaunched, the final
 phase table, fresh start or not) is compared with the reference.
 
 Restarts land only on instruction boundaries here, as in yaAGC. The GOJAM
-pilot showed they can also land inside an instruction; that is not modelled
-in this sweep.
+pilot showed they can also land inside an instruction; midinstr.py models that,
+not this sweep.
 """
 
 from __future__ import annotations
@@ -66,8 +66,8 @@ def _emu(prog: Program, state: dict[int, int]) -> Emu:
 
 
 def _outcome(prog: Program, e: Emu, calls_from: int, err: str | None) -> Outcome:
-    rel = sorted((c, two_cadr_loc(i["args"][0], i["args"][1]))
-                 for c, i in e.calls[calls_from:] if c in SERVICES)
+    rel = sorted(((c, two_cadr_loc(i["args"][0], i["args"][1])) for c, i in e.calls[calls_from:] if c in SERVICES),
+                 key=lambda r: (r[0], -1 if r[1] is None else r[1]))
     phases = tuple(e.peek(prog.erasable(f"PHASE{g}")) for g in range(1, 7))
     return Outcome(e.stopped, tuple(rel), phases, err)
 

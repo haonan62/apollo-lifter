@@ -34,6 +34,10 @@ unavailable):
 python3 -m pip install z3-solver
 ```
 
+`agclift replica` needs Icarus Verilog (`brew install icarus-verilog`). It
+compiles the gate-level AGC netlist (`third_party/agc_simulation`, MIT, fetched
+by the same script) into `build/replica/`.
+
 ## Commands
 
 Run from the repo root with `PYTHONPATH=src` (or `pip install -e .`, which
@@ -68,9 +72,18 @@ PYTHONPATH=src python3 -m agclift timing third_party/virtualagc/Luminary099
 ```
 
 ```bash
+PYTHONPATH=src python3 -m agclift replica third_party/virtualagc/Luminary099
+```
+
+```bash
 python3 -m pytest -q
 ```
 
+`replica` sweeps restarts inside instructions and writes
+`reports/<program>_replica.md` and `.json`. With a full sweep of the gate-level
+phase change it takes about 15 minutes; `--stride 7` samples that part and
+`--no-gates` skips the netlist. Without a source it measures the instructions
+and alarms (`reports/replica_instructions.md`).
 `timing` replays each R11 race on yaAGC with a real interrupt at every
 instruction boundary, measures how long each restart finding stays open, and
 writes `reports/<program>_timing.md` and `.json` (about a minute).
@@ -226,7 +239,7 @@ files and `restart.dl`; with Soufflé installed they also run as
 - **Symbolic executor** (`symex.py`). Runs lifted basic code with any word,
   channel or register unknown, and follows every path z3 finds possible. A
   limit that is hit is reported as "bound", never as proved.
-- **Contracts** (`checks.py`, M1–M13). The program's own `PHASCHNG`,
+- **Contracts** (`checks.py`, M1–M15). The program's own `PHASCHNG`,
   `2PHSCHNG`, `GOPROG3`, `RESTARTS` and `LONGCALL` run from arbitrary memory
   against what the spec says they do.
 - **Per-site tears** (`tears.py`). A restart after every single write of every
@@ -273,6 +286,30 @@ files and `restart.dl`; with Soufflé installed they also run as
     builds, by runs started mid-program on memory the program hadn't set up;
   - **contexts.** `TC RESUME` doesn't return, and code after a crew wait is a
     job's, while code after `FIXDELAY` is a task's.
+
+**Milestone 8: restarts inside an instruction** (`src/agclift/replica/`,
+`src/agclift/restart/midinstr.py`)
+- **Bench** (`tb.v`, `__init__.py`). Starts any instruction of any rope on the
+  gate-level replica with chosen registers and memory, raises `GOJAM` at a
+  chosen time pulse, and reports memory, the alarm line that fired and the rope
+  words read afterwards.
+- **Measurements** (`instructions.py`). All 23 basic instructions that use an
+  erasable operand (X or X, X+1) follow one rule: words are handled one per
+  memory cycle, second word first, and each is erased from T06 to T10 of its
+  cycle, reads included.
+- **Two kinds of fault.**
+  - *Torn pair*: a `GOJAM` between the two words. Any alarm can cause it.
+  - *Erased word*: only an oscillator failure (`STRT2`) can cause it. Voltage,
+    parity, TC-trap and RUPT-lock alarms all land at T12. The next instruction
+    that touches the word fails the parity check and restarts once more; the
+    word is then 0, or what that instruction stored.
+- **Sweeps with those faults** (`midinstr.py`), in the emulator: a second
+  restart inside a restart, and an oscillator failure inside every phase change.
+- **z3** (M14, M15): the same faults inside `PHASCHNG` and `2PHSCHNG`, and in
+  the phase table check.
+- **Confirmed on the gates** (`confirm.py`), with the flight rope: every memory
+  state left inside a real phase change, and the `PHSNAME` tears followed to the
+  relaunch.
 
 ## Results on Luminary 099
 
@@ -410,6 +447,29 @@ their own reports.
     reaches P00. Luminary 116, 131 and 210 have the same window (29, 29 and
     30 instructions).
 
+- **Restarts inside an instruction** ([report](reports/luminary099_replica.md),
+  [hardware measurements](reports/replica_instructions.md)).
+  - **Ordinary alarms add nothing new to a restart in progress.** They land at
+    T12, so all they can do is split a two-word instruction. None of the 11
+    splits inside a hardware restart changes its outcome. In a phase change,
+    they cause the `PHSNAME` tears already listed under R0.
+  - **The model matches the gates.** A real phase change was restarted at all
+    1788 of its time pulses. Every memory state left was one of the 49 the
+    emulator predicts, and all 49 occurred.
+  - **The tears are real on the gates too.** 31 of 31 on Luminary 099 relaunch
+    the predicted wrong code or `EBANK`; 178 of 178 across the five builds, one
+    per site and kind.
+  - **An oscillator failure can erase a word unseen.** Erased phase words are
+    always caught (alarm 1107). The rest of the restart table has no check: an
+    erased `PHSNAME` relaunches address 0, `PHSBB` the wrong bank, and
+    `PHSPRDT` the wrong priority or kind of job. This can happen while
+    `RESTARTS` reads the table, and in phase changes at 70 of 130 sites.
+  - **z3** proves erasure harmless inside `PHASCHNG` and `2PHSCHNG` when the
+    stored phase changes (M14), except where a type B or C word reuses the old
+    priority: the routine reads it before it marks the table as changing.
+  - Other exposed words: `TIME1`/`TIME2` while they count, and the self-check's
+    saved words, whose loss leaves the memory under test unrestored.
+
 ## Limitations
 
 - **Concurrency is partly modelled.**
@@ -440,10 +500,13 @@ their own reports.
   (computed jumps, code in erasable, push-down targets). The CFG lists them.
 - **Partial emulator.** It covers basic instructions only: no interrupts,
   timing or interpreter.
-- **R7 restarts only on instruction boundaries.** The R7 sweep injects
-  restarts between instructions, as yaAGC does. Mid-instruction restarts,
-  which the GOJAM pilot showed are possible, are covered by R0's
-  torn-`PHSNAME` check and, between writes, by the model checks M3–M5.
+- **Mid-instruction coverage.** The `POODOO` abort sweep and the R3/R10 replays
+  still restart only between instructions. The mid-instruction sweeps cover the
+  hardware restart and the phase changes, not other program data (R2) that a
+  restart might find erased.
+- **Erasure is the replica's.** It replaces core memory with MRAM timed like the
+  original. When a real core plane loses a word is not measured here, and T04,
+  where the strobes meet, is undefined on the replica.
 - **R6 bound only.** R6 doesn't check how long a T-bit phase stays active.
 - **Replays start from P00.** `confirm` installs the phase table and performs
   the request, but the rest of the program state is that of an idle computer
@@ -451,13 +514,11 @@ their own reports.
   verdict says what the restart logic does with that phase table. It doesn't
   replay a mission: a 2PHSCHNG's other group may run its restart point on
   unset state, as Luminary 210's P40 group 4 does, which loops on restarts.
-- **Not yet done.** Mid-instruction restarts on the gate-level replica are a
-  later milestone.
-- **What "proved" covers.** M1–M13 hold for the routines they name, with
+- **What "proved" covers.** M1–M15 hold for the routines they name, with
   interrupts inhibited, the clock still during a run, and the assumptions the
   report lists. In particular:
-  - one restart cuts between writes, and a write is taken as atomic, although
-    the pilot showed a word can also be left as 00000 with bad parity;
+  - in M3–M5 one restart cuts between writes and a write is atomic. M14 adds
+    erased words, for one group at a time and one failure per run;
   - elapsed time is known only modulo 163.84 s, so a `TBASE` older than that is
     still misread (R6).
 

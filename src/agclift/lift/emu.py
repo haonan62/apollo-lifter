@@ -73,6 +73,7 @@ class Emu:
         self.steps = 0
         self.writes: list[Write] = []
         self.trace: list[int] = []
+        self.touched: list[int] | None = None  # set to [] to log each erasable word a step reads
         self.calls: list[tuple[str, dict]] = []
         self.stubs: dict[int, Stub] = {}      # rope loc -> stub
         self.stopped: str | None = None
@@ -120,7 +121,10 @@ class Emu:
             return W.correct(self.reg16[k])
         if k == ZERO:
             return 0
-        return self.erasable[self.erasable_pseudo(k)]
+        e = self.erasable_pseudo(k)
+        if self.touched is not None and e >= 8:
+            self.touched.append(e)
+        return self.erasable[e]
 
     def read16(self, k: int) -> int:
         k &= 0o7777

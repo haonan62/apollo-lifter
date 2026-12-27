@@ -1,7 +1,7 @@
 #!/bin/sh
 # Fetch third-party inputs into third_party/ (gitignored).
 #   virtualagc:      AGC sources (+ yaYUL as an encoding reference, yaAGC core for agclift.sim)
-#   agc_simulation:  reference rope images (roms/*.v)
+#   agc_simulation:  reference rope images (roms/*.v) and the gate-level netlist (agclift.replica)
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 TP="$ROOT/third_party"
@@ -20,7 +20,7 @@ if [ ! -d "$TP/agc_simulation/.git" ]; then
 fi
 cd "$TP/agc_simulation"
 git sparse-checkout init --cone
-git sparse-checkout set roms
+git sparse-checkout set roms components modules
 git checkout -q "$SIM_REV"
 echo "virtualagc     $(git -C "$TP/virtualagc" rev-parse HEAD)"
 echo "agc_simulation $(git -C "$TP/agc_simulation" rev-parse HEAD)"

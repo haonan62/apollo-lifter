@@ -1,0 +1,1475 @@
+{
+ "instructions": [
+  {
+   "name": "CA",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "CS",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "AD",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "MASK",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "CCS",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "INDEX",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "TS",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     true
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "XCH",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     true
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "LXCH",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     true
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "INCR",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     true
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "ADS",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     true
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "DXCH",
+   "cycles": 3,
+   "touches": [
+    [
+     1,
+     1,
+     true
+    ],
+    [
+     2,
+     0,
+     true
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "old",
+      "erased"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ],
+    [
+     [
+      2,
+      4
+     ],
+     [
+      "erased",
+      "new"
+     ],
+     [
+      "old",
+      "new"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "DAS",
+   "cycles": 3,
+   "touches": [
+    [
+     1,
+     1,
+     true
+    ],
+    [
+     2,
+     0,
+     true
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "old",
+      "erased"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ],
+    [
+     [
+      2,
+      4
+     ],
+     [
+      "erased",
+      "new"
+     ],
+     [
+      "old",
+      "new"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "QXCH",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     true
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "AUG",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     true
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "DIM",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     true
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "DCA",
+   "cycles": 3,
+   "touches": [
+    [
+     1,
+     1,
+     false
+    ],
+    [
+     2,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "old",
+      "erased"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ],
+    [
+     [
+      2,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "DCS",
+   "cycles": 3,
+   "touches": [
+    [
+     1,
+     1,
+     false
+    ],
+    [
+     2,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "old",
+      "erased"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ],
+    [
+     [
+      2,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "SU",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "MSU",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "MP",
+   "cycles": 3,
+   "touches": [
+    [
+     1,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "DV",
+   "cycles": 6,
+   "touches": [
+    [
+     1,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "INDEX (extended)",
+   "cycles": 2,
+   "touches": [
+    [
+     1,
+     0,
+     false
+    ]
+   ],
+   "mismatches": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      "erased",
+      "old"
+     ],
+     [
+      "old",
+      "old"
+     ]
+    ]
+   ]
+  }
+ ],
+ "alarms": {
+  "oscillator": {
+   "runs": 24,
+   "time_pulses": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "voltage": {
+   "runs": 34,
+   "time_pulses": [
+    12
+   ]
+  },
+  "parity": {
+   "runs": 23,
+   "time_pulses": [
+    12
+   ]
+  },
+  "tc-trap": {
+   "runs": 3,
+   "time_pulses": [
+    12
+   ]
+  },
+  "rupt-lock": {
+   "runs": 4,
+   "time_pulses": [
+    12
+   ]
+  }
+ },
+ "reread": {
+  "CA": {
+   "gojams": [
+    [
+     1,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     1,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "CS": {
+   "gojams": [
+    [
+     1,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     1,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "AD": {
+   "gojams": [
+    [
+     1,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     1,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "MASK": {
+   "gojams": [
+    [
+     1,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     1,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "CCS": {
+   "gojams": [
+    [
+     1,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     1,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "INDEX": {
+   "gojams": [
+    [
+     1,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     1,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "TS": {
+   "gojams": [
+    [
+     1,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     1,
+     5
+    ]
+   ],
+   "value": 14711,
+   "parity_good": true
+  },
+  "XCH": {
+   "gojams": [
+    [
+     1,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     1,
+     5
+    ]
+   ],
+   "value": 14711,
+   "parity_good": true
+  },
+  "LXCH": {
+   "gojams": [
+    [
+     1,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     1,
+     5
+    ]
+   ],
+   "value": 2842,
+   "parity_good": true
+  },
+  "INCR": {
+   "gojams": [
+    [
+     1,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     1,
+     5
+    ]
+   ],
+   "value": 1,
+   "parity_good": true
+  },
+  "ADS": {
+   "gojams": [
+    [
+     1,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     1,
+     5
+    ]
+   ],
+   "value": 14711,
+   "parity_good": true
+  },
+  "DXCH": {
+   "gojams": [
+    [
+     2,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     2,
+     5
+    ]
+   ],
+   "value": 14711,
+   "parity_good": true
+  },
+  "DAS": {
+   "gojams": [
+    [
+     2,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     2,
+     5
+    ]
+   ],
+   "value": 14711,
+   "parity_good": true
+  },
+  "QXCH": {
+   "gojams": [
+    [
+     2,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     2,
+     5
+    ]
+   ],
+   "value": 585,
+   "parity_good": true
+  },
+  "AUG": {
+   "gojams": [
+    [
+     2,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     2,
+     5
+    ]
+   ],
+   "value": 1,
+   "parity_good": true
+  },
+  "DIM": {
+   "gojams": [
+    [
+     2,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     2,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "DCA": {
+   "gojams": [
+    [
+     3,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     3,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "DCS": {
+   "gojams": [
+    [
+     3,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     3,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "SU": {
+   "gojams": [
+    [
+     2,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     2,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "MSU": {
+   "gojams": [
+    [
+     2,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     2,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "MP": {
+   "gojams": [
+    [
+     2,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     2,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "DV": {
+   "gojams": [
+    [
+     2,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     2,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  },
+  "INDEX (extended)": {
+   "gojams": [
+    [
+     2,
+     12
+    ]
+   ],
+   "alarms": [
+    [
+     "parity",
+     2,
+     5
+    ]
+   ],
+   "value": 0,
+   "parity_good": true
+  }
+ },
+ "clock": [
+  [
+   [
+    -1,
+    1
+   ],
+   "kept"
+  ],
+  [
+   [
+    -1,
+    2
+   ],
+   "kept"
+  ],
+  [
+   [
+    -1,
+    3
+   ],
+   "kept"
+  ],
+  [
+   [
+    -1,
+    4
+   ],
+   "kept"
+  ],
+  [
+   [
+    -1,
+    5
+   ],
+   "kept"
+  ],
+  [
+   [
+    -1,
+    6
+   ],
+   "kept"
+  ],
+  [
+   [
+    -1,
+    7
+   ],
+   "kept"
+  ],
+  [
+   [
+    -1,
+    8
+   ],
+   "kept"
+  ],
+  [
+   [
+    -1,
+    9
+   ],
+   "kept"
+  ],
+  [
+   [
+    -1,
+    10
+   ],
+   "kept"
+  ],
+  [
+   [
+    -1,
+    11
+   ],
+   "kept"
+  ],
+  [
+   [
+    -1,
+    12
+   ],
+   "kept"
+  ],
+  [
+   [
+    0,
+    1
+   ],
+   "kept"
+  ],
+  [
+   [
+    0,
+    2
+   ],
+   "kept"
+  ],
+  [
+   [
+    0,
+    3
+   ],
+   "kept"
+  ],
+  [
+   [
+    0,
+    4
+   ],
+   "TIME1 lost"
+  ],
+  [
+   [
+    0,
+    5
+   ],
+   "kept"
+  ],
+  [
+   [
+    0,
+    6
+   ],
+   "TIME1 lost"
+  ],
+  [
+   [
+    0,
+    7
+   ],
+   "TIME1 lost"
+  ],
+  [
+   [
+    0,
+    8
+   ],
+   "TIME1 lost"
+  ],
+  [
+   [
+    0,
+    9
+   ],
+   "TIME1 lost"
+  ],
+  [
+   [
+    0,
+    10
+   ],
+   "TIME1 lost"
+  ],
+  [
+   [
+    0,
+    11
+   ],
+   "kept"
+  ],
+  [
+   [
+    0,
+    12
+   ],
+   "kept"
+  ],
+  [
+   [
+    1,
+    1
+   ],
+   "kept"
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   "kept"
+  ],
+  [
+   [
+    1,
+    3
+   ],
+   "kept"
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   "TIME2 lost"
+  ],
+  [
+   [
+    1,
+    5
+   ],
+   "kept"
+  ],
+  [
+   [
+    1,
+    6
+   ],
+   "TIME2 lost"
+  ],
+  [
+   [
+    1,
+    7
+   ],
+   "TIME2 lost"
+  ],
+  [
+   [
+    1,
+    8
+   ],
+   "TIME2 lost"
+  ],
+  [
+   [
+    1,
+    9
+   ],
+   "TIME2 lost"
+  ],
+  [
+   [
+    1,
+    10
+   ],
+   "TIME2 lost"
+  ],
+  [
+   [
+    1,
+    11
+   ],
+   "kept"
+  ],
+  [
+   [
+    1,
+    12
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    1
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    2
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    3
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    4
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    5
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    6
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    7
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    8
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    9
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    10
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    11
+   ],
+   "kept"
+  ],
+  [
+   [
+    2,
+    12
+   ],
+   "kept"
+  ]
+ ]
+}

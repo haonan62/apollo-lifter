@@ -1,0 +1,2979 @@
+{
+ "program": "Luminary131",
+ "restart": [
+  {
+   "name": "restart",
+   "torn": 11,
+   "torn_changed": 0,
+   "erased": 326,
+   "erased_changed": 23,
+   "effects": {
+    "alarm 1107, fresh start": [
+     [
+      "-PHASE1",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "-PHASE2",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "-PHASE3",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "-PHASE4",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "-PHASE5",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "-PHASE6",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "PHASE2",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "PHASE2",
+      "FRESH_START_AND_RESTART.agc:327"
+     ],
+     [
+      "PHASE4",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "PHASE4",
+      "FRESH_START_AND_RESTART.agc:327"
+     ],
+     [
+      "PHASE5",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "PHASE5",
+      "FRESH_START_AND_RESTART.agc:327"
+     ],
+     [
+      "PHASE6",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "PHASE6",
+      "FRESH_START_AND_RESTART.agc:327"
+     ]
+    ],
+    "relaunches the wrong code": [
+     [
+      "PHSBB2",
+      "RESTARTS_ROUTINE.agc:66"
+     ],
+     [
+      "PHSBB4",
+      "RESTARTS_ROUTINE.agc:66"
+     ],
+     [
+      "PHSBB6",
+      "RESTARTS_ROUTINE.agc:66"
+     ]
+    ],
+    "relaunches address 0": [
+     [
+      "PHSNAME2",
+      "RESTARTS_ROUTINE.agc:66"
+     ],
+     [
+      "PHSNAME4",
+      "RESTARTS_ROUTINE.agc:66"
+     ],
+     [
+      "PHSNAME6",
+      "RESTARTS_ROUTINE.agc:66"
+     ]
+    ],
+    "relaunches it with a wrong priority or delay": [
+     [
+      "PHSPRDT4",
+      "RESTARTS_ROUTINE.agc:85"
+     ],
+     [
+      "TIME1",
+      "RESTARTS_ROUTINE.agc:124"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "restart during the erasable test",
+   "torn": 12,
+   "torn_changed": 0,
+   "erased": 334,
+   "erased_changed": 30,
+   "effects": {
+    "erasable under test is not restored": [
+     [
+      "ERESTORE",
+      "FRESH_START_AND_RESTART.agc:228"
+     ],
+     [
+      "ERESTORE",
+      "FRESH_START_AND_RESTART.agc:232"
+     ],
+     [
+      "SKEEP4",
+      "FRESH_START_AND_RESTART.agc:239"
+     ],
+     [
+      "SKEEP5",
+      "FRESH_START_AND_RESTART.agc:242"
+     ]
+    ],
+    "fresh start": [
+     [
+      "SKEEP7",
+      "FRESH_START_AND_RESTART.agc:235"
+     ],
+     [
+      "SKEEP7",
+      "FRESH_START_AND_RESTART.agc:243"
+     ]
+    ],
+    "alarm 1107, fresh start": [
+     [
+      "-PHASE1",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "-PHASE2",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "-PHASE3",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "-PHASE4",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "-PHASE5",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "-PHASE6",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "PHASE2",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "PHASE2",
+      "FRESH_START_AND_RESTART.agc:327"
+     ],
+     [
+      "PHASE4",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "PHASE4",
+      "FRESH_START_AND_RESTART.agc:327"
+     ],
+     [
+      "PHASE5",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "PHASE5",
+      "FRESH_START_AND_RESTART.agc:327"
+     ],
+     [
+      "PHASE6",
+      "FRESH_START_AND_RESTART.agc:295"
+     ],
+     [
+      "PHASE6",
+      "FRESH_START_AND_RESTART.agc:327"
+     ]
+    ],
+    "relaunches the wrong code": [
+     [
+      "PHSBB2",
+      "RESTARTS_ROUTINE.agc:66"
+     ],
+     [
+      "PHSBB4",
+      "RESTARTS_ROUTINE.agc:66"
+     ],
+     [
+      "PHSBB6",
+      "RESTARTS_ROUTINE.agc:66"
+     ]
+    ],
+    "relaunches address 0": [
+     [
+      "PHSNAME2",
+      "RESTARTS_ROUTINE.agc:66"
+     ],
+     [
+      "PHSNAME4",
+      "RESTARTS_ROUTINE.agc:66"
+     ],
+     [
+      "PHSNAME6",
+      "RESTARTS_ROUTINE.agc:66"
+     ]
+    ],
+    "relaunches it with a wrong priority or delay": [
+     [
+      "PHSPRDT4",
+      "RESTARTS_ROUTINE.agc:85"
+     ],
+     [
+      "TIME1",
+      "RESTARTS_ROUTINE.agc:124"
+     ]
+    ]
+   }
+  }
+ ],
+ "phase_changes": {
+  "counts": {
+   "old setting": 20412,
+   "alarm 1107": 6116,
+   "silent": 969,
+   "new setting": 2735,
+   "as between instructions": 24
+  },
+  "sites": 129,
+  "silent": [
+   {
+    "where": "ASCENT_GUIDANCE.agc:551",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "ASCENT_GUIDANCE.agc:515",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:831",
+     "P32-P35,_P72-P75.agc:1351"
+    ]
+   },
+   {
+    "where": "ASCENT_GUIDANCE.agc:551",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it with a wrong priority or delay",
+    "previous": [
+     "ASCENT_GUIDANCE.agc:496"
+    ]
+   },
+   {
+    "where": "ASCENT_GUIDANCE.agc:551",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "ASCENT_GUIDANCE.agc:551",
+     "ASCENT_GUIDANCE.agc:561",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+     "P12.agc:115",
+     "P12.agc:157",
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937",
+     "P40-P47.agc:265",
+     "THE_LUNAR_LANDING.agc:201",
+     "THE_LUNAR_LANDING.agc:283"
+    ]
+   },
+   {
+    "where": "ASCENT_GUIDANCE.agc:551",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "ASCENT_GUIDANCE.agc:551",
+     "ASCENT_GUIDANCE.agc:561",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+     "P12.agc:115",
+     "P12.agc:157",
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937",
+     "P40-P47.agc:265",
+     "THE_LUNAR_LANDING.agc:201",
+     "THE_LUNAR_LANDING.agc:283"
+    ]
+   },
+   {
+    "where": "ASCENT_GUIDANCE.agc:561",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "ASCENT_GUIDANCE.agc:515",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:831",
+     "P32-P35,_P72-P75.agc:1351"
+    ]
+   },
+   {
+    "where": "ASCENT_GUIDANCE.agc:561",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it with a wrong priority or delay",
+    "previous": [
+     "ASCENT_GUIDANCE.agc:496"
+    ]
+   },
+   {
+    "where": "ASCENT_GUIDANCE.agc:561",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "ASCENT_GUIDANCE.agc:551",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+     "P12.agc:115",
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937",
+     "P40-P47.agc:265",
+     "THE_LUNAR_LANDING.agc:201",
+     "THE_LUNAR_LANDING.agc:283"
+    ]
+   },
+   {
+    "where": "ASCENT_GUIDANCE.agc:561",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "ASCENT_GUIDANCE.agc:551",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+     "P12.agc:115",
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937",
+     "P40-P47.agc:265",
+     "THE_LUNAR_LANDING.agc:201",
+     "THE_LUNAR_LANDING.agc:283"
+    ]
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678"
+    ]
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+     "P12.agc:157",
+     "P40-P47.agc:108",
+     "P40-P47.agc:323"
+    ]
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+     "P12.agc:157",
+     "P40-P47.agc:108",
+     "P40-P47.agc:323"
+    ]
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:383",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P40-P47.agc:365"
+    ]
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:383",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P40-P47.agc:365"
+    ]
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:461",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:383",
+     "P40-P47.agc:365"
+    ]
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:461",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:383",
+     "P40-P47.agc:365"
+    ]
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:382",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678"
+    ]
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678"
+    ]
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678"
+    ]
+   },
+   {
+    "where": "IMU_MODE_SWITCHING_ROUTINES.agc:975",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:382",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "IMU_MODE_SWITCHING_ROUTINES.agc:975"
+    ]
+   },
+   {
+    "where": "IMU_MODE_SWITCHING_ROUTINES.agc:975",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "IMU_MODE_SWITCHING_ROUTINES.agc:975"
+    ]
+   },
+   {
+    "where": "IMU_MODE_SWITCHING_ROUTINES.agc:975",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "IMU_MODE_SWITCHING_ROUTINES.agc:975"
+    ]
+   },
+   {
+    "where": "INTEGRATION_INITIALIZATION.agc:1085",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME6",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1085",
+     "UPDATE_PROGRAM.agc:337",
+     "UPDATE_PROGRAM.agc:382",
+     "UPDATE_PROGRAM.agc:391",
+     "UPDATE_PROGRAM.agc:510"
+    ]
+   },
+   {
+    "where": "INTEGRATION_INITIALIZATION.agc:1085",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB6",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1085",
+     "UPDATE_PROGRAM.agc:337",
+     "UPDATE_PROGRAM.agc:382",
+     "UPDATE_PROGRAM.agc:391",
+     "UPDATE_PROGRAM.agc:510"
+    ]
+   },
+   {
+    "where": "INTEGRATION_INITIALIZATION.agc:1094",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297",
+     "P20-P25.agc:98"
+    ]
+   },
+   {
+    "where": "INTEGRATION_INITIALIZATION.agc:1094",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "INTEGRATION_INITIALIZATION.agc:1094",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "INTEGRATION_INITIALIZATION.agc:620",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297",
+     "P20-P25.agc:98",
+     "SERVICER.agc:353"
+    ]
+   },
+   {
+    "where": "INTEGRATION_INITIALIZATION.agc:620",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "ORBITAL_INTEGRATION.agc:751",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "INTEGRATION_INITIALIZATION.agc:620",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "ORBITAL_INTEGRATION.agc:751",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "INTEGRATION_INITIALIZATION.agc:800",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297",
+     "P20-P25.agc:98",
+     "SERVICER.agc:353"
+    ]
+   },
+   {
+    "where": "INTEGRATION_INITIALIZATION.agc:800",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "ORBITAL_INTEGRATION.agc:751",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "INTEGRATION_INITIALIZATION.agc:800",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "ORBITAL_INTEGRATION.agc:751",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "MEASUREMENT_INCORPORATION.agc:254",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "MEASUREMENT_INCORPORATION.agc:254",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "MEASUREMENT_INCORPORATION.agc:254",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "ORBITAL_INTEGRATION.agc:751",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800"
+    ]
+   },
+   {
+    "where": "ORBITAL_INTEGRATION.agc:751",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800"
+    ]
+   },
+   {
+    "where": "P12.agc:102",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P12.agc:55"
+    ]
+   },
+   {
+    "where": "P12.agc:102",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P12.agc:55"
+    ]
+   },
+   {
+    "where": "P12.agc:115",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P12.agc:102"
+    ]
+   },
+   {
+    "where": "P12.agc:115",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P12.agc:102"
+    ]
+   },
+   {
+    "where": "P12.agc:157",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678"
+    ]
+   },
+   {
+    "where": "P12.agc:157",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it with a wrong priority or delay",
+    "previous": [
+     "ASCENT_GUIDANCE.agc:496"
+    ]
+   },
+   {
+    "where": "P12.agc:157",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "ASCENT_GUIDANCE.agc:551",
+     "ASCENT_GUIDANCE.agc:561",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+     "P12.agc:115",
+     "P12.agc:157"
+    ]
+   },
+   {
+    "where": "P12.agc:157",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "ASCENT_GUIDANCE.agc:551",
+     "ASCENT_GUIDANCE.agc:561",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+     "P12.agc:115",
+     "P12.agc:157"
+    ]
+   },
+   {
+    "where": "P12.agc:55",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P12.agc:34"
+    ]
+   },
+   {
+    "where": "P12.agc:55",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P12.agc:34"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1023",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1023",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1023",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1180",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1180",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1180",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1219",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1219",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1219",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1340",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1340",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1340",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1389",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P20-P25.agc:1340"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:1389",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P20-P25.agc:1340"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:268",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297",
+     "P20-P25.agc:98"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:268",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:268",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:291",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:291",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:291",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:297",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:382",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:297",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:297",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:370",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:370",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:370",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:563",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297",
+     "P20-P25.agc:550"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:563",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:563",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:643",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:643",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:643",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:563",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:685",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:685",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:685",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:693",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:693",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:693",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:725",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:725",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:725",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:731",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:731",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:731",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "MEASUREMENT_INCORPORATION.agc:254",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:643",
+     "P20-P25.agc:685",
+     "P20-P25.agc:693",
+     "P20-P25.agc:725",
+     "P20-P25.agc:731",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:932",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT2",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P20-P25.agc:297"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:932",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME2",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P20-P25.agc:932",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB2",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "P20-P25.agc:1023",
+     "P20-P25.agc:1180",
+     "P20-P25.agc:1219",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "P20-P25.agc:268",
+     "P20-P25.agc:291",
+     "P20-P25.agc:370",
+     "P20-P25.agc:932"
+    ]
+   },
+   {
+    "where": "P32-P35,_P72-P75.agc:1351",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:382",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P32-P35,_P72-P75.agc:1351"
+    ]
+   },
+   {
+    "where": "P32-P35,_P72-P75.agc:1351",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P32-P35,_P72-P75.agc:1351"
+    ]
+   },
+   {
+    "where": "P32-P35,_P72-P75.agc:1351",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P32-P35,_P72-P75.agc:1351"
+    ]
+   },
+   {
+    "where": "P34-P35,_P74-P75.agc:931",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P32-P35,_P72-P75.agc:1351"
+    ]
+   },
+   {
+    "where": "P34-P35,_P74-P75.agc:931",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937",
+     "THE_LUNAR_LANDING.agc:283"
+    ]
+   },
+   {
+    "where": "P34-P35,_P74-P75.agc:931",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937",
+     "THE_LUNAR_LANDING.agc:283"
+    ]
+   },
+   {
+    "where": "P34-P35,_P74-P75.agc:937",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P32-P35,_P72-P75.agc:1351"
+    ]
+   },
+   {
+    "where": "P34-P35,_P74-P75.agc:937",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937",
+     "THE_LUNAR_LANDING.agc:283"
+    ]
+   },
+   {
+    "where": "P34-P35,_P74-P75.agc:937",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937",
+     "THE_LUNAR_LANDING.agc:283"
+    ]
+   },
+   {
+    "where": "P40-P47.agc:265",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678"
+    ]
+   },
+   {
+    "where": "P40-P47.agc:265",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P40-P47.agc:265"
+    ]
+   },
+   {
+    "where": "P40-P47.agc:265",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P40-P47.agc:265"
+    ]
+   },
+   {
+    "where": "P40-P47.agc:431",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:350",
+    "word": "TIME1",
+    "effect": "relaunches it with a wrong priority or delay",
+    "previous": [
+     "P40-P47.agc:584"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1019",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1036",
+     "P51-P53.agc:1083"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1019",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1036",
+     "P51-P53.agc:1083"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1036",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1019"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1036",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1019"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1050",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1066",
+     "P51-P53.agc:1071"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1050",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1066",
+     "P51-P53.agc:1071"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1066",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1050"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1066",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1050"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1071",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1066"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1071",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1066"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1083",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1066"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1083",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1066"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1696",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1696",
+     "P51-P53.agc:1715",
+     "P51-P53.agc:1728",
+     "P51-P53.agc:1849",
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:1967",
+     "P51-P53.agc:2019",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1696",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1696",
+     "P51-P53.agc:1715",
+     "P51-P53.agc:1728",
+     "P51-P53.agc:1849",
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:1967",
+     "P51-P53.agc:2019",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1715",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1696",
+     "P51-P53.agc:1715",
+     "P51-P53.agc:1728",
+     "P51-P53.agc:1849",
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:1967",
+     "P51-P53.agc:2019",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1715",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1696",
+     "P51-P53.agc:1715",
+     "P51-P53.agc:1728",
+     "P51-P53.agc:1849",
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:1967",
+     "P51-P53.agc:2019",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1728",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1715"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1728",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1715"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1770",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1728"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1770",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1728"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1849",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1849",
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:1967",
+     "P51-P53.agc:2019",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1849",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1849",
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:1967",
+     "P51-P53.agc:2019",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1858",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1849"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1858",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1849"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1934",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1858",
+     "P51-P53.agc:2019",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1934",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1858",
+     "P51-P53.agc:2019",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1967",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:1967",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:2019",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1858",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:2019",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1858",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:2219",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1696",
+     "P51-P53.agc:1715",
+     "P51-P53.agc:1728",
+     "P51-P53.agc:1849",
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:1967",
+     "P51-P53.agc:2019",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:2219",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1696",
+     "P51-P53.agc:1715",
+     "P51-P53.agc:1728",
+     "P51-P53.agc:1849",
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:1967",
+     "P51-P53.agc:2019",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:2226",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:2226",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:1858",
+     "P51-P53.agc:1934",
+     "P51-P53.agc:2219",
+     "P51-P53.agc:2226"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:632",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:632",
+     "P51-P53.agc:664",
+     "P51-P53.agc:685",
+     "P51-P53.agc:756",
+     "P51-P53.agc:802",
+     "P51-P53.agc:920"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:632",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:632",
+     "P51-P53.agc:664",
+     "P51-P53.agc:685",
+     "P51-P53.agc:756",
+     "P51-P53.agc:802",
+     "P51-P53.agc:920"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:664",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:632",
+     "P51-P53.agc:664",
+     "P51-P53.agc:685",
+     "P51-P53.agc:756",
+     "P51-P53.agc:802"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:664",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:632",
+     "P51-P53.agc:664",
+     "P51-P53.agc:685",
+     "P51-P53.agc:756",
+     "P51-P53.agc:802"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:685",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:632",
+     "P51-P53.agc:664",
+     "P51-P53.agc:685",
+     "P51-P53.agc:802"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:685",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:632",
+     "P51-P53.agc:664",
+     "P51-P53.agc:685",
+     "P51-P53.agc:802"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:756",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:632",
+     "P51-P53.agc:664",
+     "P51-P53.agc:685",
+     "P51-P53.agc:756",
+     "P51-P53.agc:802",
+     "P51-P53.agc:920"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:756",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:632",
+     "P51-P53.agc:664",
+     "P51-P53.agc:685",
+     "P51-P53.agc:756",
+     "P51-P53.agc:802",
+     "P51-P53.agc:920"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:920",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P51-P53.agc:632",
+     "P51-P53.agc:664",
+     "P51-P53.agc:685",
+     "P51-P53.agc:756",
+     "P51-P53.agc:802",
+     "P51-P53.agc:920"
+    ]
+   },
+   {
+    "where": "P51-P53.agc:920",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P51-P53.agc:632",
+     "P51-P53.agc:664",
+     "P51-P53.agc:685",
+     "P51-P53.agc:756",
+     "P51-P53.agc:802",
+     "P51-P53.agc:920"
+    ]
+   },
+   {
+    "where": "P76.agc:124",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P76.agc:124"
+    ]
+   },
+   {
+    "where": "P76.agc:124",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P76.agc:124"
+    ]
+   },
+   {
+    "where": "SERVICER.agc:166",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:382",
+    "word": "PHSPRDT5",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "SERVICER.agc:166"
+    ]
+   },
+   {
+    "where": "SERVICER.agc:166",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME5",
+    "effect": "relaunches address 0",
+    "previous": [
+     "SERVICER.agc:166"
+    ]
+   },
+   {
+    "where": "SERVICER.agc:166",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB5",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "SERVICER.agc:166"
+    ]
+   },
+   {
+    "where": "THE_LUNAR_LANDING.agc:201",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678"
+    ]
+   },
+   {
+    "where": "THE_LUNAR_LANDING.agc:201",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "THE_LUNAR_LANDING.agc:201",
+     "THE_LUNAR_LANDING.agc:38"
+    ]
+   },
+   {
+    "where": "THE_LUNAR_LANDING.agc:201",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "THE_LUNAR_LANDING.agc:201",
+     "THE_LUNAR_LANDING.agc:38"
+    ]
+   },
+   {
+    "where": "THE_LUNAR_LANDING.agc:283",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT4",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "P32-P35,_P72-P75.agc:1351"
+    ]
+   },
+   {
+    "where": "THE_LUNAR_LANDING.agc:283",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME4",
+    "effect": "relaunches address 0",
+    "previous": [
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937",
+     "THE_LUNAR_LANDING.agc:283"
+    ]
+   },
+   {
+    "where": "THE_LUNAR_LANDING.agc:283",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB4",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937",
+     "THE_LUNAR_LANDING.agc:283"
+    ]
+   },
+   {
+    "where": "UPDATE_PROGRAM.agc:192",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:382",
+    "word": "PHSPRDT6",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "UPDATE_PROGRAM.agc:192"
+    ]
+   },
+   {
+    "where": "UPDATE_PROGRAM.agc:192",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME6",
+    "effect": "relaunches address 0",
+    "previous": [
+     "UPDATE_PROGRAM.agc:192"
+    ]
+   },
+   {
+    "where": "UPDATE_PROGRAM.agc:192",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB6",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "UPDATE_PROGRAM.agc:192"
+    ]
+   },
+   {
+    "where": "UPDATE_PROGRAM.agc:305",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:249",
+    "word": "PHSPRDT6",
+    "effect": "relaunches it as the other kind of job",
+    "previous": [
+     "UPDATE_PROGRAM.agc:192"
+    ]
+   },
+   {
+    "where": "UPDATE_PROGRAM.agc:337",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME6",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1085",
+     "UPDATE_PROGRAM.agc:305",
+     "UPDATE_PROGRAM.agc:382",
+     "UPDATE_PROGRAM.agc:391"
+    ]
+   },
+   {
+    "where": "UPDATE_PROGRAM.agc:337",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB6",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1085",
+     "UPDATE_PROGRAM.agc:305",
+     "UPDATE_PROGRAM.agc:382",
+     "UPDATE_PROGRAM.agc:391"
+    ]
+   },
+   {
+    "where": "UPDATE_PROGRAM.agc:491",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME6",
+    "effect": "relaunches address 0",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1085",
+     "UPDATE_PROGRAM.agc:337",
+     "UPDATE_PROGRAM.agc:382",
+     "UPDATE_PROGRAM.agc:391"
+    ]
+   },
+   {
+    "where": "UPDATE_PROGRAM.agc:491",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB6",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "INTEGRATION_INITIALIZATION.agc:1085",
+     "UPDATE_PROGRAM.agc:337",
+     "UPDATE_PROGRAM.agc:382",
+     "UPDATE_PROGRAM.agc:391"
+    ]
+   },
+   {
+    "where": "UPDATE_PROGRAM.agc:510",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSNAME6",
+    "effect": "relaunches address 0",
+    "previous": [
+     "UPDATE_PROGRAM.agc:491"
+    ]
+   },
+   {
+    "where": "UPDATE_PROGRAM.agc:510",
+    "at": "PHASE_TABLE_MAINTENANCE.agc:387",
+    "word": "PHSBB6",
+    "effect": "relaunches the wrong code",
+    "previous": [
+     "UPDATE_PROGRAM.agc:491"
+    ]
+   }
+  ]
+ },
+ "gates": {
+  "phase_change": {
+   "where": "UPDATE_PROGRAM.agc:192",
+   "cycles": 150,
+   "points": 256,
+   "seen": {
+    "between": 227,
+    "erased": 28,
+    "torn": 1
+   },
+   "unpredicted": [],
+   "predicted": 49,
+   "never_seen": [
+    [
+     "erased",
+     [
+      [
+       53,
+       -1
+      ]
+     ]
+    ],
+    [
+     "erased",
+     [
+      [
+       49,
+       -1
+      ],
+      [
+       53,
+       3606
+      ],
+      [
+       59,
+       4099
+      ]
+     ]
+    ],
+    [
+     "erased",
+     [
+      [
+       50,
+       -1
+      ],
+      [
+       56,
+       12288
+      ],
+      [
+       59,
+       8195
+      ]
+     ]
+    ],
+    [
+     "erased",
+     [
+      [
+       50,
+       450
+      ],
+      [
+       51,
+       -1
+      ],
+      [
+       52,
+       4162
+      ],
+      [
+       56,
+       12288
+      ],
+      [
+       59,
+       8195
+      ]
+     ]
+    ],
+    [
+     "erased",
+     [
+      [
+       49,
+       -1
+      ],
+      [
+       50,
+       450
+      ],
+      [
+       51,
+       1976
+      ],
+      [
+       52,
+       4162
+      ],
+      [
+       56,
+       12288
+      ],
+      [
+       59,
+       4099
+      ]
+     ]
+    ],
+    [
+     "erased",
+     [
+      [
+       49,
+       -1
+      ],
+      [
+       50,
+       450
+      ],
+      [
+       51,
+       1976
+      ],
+      [
+       52,
+       4162
+      ],
+      [
+       56,
+       12288
+      ],
+      [
+       59,
+       4099
+      ],
+      [
+       500,
+       450
+      ],
+      [
+       565,
+       12288
+      ]
+     ]
+    ],
+    [
+     "torn",
+     [
+      [
+       50,
+       450
+      ],
+      [
+       51,
+       1976
+      ],
+      [
+       52,
+       4162
+      ],
+      [
+       56,
+       12288
+      ],
+      [
+       59,
+       4099
+      ],
+      [
+       500,
+       450
+      ],
+      [
+       565,
+       12288
+      ],
+      [
+       809,
+       4162
+      ]
+     ]
+    ],
+    [
+     "erased",
+     [
+      [
+       49,
+       -1
+      ],
+      [
+       50,
+       450
+      ],
+      [
+       51,
+       1976
+      ],
+      [
+       52,
+       4162
+      ],
+      [
+       56,
+       12288
+      ],
+      [
+       59,
+       4099
+      ],
+      [
+       500,
+       450
+      ],
+      [
+       565,
+       12288
+      ],
+      [
+       808,
+       1976
+      ],
+      [
+       809,
+       4162
+      ]
+     ]
+    ],
+    [
+     "between",
+     [
+      [
+       50,
+       450
+      ],
+      [
+       51,
+       1976
+      ],
+      [
+       52,
+       4162
+      ],
+      [
+       56,
+       12288
+      ],
+      [
+       59,
+       4096
+      ],
+      [
+       499,
+       32317
+      ],
+      [
+       500,
+       450
+      ],
+      [
+       565,
+       12288
+      ],
+      [
+       808,
+       1976
+      ],
+      [
+       809,
+       4162
+      ]
+     ]
+    ]
+   ]
+  },
+  "erased": [
+   {
+    "word": "PHSBB6",
+    "setting": "INTEGRATION_INITIALIZATION.agc:1085",
+    "gojams": 2,
+    "alarms": [
+     "oscillator",
+     "parity"
+    ],
+    "value": 0,
+    "was": 4162,
+    "alarm1107": false,
+    "control_starts": true,
+    "job_starts": false,
+    "restart_done": true
+   },
+   {
+    "word": "PHSNAME6",
+    "setting": "INTEGRATION_INITIALIZATION.agc:1085",
+    "gojams": 3,
+    "alarms": [
+     "oscillator",
+     "parity",
+     "tc-trap"
+    ],
+    "value": 0,
+    "was": 1669,
+    "alarm1107": false,
+    "control_starts": true,
+    "job_starts": false,
+    "restart_done": true
+   },
+   {
+    "word": "PHSBB2",
+    "setting": "INTEGRATION_INITIALIZATION.agc:1094",
+    "gojams": 2,
+    "alarms": [
+     "oscillator",
+     "parity"
+    ],
+    "value": 0,
+    "was": 4162,
+    "alarm1107": false,
+    "control_starts": true,
+    "job_starts": false,
+    "restart_done": true
+   },
+   {
+    "word": "PHSNAME2",
+    "setting": "INTEGRATION_INITIALIZATION.agc:1094",
+    "gojams": 3,
+    "alarms": [
+     "oscillator",
+     "parity",
+     "tc-trap"
+    ],
+    "value": 0,
+    "was": 1676,
+    "alarm1107": false,
+    "control_starts": true,
+    "job_starts": false,
+    "restart_done": true
+   },
+   {
+    "word": "PHSBB6",
+    "setting": "UPDATE_PROGRAM.agc:192",
+    "gojams": 3,
+    "alarms": [
+     "oscillator",
+     "parity",
+     "tc-trap"
+    ],
+    "value": 0,
+    "was": 4162,
+    "alarm1107": true,
+    "control_starts": true,
+    "job_starts": false,
+    "restart_done": true
+   },
+   {
+    "word": "PHSNAME6",
+    "setting": "UPDATE_PROGRAM.agc:192",
+    "gojams": 3,
+    "alarms": [
+     "oscillator",
+     "parity",
+     "tc-trap"
+    ],
+    "value": 0,
+    "was": 1976,
+    "alarm1107": false,
+    "control_starts": true,
+    "job_starts": false,
+    "restart_done": true
+   }
+  ],
+  "tears": {
+   "replayed": 31,
+   "confirmed": 31,
+   "inconclusive": [],
+   "failed": []
+  }
+ }
+}

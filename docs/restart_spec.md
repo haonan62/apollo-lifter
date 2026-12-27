@@ -136,13 +136,24 @@ hardware restart `GOPROG` → `STARTSUB`; `ENEMA` → `STARTSB1`; `GOPROG2` →
 ## 7. Restart timing (hardware)
 
 yaAGC restarts only between instructions. The gate-level replica disagrees Ⓥ
-(`experiments/gojam_pilot/`):
+(`experiments/gojam_pilot/`, `reports/replica_instructions.md`):
 - `GOJAM` aborts the instruction in progress. A two-word `DXCH` can be left
   half-written: X+1 new, X old.
 - A `GOJAM` between an erasable word's destructive read (T05–T06) and its
   rewrite (T10–T11) leaves the word `000000` with bad parity.
-- The scaler-timed hardware alarm observed lands at T12, so it can tear pairs
-  but misses the erasure window.
+- This holds for every instruction with an erasable operand, reads included.
+  Words are handled one per memory cycle, second word first.
+- Voltage-fail, parity-fail, TC-trap and RUPT-lock alarms land at T12, so they
+  can tear pairs but not erase. Standby and the night watchman enter the same
+  T12 gate in the netlist (not run). Oscillator fail (`STRT2`) acts at once, at
+  any time pulse, and is the only source that can erase.
+- Erasable parity is checked on read. Any instruction that touches an erased
+  word, a store included, raises a parity alarm and a second `GOJAM` at T12. The
+  word is then `00000` with good parity, or what the instruction stored.
+- The clock survives any T12 alarm: a count request outlives the `GOJAM`. An
+  oscillator failure during the count zeroes `TIME1` or `TIME2`.
+- `A` and `L` after a mid-instruction `GOJAM` can be old, new or zero. The
+  restart code does not rely on them.
 
 Measured on yaAGC for Luminary 099 (`agclift timing`; 1 MCT = 11.72 µs): a phase
 change takes 79–188 MCT, `GOJAM` to `ENDRSTRT` 1132 MCT, and each `TBASE` written
@@ -172,14 +183,14 @@ asynchronous sources may also zero the word being accessed.
 
 | ID | Checked by | Result |
 |---|---|---|
-| R0 | emulated PHASCHNG + phase dataflow; model checked (z3) and replayed on yaAGC | proved safe when the stored phase changes; 26 cross-bank PHSNAME tears; 5 same-bank tears that restart with the wrong EBANK; 5 `2PHSCHNG` TBASE-after-commit windows |
+| R0 | emulated PHASCHNG + phase dataflow; model checked (z3) and replayed on yaAGC and on the gate-level replica | proved safe when the stored phase changes; 26 cross-bank PHSNAME tears; 5 same-bank tears that restart with the wrong EBANK; 5 `2PHSCHNG` TBASE-after-commit windows; an oscillator failure can also erase `PHSNAME`, `PHSBB` or `PHSPRDT` unseen at 70 of 130 sites |
 | R1 | table decode + emulated RESTARTS; RESTARTS model checked | all entries consistent; every setting relaunched as stored, with the time it had left |
 | R2 | must-write dataflow with callee summaries | 67 candidate sites, 1107 data words (flag words listed apart) |
 | R3 | phase flow (with resolved direct writes and pruned CCS/TS edges), pairwise joint flow, phase guards; cross-checked in Datalog; replayed on yaAGC | 12 unprotected state-changing requests (yaAGC: 11 lost, 1 inconclusive), 1 window (`ENGOFTSK`, 119 MCT), 5 duplicates (yaAGC: 2 reproduce) |
 | R4 | emulated STARTSB2 | locks cleared; CH14 keeps only gyro enable (bit 6); after each LGYRO writer some active restart point redoes the gyro work |
 | R5 | phase dataflow | no conflict found |
 | R6 | constant delays + relaunched tasks | all within 1..16250 cs; activity duration not checked |
-| R7 | GOJAM injected at every instruction boundary (emulator and yaAGC); restart path proved never to write the restart table | hardware restart converges; POODOO abort lost if hit in its first 27 instructions (same window on yaAGC) |
+| R7 | GOJAM injected at every instruction boundary (emulator and yaAGC) and inside every instruction of the hardware restart (emulator); restart path proved never to write the restart table | hardware restart converges for every T12 alarm, but not if an oscillator failure erases a restart word `RESTARTS` is reading; POODOO abort lost if hit in its first 27 instructions (same window on yaAGC) |
 | R8 | engine-command sites | flag always updated first |
 | R9 | emulated writes + direct writers | no negative or inconsistent pairs (12 computed writers unchecked) |
 | R10 | thread contexts + requester walk; replayed on yaAGC | `P63ZOOM` (landing throttle-up and guidance hookup) and `P40ZOOM` not redone by 3.3 (`ZOOM = P40ZOOMA`; on yaAGC `THRUST` stays 0, while Luminary 116+ throttles up); `ENGOFF1` after P12's 4.2 (lost on yaAGC) |
@@ -193,7 +204,6 @@ bit. These are regression facts for the lifter.
 
 ## 10. Open
 
-- Timing of parity-fail, voltage-fail and standby alarms; whether erasable parity
-  is checked on read.
-- `Q` and central registers after a mid-instruction `GOJAM`.
+- When a real core plane, rather than the replica's MRAM, loses a word.
+- Night-watchman and standby restarts, by experiment rather than by netlist.
 - A `T3RUPT` still pending after `GOPROG2` (which leaves `TIME3` alone).

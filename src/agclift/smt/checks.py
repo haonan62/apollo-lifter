@@ -264,6 +264,31 @@ def cuts(prog: Program, s: Sym):
             yield w, dict(mem)
 
 
+def faults(prog: Program, s: Sym):
+    """Like `cuts`, for a GOJAM inside an instruction, as measured on the gate-level replica:
+    (what, address, pc, memory) for each restart word an instruction reads or writes, while
+    that word is erased. It reads back as 0, after one more restart. Half-written pairs are
+    already among the `cuts`."""
+    addrs = table_addrs(prog)
+    mem = {a: s.init(a) for a in addrs}
+    steps: dict[int, tuple[list, list]] = {}
+    for n, a, pc in s.reads:
+        if a in addrs:
+            steps.setdefault(n, ([], []))[0].append((a, pc))
+    for w in s.writes:
+        if w.addr in addrs:
+            steps.setdefault(w.step, ([], []))[1].append(w)
+    for n in sorted(steps):
+        reads, writes = steps[n]
+        written = {w.addr for w in writes}
+        for a, pc in dict.fromkeys(reads):
+            if a not in written:
+                yield "reads", a, pc, {**mem, a: 0}
+        for w in writes:
+            yield "writes", w.addr, w.pc, {**mem, w.addr: 0}
+            mem[w.addr] = w.value
+
+
 def view_equal(prog, g: int, m1: dict, m2: dict):
     """Would RESTARTS do the same for group g from both memories? The words it
     reads depend on the phase; TBASE and LONGBASE are compared whenever the phase
@@ -328,6 +353,55 @@ def check_crash(prog: Program, explored, two: bool = False) -> list[Check]:
     if two:
         out.append(body(first, w1, None))
     return out
+
+
+def check_faults(prog: Program, explored, two: bool = False) -> Check:
+    """M14: the same as M3, with the GOJAM inside an instruction."""
+    name = "2PHSCHNG" if two else "PHASCHNG"
+    c = Check(f"M14{'b' if two else 'a'}", f"An oscillator failure inside {name} is safe when the stored phase changes",
+              f"If the stored phase of {'its second group' if two else 'its group'} changes, erasing any restart word "
+              "the routine reads or writes leaves the old setting, the new setting, or a broken pair that alarm 1107 "
+              "catches.",
+              assumptions=["the phase pairs were consistent and not negative before the call",
+                           "a word is erased only while an instruction uses it, and reads back as 0 (gate-level replica)",
+                           "a type B or C word brings its own priority or delay: with the D bit off the routine reads the old "
+                           "PHSPRDT while the old phase is in force, and erasing it there goes unseen"])
+    q, w1, w, args, ex = explored
+
+    def body():
+        for p in ex.paths:
+            s = p.sym
+            g = _path_group(p, w)
+            old = {a: s.init(a) for a in table_addrs(prog)}
+            new = {a: s.peek(a) for a in table_addrs(prog)}
+            P, N = var(prog, "PHASE", g), var(prog, "-PHASE", g)
+            pre = z3.And(consistent(s.init(P), s.init(N)), (bv(old[P], 15) & 0o40000) == 0,
+                         bv(old[P], 15) != bv(new[P], 15), z3.Implies((w & 0o14000) == 0o04000, (w & 0o1000) != 0),
+                         z3.Implies((w & 0o10000) != 0, (w & 0o4000) != 0))
+            claims = [(z3.Or(z3.Not(consistent(m[P], m[N])), view_equal(prog, g, m, old), view_equal(prog, g, m, new)),
+                       f"{restart_var(prog, a)} erased as the instruction at {prog.where(pc)} {what} it")
+                      for what, a, pc, m in faults(prog, s)]
+            shown = {"W": w, "old phase": old[P], "new phase": new[P]}
+            c.require_all(p, claims, shown, pre)
+        c.paths, c.longest = len(ex.paths), ex.steps
+    return _guard(c, body)
+
+
+def check_erased_pair() -> Check:
+    """M15: with M6, an erased phase word cannot pass for another phase."""
+    c = Check("M15", "An erased phase word is caught",
+              "If one word of a consistent, non-negative phase pair is replaced by 0, the pair is inconsistent "
+              "(alarm 1107, by M6) or unchanged.", assumptions=["phases are not negative (R9)"], paths=1)
+    p, n = fresh("P"), fresh("N")
+
+    def body():
+        s = z3.Solver()
+        s.add(consistent(p, n), (p & 0o40000) == 0)
+        s.add(z3.Or(z3.And(consistent(0, n), p != 0), z3.And(consistent(p, 0), n != 0)))
+        c.queries += 1
+        if s.check() != z3.unsat:
+            c.status = "refuted"
+    return _guard(c, body)
 
 
 # ---------------------------------------------------------------------------
@@ -781,9 +855,9 @@ def run_checks(prog: Program, sites) -> list[Check]:
     m2, two = check_phaschng(prog, two=True)
     out = [m1, m2]
     if one:
-        out += check_crash(prog, one)
+        out += check_crash(prog, one) + [check_faults(prog, one)]
     if two:
-        out += check_crash(prog, two, two=True)
+        out += check_crash(prog, two, two=True) + [check_faults(prog, two, two=True)]
     out += [check_goprog3(prog), check_job(prog), check_task(prog), check_indirect_tasks(prog, uses), *check_tables(prog, phases),
-            check_longcall(prog), check_entry_frame(prog)]
+            check_longcall(prog), check_entry_frame(prog), check_erased_pair()]
     return sorted(out, key=lambda c: (int("".join(ch for ch in c.id if ch.isdigit())), c.id))

@@ -94,8 +94,8 @@
    "longest": 105,
    "counterexample": {
     "violates": "restart after the write to TBASE4 at PHASE_TABLE_MAINTENANCE.agc:360",
-    "W": "60024",
-    "old phase": "00002",
+    "W": "60404",
+    "old phase": "00040",
     "old name": "00000",
     "new name": "00000",
     "old TBASE": "00000",
@@ -117,8 +117,8 @@
    "longest": 105,
    "counterexample": {
     "violates": "restart after the write to -PHASE3 at PHASE_TABLE_MAINTENANCE.agc:344",
-    "W": "41723",
-    "old phase": "01605",
+    "W": "41773",
+    "old phase": "01600",
     "old name": "00000",
     "new name": "00000",
     "old TBASE": "00000",
@@ -252,6 +252,52 @@
    "paths": 48,
    "queries": 310,
    "longest": 732,
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "M14a",
+   "title": "An oscillator failure inside PHASCHNG is safe when the stored phase changes",
+   "claim": "If the stored phase of its group changes, erasing any restart word the routine reads or writes leaves the old setting, the new setting, or a broken pair that alarm 1107 catches.",
+   "status": "proved",
+   "assumptions": [
+    "the phase pairs were consistent and not negative before the call",
+    "a word is erased only while an instruction uses it, and reads back as 0 (gate-level replica)",
+    "a type B or C word brings its own priority or delay: with the D bit off the routine reads the old PHSPRDT while the old phase is in force, and erasing it there goes unseen"
+   ],
+   "paths": 216,
+   "queries": 216,
+   "longest": 85,
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "M14b",
+   "title": "An oscillator failure inside 2PHSCHNG is safe when the stored phase changes",
+   "claim": "If the stored phase of its second group changes, erasing any restart word the routine reads or writes leaves the old setting, the new setting, or a broken pair that alarm 1107 catches.",
+   "status": "proved",
+   "assumptions": [
+    "the phase pairs were consistent and not negative before the call",
+    "a word is erased only while an instruction uses it, and reads back as 0 (gate-level replica)",
+    "a type B or C word brings its own priority or delay: with the D bit off the routine reads the old PHSPRDT while the old phase is in force, and erasing it there goes unseen"
+   ],
+   "paths": 2160,
+   "queries": 2160,
+   "longest": 105,
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "M15",
+   "title": "An erased phase word is caught",
+   "claim": "If one word of a consistent, non-negative phase pair is replaced by 0, the pair is inconsistent (alarm 1107, by M6) or unchanged.",
+   "status": "proved",
+   "assumptions": [
+    "phases are not negative (R9)"
+   ],
+   "paths": 1,
+   "queries": 1,
+   "longest": 0,
    "counterexample": null,
    "note": ""
   }
