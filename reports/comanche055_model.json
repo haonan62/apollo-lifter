@@ -502,26 +502,6 @@
   {
    "kind": "wrong-code",
    "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "P30,P37.agc:82",
-   "label": "COMPTGO +10",
-   "group": 4,
-   "after_write": [
-    "PHSBB4"
-   ],
-   "previous": [
-    "P40-P47.agc:977",
-    "P40-P47.agc:986"
-   ],
-   "seen": [
-    "CNTNUP30 +4",
-    "PARAM30 +2"
-   ],
-   "exposed": [],
-   "new": "COMPTGO +14"
-  },
-  {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
    "where": "P40-P47.agc:1668",
    "label": "SPBIT1 +11",
    "group": 5,
@@ -530,13 +510,11 @@
    ],
    "previous": [
     "P40-P47.agc:772",
-    "P40-P47.agc:806",
-    "P40-P47.agc:868"
+    "P40-P47.agc:806"
    ],
    "seen": [
     "CORCOPY +5",
-    "ENABL1 +1",
-    "EXRSTRT +2"
+    "ENABL1 +1"
    ],
    "exposed": [],
    "new": "SPBIT1 +13"
@@ -598,6 +576,24 @@
   {
    "kind": "wrong-code",
    "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P40-P47.agc:977",
+   "label": "V99E",
+   "group": 4,
+   "after_write": [
+    "PHSBB4"
+   ],
+   "previous": [
+    "P30,P37.agc:82"
+   ],
+   "seen": [
+    "SETUPDYN +2"
+   ],
+   "exposed": [],
+   "new": "V99EJOB"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
    "where": "P40-P47.agc:986",
    "label": "V99T",
    "group": 4,
@@ -612,42 +608,6 @@
    ],
    "exposed": [],
    "new": "V99TJOB"
-  },
-  {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "P51-P53.agc:1202",
-   "label": "COARFINE +1",
-   "group": 4,
-   "after_write": [
-    "PHSBB4"
-   ],
-   "previous": [
-    "P51-P53.agc:231"
-   ],
-   "seen": [
-    "R52HA +7"
-   ],
-   "exposed": [],
-   "new": "COARFINE +3"
-  },
-  {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "P51-P53.agc:231",
-   "label": "P52C",
-   "group": 4,
-   "after_write": [
-    "PHSBB4"
-   ],
-   "previous": [
-    "P51-P53.agc:1202"
-   ],
-   "seen": [
-    "4D/SDZ +1"
-   ],
-   "exposed": [],
-   "new": "P52C +2"
   },
   {
    "kind": "wrong-code",
@@ -754,42 +714,6 @@
   {
    "kind": "wrong-ebank",
    "effect": "relaunches the old restart point with the new one's EBANK",
-   "where": "P40-P47.agc:772",
-   "label": "UPDATEVG +15",
-   "group": 5,
-   "after_write": [
-    "PHSBB5"
-   ],
-   "previous": [
-    "P40-P47.agc:868"
-   ],
-   "seen": [
-    "SERVXT +32 (EBANK 6)"
-   ],
-   "exposed": [],
-   "new": "UPDATEVG +17"
-  },
-  {
-   "kind": "wrong-ebank",
-   "effect": "relaunches the old restart point with the new one's EBANK",
-   "where": "P40-P47.agc:806",
-   "label": "SURELY.9 +5",
-   "group": 5,
-   "after_write": [
-    "PHSBB5"
-   ],
-   "previous": [
-    "P40-P47.agc:868"
-   ],
-   "seen": [
-    "SERVXT +32 (EBANK 6)"
-   ],
-   "exposed": [],
-   "new": "SURELY.9 +8"
-  },
-  {
-   "kind": "wrong-ebank",
-   "effect": "relaunches the old restart point with the new one's EBANK",
    "where": "P40-P47.agc:868",
    "label": "SERVXT +29",
    "group": 5,
@@ -890,8 +814,6 @@
    "previous": [
     "P40-P47.agc:1121",
     "P40-P47.agc:133",
-    "P40-P47.agc:977",
-    "P40-P47.agc:986",
     "any other phase"
    ],
    "seen": [],
@@ -927,8 +849,6 @@
    "previous": [
     "P30,P37.agc:82",
     "P40-P47.agc:297",
-    "P40-P47.agc:977",
-    "P40-P47.agc:986",
     "any other phase"
    ],
    "seen": [],
@@ -947,8 +867,6 @@
    "previous": [
     "P40-P47.agc:1121",
     "P40-P47.agc:133",
-    "P40-P47.agc:977",
-    "P40-P47.agc:986",
     "any other phase"
    ],
    "seen": [],
@@ -987,7 +905,6 @@
    "previous": [
     "P40-P47.agc:1136",
     "P40-P47.agc:497",
-    "P40-P47.agc:661",
     "any other phase"
    ],
    "seen": [],
@@ -1029,26 +946,6 @@
   {
    "kind": "priority",
    "effect": "relaunches the old job with the new priority",
-   "where": "P30,P37.agc:82",
-   "label": "COMPTGO +10",
-   "group": 4,
-   "after_write": [
-    "PHSPRDT4"
-   ],
-   "previous": [
-    "P40-P47.agc:977",
-    "P40-P47.agc:986"
-   ],
-   "seen": [
-    "V99EJOB",
-    "V99TJOB"
-   ],
-   "exposed": [],
-   "new": "COMPTGO +14"
-  },
-  {
-   "kind": "priority",
-   "effect": "relaunches the old job with the new priority",
    "where": "P40-P47.agc:201",
    "label": "TIGNOW",
    "group": 4,
@@ -1064,6 +961,24 @@
    ],
    "exposed": [],
    "new": "TIGNOW +3"
+  },
+  {
+   "kind": "priority",
+   "effect": "relaunches the old job with the new priority",
+   "where": "P40-P47.agc:977",
+   "label": "V99E",
+   "group": 4,
+   "after_write": [
+    "PHSPRDT4"
+   ],
+   "previous": [
+    "P30,P37.agc:82"
+   ],
+   "seen": [
+    "COMPTGO +14"
+   ],
+   "exposed": [],
+   "new": "V99EJOB"
   },
   {
    "kind": "priority",
@@ -1085,20 +1000,20 @@
   }
  ],
  "replay": {
-  "replayed": 73,
-  "confirmed": 73,
+  "replayed": 67,
+  "confirmed": 67,
   "inconclusive": [],
   "failed": []
  },
  "tear_stats": {
   "sites": 138,
-  "pairs": 887,
-  "cuts": 3873,
-  "silent_cuts": 113,
+  "pairs": 892,
+  "cuts": 3899,
+  "silent_cuts": 99,
   "undecided": 0
  },
  "static_r0c": {
-  "both": 20,
+  "both": 18,
   "only_static": [],
   "only_model": []
  }

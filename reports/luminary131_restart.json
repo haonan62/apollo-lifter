@@ -154,15 +154,15 @@
    "nodes": 29127,
    "basic": 20921,
    "interp": 8206,
-   "edges": 38880,
+   "edges": 39026,
    "edge_kinds": {
     "branch": 3459,
-    "fall": 22051,
-    "skip": 4695,
+    "fall": 22045,
+    "skip": 4677,
     "call": 3487,
-    "ret": 3649,
+    "ret": 3770,
     "return": 358,
-    "table": 411,
+    "table": 460,
     "danzig": 9,
     "computed": 113,
     "erasable_call": 50,
@@ -172,13 +172,13 @@
     "exit": 248,
     "rtb": 113
    },
-   "unresolved": 206,
+   "unresolved": 207,
    "unresolved_kinds": {
     "interpretive GOTO target": 46,
     "TC A/L": 25,
     "DXCH Z/FB with unknown A,L": 19,
     "STCALL target": 19,
-    "indexed jump with unknown base": 12,
+    "indexed jump with unknown base": 13,
     "TC into erasable 0136": 9,
     "BANKJUMP with CADR in A unknown": 9,
     "interpretive BON target": 5,
@@ -219,26 +219,25 @@
     "TC into erasable 1357": 1
    },
    "pruned_into_data": {
-    "skip": 275,
-    "fall": 6,
+    "skip": 269,
+    "fall": 4,
     "ret": 22,
-    "branch": 4,
-    "table": 1
+    "branch": 4
    },
    "decode_mismatch": 0
   },
   "r0": {
-   "silent_pairs": 432,
-   "benign_same_bank_tears": 50,
-   "cross_bank_tears": 25
+   "silent_pairs": 458,
+   "benign_same_bank_tears": 56,
+   "cross_bank_tears": 26
   },
   "r3": {
    "unprotected-crew": 10,
    "display-layer": 13,
-   "unknown": 26,
-   "protected": 48,
-   "protected-later": 13,
-   "unprotected-state": 15,
+   "unknown": 22,
+   "protected": 51,
+   "protected-later": 17,
+   "unprotected-state": 12,
    "duplicated": 7,
    "unprotected-display": 5,
    "protected-separately": 3,
@@ -246,27 +245,39 @@
    "unprotected-ground-test": 6
   },
   "r2": {
-   "sites_with_candidates": 66,
-   "candidate_words": 1218,
-   "flag_word_candidates": 298,
-   "sites_with_flag_words_only": 8
+   "sites_with_candidates": 67,
+   "candidate_words": 1146,
+   "flag_word_candidates": 288,
+   "sites_with_flag_words_only": 7
   },
   "pair_flow": {
    "nodes": 23155,
-   "max_pairs": 1674,
-   "mean_pairs": 305.8
+   "max_pairs": 1642,
+   "mean_pairs": 289.4
   },
   "values": {
-   "ts_overflow_skips_pruned": 852,
-   "ccs_branches_pruned": 3,
-   "ccs_nodes_refined": 3,
+   "ts_overflow_skips_pruned": 1765,
+   "ccs_a_branches_pruned": 438,
+   "ccs_branches_pruned": 14,
+   "ccs_nodes_refined": 9,
    "crew_loadable_words": 274,
-   "queries": 219,
+   "queries": 238,
    "gave_up": 0,
    "pruned": [
+    "KALCMANU_STEERING.agc:83 ccs+3 (SPNDX)",
+    "KALCMANU_STEERING.agc:83 ccs+4 (SPNDX)",
+    "KALCMANU_STEERING.agc:154 ccs+3 (KSPNDX)",
+    "KALCMANU_STEERING.agc:154 ccs+4 (KSPNDX)",
     "RADAR_LEADIN_ROUTINES.agc:31 ccs+3 (END-E4)",
+    "FINDCDUW_-_GUIDAP_INTERFACE.agc:300 ccs+3 (DERCOF-8)",
+    "FINDCDUW_-_GUIDAP_INTERFACE.agc:300 ccs+4 (DERCOF-8)",
+    "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:731 ccs+3 (ELVDUMMY)",
     "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:731 ccs+4 (ELVDUMMY)",
-    "SERVICER.agc:291 ccs+4 (DVCNTR)"
+    "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:902 ccs+3 (ELVDUMMY)",
+    "SERVICER.agc:291 ccs+4 (DVCNTR)",
+    "IMU_PERFORMANCE_TESTS_2.agc:318 ccs+3 (ZERONDX)",
+    "EXTENDED_VERBS.agc:774 ccs+3 (RTSTBASE)",
+    "EXTENDED_VERBS.agc:774 ccs+4 (RTSTBASE)"
    ]
   },
   "r4": {
@@ -392,10 +403,10 @@
   },
   "threads": {
    "nodes_by_context": {
-    "job": 14036,
-    "job+rupt": 1375,
-    "job+restart": 438,
-    "rupt": 5011,
+    "job": 16295,
+    "job+rupt": 626,
+    "job+restart": 435,
+    "rupt": 5348,
     "restart": 15
    },
    "entries": {
@@ -410,17 +421,19 @@
     "vector DOWNRUPT": 1,
     "vector RADARUPT": 1,
     "vector HANDRUPT": 1,
+    "display": 11,
     "restart": 3,
     "T5ADR": 2,
-    "exits": 110
+    "wait": 429,
+    "exits": 63
    },
-   "unclassified_roots": 84,
-   "job_nodes_maybe_enabled": 14325,
-   "job_nodes_inhibited": 1539
+   "unclassified_roots": 36,
+   "job_nodes_maybe_enabled": 15319,
+   "job_nodes_inhibited": 2052
   },
   "r10": {
-   "checked": 33,
-   "stays-protected": 32,
+   "checked": 37,
+   "stays-protected": 36,
    "dropped": 1,
    "handoff": 0,
    "writers_by_context": {
@@ -429,50 +442,49 @@
      "rupt": 1
     },
     "2": {
-     "job": 30,
-     "unknown": 5,
+     "job": 33,
+     "unknown": 2,
      "rupt": 1
     },
     "3": {
-     "job": 3,
-     "rupt": 4,
-     "unknown": 1
+     "job": 4,
+     "rupt": 4
     },
     "4": {
-     "job": 50,
-     "rupt": 7,
-     "unknown": 13,
-     "job+rupt": 1
+     "job": 59,
+     "rupt": 6,
+     "unknown": 4,
+     "job+rupt": 2
     },
     "5": {
      "unknown": 2,
      "job": 6
     },
     "6": {
-     "job": 8,
-     "unknown": 3,
-     "rupt": 1
+     "job": 10,
+     "rupt": 1,
+     "unknown": 1
     }
    }
   },
   "r11": {
-   "data-maybe": 13,
+   "overlay": 21,
+   "data-maybe": 12,
    "flag-maybe": 13,
    "flag": 1,
-   "overlay": 18,
-   "data": 1,
+   "data": 3,
    "words": 19,
-   "words_written_in_interrupts": 360
+   "words_written_in_interrupts": 323
   },
   "datalog": {
-   "in_force_python": 705635,
-   "in_force_datalog": 705635,
+   "in_force_python": 692651,
+   "in_force_datalog": 692651,
    "in_force_only_python": 0,
    "in_force_only_datalog": 0,
-   "protected_python": 58,
-   "protected_datalog": 58,
-   "unprotected_python": 50,
-   "unprotected_datalog": 50,
+   "protected_python": 61,
+   "protected_datalog": 61,
+   "unprotected_python": 51,
+   "unprotected_datalog": 51,
    "r3_agree": true
   }
  },
@@ -591,7 +603,7 @@
    "where": "INTEGRATION_INITIALIZATION.agc:1094",
    "loc": "04,3212",
    "label": "GRP2PC +2",
-   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches INTWAKEC +1 (not the start of an instruction) instead of GRP2PC +4 (17 possible predecessors)",
+   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches INTWAKEC +1 (not the start of an instruction) instead of GRP2PC +4 (18 possible predecessors)",
    "detail": {
     "group": 2,
     "previous": "INTEGRATION_INITIALIZATION.agc:620",
@@ -611,6 +623,7 @@
      "P20-P25.agc:370",
      "P20-P25.agc:563",
      "P20-P25.agc:643",
+     "P20-P25.agc:685",
      "P20-P25.agc:693",
      "P20-P25.agc:725",
      "P20-P25.agc:731",
@@ -625,6 +638,7 @@
      "COLINEAR +1",
      "D1/128 +1",
      "D1/8 +1",
+     "DNLADMM1 +22",
      "E/BKCALL +3",
      "E/BKCALL +9",
      "FCADRMM1 +8",
@@ -675,7 +689,7 @@
    "where": "INTEGRATION_INITIALIZATION.agc:620",
    "loc": "13,3161",
    "label": "A-PCHK +3",
-   "message": "group 2: a restart inside the PHSNAME2 DXCH (after ORBITAL_INTEGRATION.agc:751, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches ENTMID1 +26 instead of A-PCHK +5 (17 possible predecessors)",
+   "message": "group 2: a restart inside the PHSNAME2 DXCH (after ORBITAL_INTEGRATION.agc:751, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches ENTMID1 +26 instead of A-PCHK +5 (18 possible predecessors)",
    "detail": {
     "group": 2,
     "previous": "ORBITAL_INTEGRATION.agc:751",
@@ -695,6 +709,7 @@
      "P20-P25.agc:370",
      "P20-P25.agc:563",
      "P20-P25.agc:643",
+     "P20-P25.agc:685",
      "P20-P25.agc:693",
      "P20-P25.agc:725",
      "P20-P25.agc:731",
@@ -706,6 +721,7 @@
     "hybrids": [
      "CALLRTRP +28",
      "CLROVFLW +15",
+     "CLROVFLW +7",
      "COMPMAT +15",
      "ENTMID1 +26",
      "INTEGRVS +15",
@@ -731,7 +747,7 @@
    "where": "INTEGRATION_INITIALIZATION.agc:800",
    "loc": "13,3430",
    "label": "INTWAKE +7",
-   "message": "group 2: a restart inside the PHSNAME2 DXCH (after ORBITAL_INTEGRATION.agc:751, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches ENTMID1 +26 instead of INTWAKE +9 (17 possible predecessors)",
+   "message": "group 2: a restart inside the PHSNAME2 DXCH (after ORBITAL_INTEGRATION.agc:751, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches ENTMID1 +26 instead of INTWAKE +9 (18 possible predecessors)",
    "detail": {
     "group": 2,
     "previous": "ORBITAL_INTEGRATION.agc:751",
@@ -751,6 +767,7 @@
      "P20-P25.agc:370",
      "P20-P25.agc:563",
      "P20-P25.agc:643",
+     "P20-P25.agc:685",
      "P20-P25.agc:693",
      "P20-P25.agc:725",
      "P20-P25.agc:731",
@@ -762,6 +779,7 @@
     "hybrids": [
      "CALLRTRP +28",
      "CLROVFLW +15",
+     "CLROVFLW +7",
      "COMPMAT +15",
      "ENTMID1 +26",
      "INTEGRVS +15",
@@ -787,7 +805,7 @@
    "where": "P20-P25.agc:1340",
    "loc": "23,2177",
    "label": "R61LEM1 +13",
-   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches FAZAB +11 (not the start of an instruction) instead of R61LEM1 +15 (15 possible predecessors)",
+   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches FAZAB +11 (not the start of an instruction) instead of R61LEM1 +15 (16 possible predecessors)",
    "detail": {
     "group": 2,
     "previous": "INTEGRATION_INITIALIZATION.agc:620",
@@ -805,6 +823,7 @@
      "P20-P25.agc:370",
      "P20-P25.agc:563",
      "P20-P25.agc:643",
+     "P20-P25.agc:685",
      "P20-P25.agc:693",
      "P20-P25.agc:725",
      "P20-P25.agc:731",
@@ -823,6 +842,7 @@
      "FAZB2 +2",
      "GOMOVE +2",
      "HI6ZEROS +4",
+     "HIUNITY",
      "INCOR1 +4",
      "PRECSET +11",
      "R61LEM2 +1",
@@ -839,7 +859,7 @@
    "where": "MEASUREMENT_INCORPORATION.agc:254",
    "loc": "23,2773",
    "label": "FAZA",
-   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches FAZAB +11 (not the start of an instruction) instead of FAZA +2 (14 possible predecessors)",
+   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches FAZAB +11 (not the start of an instruction) instead of FAZA +2 (15 possible predecessors)",
    "detail": {
     "group": 2,
     "previous": "INTEGRATION_INITIALIZATION.agc:620",
@@ -856,6 +876,7 @@
      "P20-P25.agc:291",
      "P20-P25.agc:370",
      "P20-P25.agc:643",
+     "P20-P25.agc:685",
      "P20-P25.agc:693",
      "P20-P25.agc:725",
      "P20-P25.agc:731",
@@ -874,6 +895,7 @@
      "FAZB2 +2",
      "GOMOVE +2",
      "HI6ZEROS +4",
+     "HIUNITY",
      "INCOR1 +4",
      "R61LEM2 +1",
      "RRNBMPAC",
@@ -889,45 +911,13 @@
    "where": "P20-P25.agc:268",
    "loc": "24,2063",
    "label": "P20LEM1",
-   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches R23LEM11 +5 (not the start of an instruction) instead of P20LEM1 +2 (5 possible predecessors)",
+   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches R23LEM11 +5 (not the start of an instruction) instead of P20LEM1 +2 (6 possible predecessors)",
    "detail": {
     "group": 2,
     "previous": "INTEGRATION_INITIALIZATION.agc:620",
     "kind": "job",
     "old": "A-PCHK +5",
     "new": "P20LEM1 +2",
-    "hybrid": "R23LEM11 +5",
-    "hybrid_is_code": false,
-    "predecessors": [
-     "INTEGRATION_INITIALIZATION.agc:620",
-     "INTEGRATION_INITIALIZATION.agc:800",
-     "INTEGRATION_INITIALIZATION.agc:1094",
-     "P20-P25.agc:1340",
-     "P20-P25.agc:1389"
-    ],
-    "hybrids": [
-     "P20LEMB3 +9",
-     "P20LEMC1 +11",
-     "R23LEM11 +5",
-     "R24LEM1",
-     "R29RDJOB +14"
-    ]
-   }
-  },
-  {
-   "rule": "R0",
-   "code": "R0c-torn-name",
-   "severity": "error",
-   "where": "P20-P25.agc:291",
-   "loc": "24,2111",
-   "label": "P20LEMA",
-   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches R23LEM11 +5 (not the start of an instruction) instead of P20LEMA +2 (6 possible predecessors)",
-   "detail": {
-    "group": 2,
-    "previous": "INTEGRATION_INITIALIZATION.agc:620",
-    "kind": "job",
-    "old": "A-PCHK +5",
-    "new": "P20LEMA +2",
     "hybrid": "R23LEM11 +5",
     "hybrid_is_code": false,
     "predecessors": [
@@ -942,6 +932,38 @@
      "P20LEMB3 +9",
      "P20LEMC1 +11",
      "R21SRCH",
+     "R23LEM11 +5",
+     "R24LEM1",
+     "R29RDJOB +14"
+    ]
+   }
+  },
+  {
+   "rule": "R0",
+   "code": "R0c-torn-name",
+   "severity": "error",
+   "where": "P20-P25.agc:291",
+   "loc": "24,2111",
+   "label": "P20LEMA",
+   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches R23LEM11 +5 (not the start of an instruction) instead of P20LEMA +2 (5 possible predecessors)",
+   "detail": {
+    "group": 2,
+    "previous": "INTEGRATION_INITIALIZATION.agc:620",
+    "kind": "job",
+    "old": "A-PCHK +5",
+    "new": "P20LEMA +2",
+    "hybrid": "R23LEM11 +5",
+    "hybrid_is_code": false,
+    "predecessors": [
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389"
+    ],
+    "hybrids": [
+     "P20LEMB3 +9",
+     "P20LEMC1 +11",
      "R23LEM11 +5",
      "R24LEM1",
      "R29RDJOB +14"
@@ -989,7 +1011,7 @@
    "where": "P20-P25.agc:563",
    "loc": "24,2414",
    "label": "P25LEM1",
-   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches R23LEM11 +5 (not the start of an instruction) instead of P25LEM1 +2 (4 possible predecessors)",
+   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches R23LEM11 +5 (not the start of an instruction) instead of P25LEM1 +2 (5 possible predecessors)",
    "detail": {
     "group": 2,
     "previous": "INTEGRATION_INITIALIZATION.agc:620",
@@ -1001,6 +1023,7 @@
     "predecessors": [
      "INTEGRATION_INITIALIZATION.agc:620",
      "INTEGRATION_INITIALIZATION.agc:800",
+     "INTEGRATION_INITIALIZATION.agc:1094",
      "P20-P25.agc:1340",
      "P20-P25.agc:1389"
     ],
@@ -1008,6 +1031,7 @@
      "P20LEMB3 +9",
      "P20LEMC1 +11",
      "R23LEM11 +5",
+     "R24LEM1",
      "R29RDJOB +14"
     ]
    }
@@ -1026,6 +1050,40 @@
     "kind": "job",
     "old": "A-PCHK +5",
     "new": "R22LEM +2",
+    "hybrid": "R23LEM11 +5",
+    "hybrid_is_code": false,
+    "predecessors": [
+     "INTEGRATION_INITIALIZATION.agc:620",
+     "INTEGRATION_INITIALIZATION.agc:800",
+     "INTEGRATION_INITIALIZATION.agc:1094",
+     "P20-P25.agc:1340",
+     "P20-P25.agc:1389",
+     "MEASUREMENT_INCORPORATION.agc:254"
+    ],
+    "hybrids": [
+     "P20LEMB3 +9",
+     "P20LEMC1 +11",
+     "R21SRCH",
+     "R23LEM11 +5",
+     "R24LEM1",
+     "R29RDJOB +14"
+    ]
+   }
+  },
+  {
+   "rule": "R0",
+   "code": "R0c-torn-name",
+   "severity": "error",
+   "where": "P20-P25.agc:685",
+   "loc": "24,2515",
+   "label": "R22LEM1",
+   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches R23LEM11 +5 (not the start of an instruction) instead of R22LEM1 +2 (6 possible predecessors)",
+   "detail": {
+    "group": 2,
+    "previous": "INTEGRATION_INITIALIZATION.agc:620",
+    "kind": "job",
+    "old": "A-PCHK +5",
+    "new": "R22LEM1 +2",
     "hybrid": "R23LEM11 +5",
     "hybrid_is_code": false,
     "predecessors": [
@@ -1155,7 +1213,7 @@
    "where": "P20-P25.agc:932",
    "loc": "24,2775",
    "label": "R21SRCH",
-   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches R23LEM11 +5 (not the start of an instruction) instead of R21SRCH +2 (6 possible predecessors)",
+   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches R23LEM11 +5 (not the start of an instruction) instead of R21SRCH +2 (5 possible predecessors)",
    "detail": {
     "group": 2,
     "previous": "INTEGRATION_INITIALIZATION.agc:620",
@@ -1169,13 +1227,11 @@
      "INTEGRATION_INITIALIZATION.agc:800",
      "INTEGRATION_INITIALIZATION.agc:1094",
      "P20-P25.agc:1340",
-     "P20-P25.agc:1389",
-     "MEASUREMENT_INCORPORATION.agc:254"
+     "P20-P25.agc:1389"
     ],
     "hybrids": [
      "P20LEMB3 +9",
      "P20LEMC1 +11",
-     "R21SRCH",
      "R23LEM11 +5",
      "R24LEM1",
      "R29RDJOB +14"
@@ -1189,7 +1245,7 @@
    "where": "P20-P25.agc:1023",
    "loc": "24,3123",
    "label": "R21DISP",
-   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches R23LEM11 +5 (not the start of an instruction) instead of R21DISP +2 (6 possible predecessors)",
+   "message": "group 2: a restart inside the PHSNAME2 DXCH (after INTEGRATION_INITIALIZATION.agc:620, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches R23LEM11 +5 (not the start of an instruction) instead of R21DISP +2 (5 possible predecessors)",
    "detail": {
     "group": 2,
     "previous": "INTEGRATION_INITIALIZATION.agc:620",
@@ -1203,13 +1259,11 @@
      "INTEGRATION_INITIALIZATION.agc:800",
      "INTEGRATION_INITIALIZATION.agc:1094",
      "P20-P25.agc:1340",
-     "P20-P25.agc:1389",
-     "MEASUREMENT_INCORPORATION.agc:254"
+     "P20-P25.agc:1389"
     ],
     "hybrids": [
      "P20LEMB3 +9",
      "P20LEMC1 +11",
-     "R21SRCH",
      "R23LEM11 +5",
      "R24LEM1",
      "R29RDJOB +14"
@@ -1341,7 +1395,7 @@
    "where": "ASCENT_GUIDANCE.agc:551",
    "loc": "34,3454",
    "label": "CUTOFF2",
-   "message": "group 4: a restart inside the PHSNAME4 DXCH (after BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches CSI/B +5 (not the start of an instruction) instead of CUTOFF2 +2 (3 possible predecessors)",
+   "message": "group 4: a restart inside the PHSNAME4 DXCH (after BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches CSI/B +5 (not the start of an instruction) instead of CUTOFF2 +2 (7 possible predecessors)",
    "detail": {
     "group": 4,
     "previous": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
@@ -1352,13 +1406,21 @@
     "hybrid_is_code": false,
     "predecessors": [
      "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+     "P40-P47.agc:265",
      "P12.agc:115",
-     "P12.agc:157"
+     "P12.agc:157",
+     "THE_LUNAR_LANDING.agc:201",
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937"
     ],
     "hybrids": [
+     "CDHMVR +43",
      "CSI/B +5",
      "CSI/B1 +5",
-     "CSI/B23D +3"
+     "CSI/B23D +3",
+     "GUIDINIT +5",
+     "LRHJOB",
+     "LRHJOB +6"
     ]
    }
   },
@@ -1369,20 +1431,30 @@
    "where": "ASCENT_GUIDANCE.agc:561",
    "loc": "34,3464",
    "label": "TERMASC",
-   "message": "group 4: a restart inside the PHSNAME4 DXCH (after P12.agc:115, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches CSI/B1 +5 (not the start of an instruction) instead of TERMASC +2",
+   "message": "group 4: a restart inside the PHSNAME4 DXCH (after BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139, same stored phase) pairs the old PHSNAME with the new PHSBB and relaunches CSI/B +5 (not the start of an instruction) instead of TERMASC +2 (6 possible predecessors)",
    "detail": {
     "group": 4,
-    "previous": "P12.agc:115",
+    "previous": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
     "kind": "job",
-    "old": "NEWLOAD +10",
+    "old": "BURNBABY +2",
     "new": "TERMASC +2",
-    "hybrid": "CSI/B1 +5",
+    "hybrid": "CSI/B +5",
     "hybrid_is_code": false,
     "predecessors": [
-     "P12.agc:115"
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+     "P40-P47.agc:265",
+     "P12.agc:115",
+     "THE_LUNAR_LANDING.agc:201",
+     "P34-P35,_P74-P75.agc:931",
+     "P34-P35,_P74-P75.agc:937"
     ],
     "hybrids": [
-     "CSI/B1 +5"
+     "CDHMVR +43",
+     "CSI/B +5",
+     "CSI/B1 +5",
+     "GUIDINIT +5",
+     "LRHJOB",
+     "LRHJOB +6"
     ]
    }
   },
@@ -1467,7 +1539,9 @@
    "label": "DPDAT3 +1",
    "message": "WAITLIST TRIMGIMB: no active group's restart point leads back here; the request belongs to a crew-keyed extended verb, which a restart ends by design",
    "detail": {
-    "writes": []
+    "writes": [
+     "channel 12"
+    ]
    }
   },
   {
@@ -1477,38 +1551,12 @@
    "where": "IMU_MODE_SWITCHING_ROUTINES.agc:91",
    "loc": "07,2735",
    "label": "IMUZEROA +16",
-   "message": "WAITLIST IMUZERO2: no active group's restart point leads back here; a restart after it loses the request (it writes IMUCADR)",
+   "message": "WAITLIST IMUZERO2: no active group's restart point leads back here; a restart after it loses the request (it writes IMODES30, IMODES33, channel 12)",
    "detail": {
     "writes": [
-     "IMUCADR"
-    ]
-   }
-  },
-  {
-   "rule": "R3",
-   "code": "R3-unprotected",
-   "severity": "warning",
-   "where": "IMU_MODE_SWITCHING_ROUTINES.agc:326",
-   "loc": "07,3213",
-   "label": "IMUFIN20 +10",
-   "message": "WAITLIST IFAILOK: no active group's restart point leads back here; a restart after it loses the request (it writes IMUCADR)",
-   "detail": {
-    "writes": [
-     "IMUCADR"
-    ]
-   }
-  },
-  {
-   "rule": "R3",
-   "code": "R3-unprotected",
-   "severity": "warning",
-   "where": "IMU_MODE_SWITCHING_ROUTINES.agc:331",
-   "loc": "07,3217",
-   "label": "IMUFIN20 +14",
-   "message": "WAITLIST IMUFINED: no active group's restart point leads back here; a restart after it loses the request (it writes IMUCADR)",
-   "detail": {
-    "writes": [
-     "IMUCADR"
+     "IMODES30",
+     "IMODES33",
+     "channel 12"
     ]
    }
   },
@@ -1519,7 +1567,7 @@
    "where": "DAP_INTERFACE_SUBROUTINES.agc:95",
    "loc": "20,2135",
    "label": "CALLACCS +1",
-   "message": "NOVAC 1/ACCJOB: groups 2 and 4 can be in force together here (set at P20-P25.agc:1340 and P40-P47.agc:108), and each one's restart point leads back here, so a restart may request this twice",
+   "message": "NOVAC 1/ACCJOB: groups 2 and 4 can be in force together here (set at P20-P25.agc:1340 and BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139), and each one's restart point leads back here, so a restart may request this twice",
    "detail": {
     "groups": [
      2,
@@ -1527,12 +1575,16 @@
     ],
     "example": [
      "P20-P25.agc:1340",
-     "P40-P47.agc:108"
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139"
     ],
-    "pairs": 36,
+    "pairs": 45,
     "tokens": [
      {
       "2": 47,
+      "4": 102
+     },
+     {
+      "2": 47,
       "4": 118
      },
      {
@@ -1549,6 +1601,10 @@
      },
      {
       "2": 51,
+      "4": 102
+     },
+     {
+      "2": 51,
       "4": 118
      },
      {
@@ -1565,6 +1621,10 @@
      },
      {
       "2": 52,
+      "4": 102
+     },
+     {
+      "2": 52,
       "4": 118
      },
      {
@@ -1581,6 +1641,10 @@
      },
      {
       "2": 53,
+      "4": 102
+     },
+     {
+      "2": 53,
       "4": 118
      },
      {
@@ -1597,6 +1661,10 @@
      },
      {
       "2": 54,
+      "4": 102
+     },
+     {
+      "2": 54,
       "4": 118
      },
      {
@@ -1613,6 +1681,10 @@
      },
      {
       "2": 58,
+      "4": 102
+     },
+     {
+      "2": 58,
       "4": 118
      },
      {
@@ -1629,6 +1701,10 @@
      },
      {
       "2": 65,
+      "4": 102
+     },
+     {
+      "2": 65,
       "4": 118
      },
      {
@@ -1645,6 +1721,10 @@
      },
      {
       "2": 67,
+      "4": 102
+     },
+     {
+      "2": 67,
       "4": 118
      },
      {
@@ -1658,6 +1738,10 @@
      {
       "2": 67,
       "4": 126
+     },
+     {
+      "2": 68,
+      "4": 102
      },
      {
       "2": 68,
@@ -1695,7 +1779,7 @@
      "P20-P25.agc:1340",
      "P40-P47.agc:108"
     ],
-    "pairs": 5,
+    "pairs": 8,
     "tokens": [
      {
       "2": 47,
@@ -1712,6 +1796,72 @@
      {
       "2": 47,
       "4": 20
+     },
+     {
+      "2": 47,
+      "4": 21
+     },
+     {
+      "2": 47,
+      "4": 22
+     },
+     {
+      "2": 47,
+      "4": 23
+     },
+     {
+      "2": 47,
+      "4": 25
+     }
+    ]
+   }
+  },
+  {
+   "rule": "R3",
+   "code": "R3-duplicate",
+   "severity": "warning",
+   "where": "KALCMANU_STEERING.agc:94",
+   "loc": "22,3070",
+   "label": "MANUSTAL +1",
+   "message": "WAITLIST MANUSTOP: groups 2 and 4 can be in force together here (set at P20-P25.agc:1340 and P40-P47.agc:108), and each one's restart point leads back here, so a restart may request this twice",
+   "detail": {
+    "groups": [
+     2,
+     4
+    ],
+    "example": [
+     "P20-P25.agc:1340",
+     "P40-P47.agc:108"
+    ],
+    "pairs": 8,
+    "tokens": [
+     {
+      "2": 47,
+      "4": 118
+     },
+     {
+      "2": 47,
+      "4": 121
+     },
+     {
+      "2": 47,
+      "4": 19
+     },
+     {
+      "2": 47,
+      "4": 20
+     },
+     {
+      "2": 47,
+      "4": 21
+     },
+     {
+      "2": 47,
+      "4": 22
+     },
+     {
+      "2": 47,
+      "4": 23
      },
      {
       "2": 47,
@@ -1737,7 +1887,7 @@
      "P20-P25.agc:1340",
      "P40-P47.agc:108"
     ],
-    "pairs": 5,
+    "pairs": 8,
     "tokens": [
      {
       "2": 47,
@@ -1754,6 +1904,18 @@
      {
       "2": 47,
       "4": 20
+     },
+     {
+      "2": 47,
+      "4": 21
+     },
+     {
+      "2": 47,
+      "4": 22
+     },
+     {
+      "2": 47,
+      "4": 23
      },
      {
       "2": 47,
@@ -1931,7 +2093,10 @@
      "FLAGWRD3",
      "FLAGWRD5",
      "FLGWRD10",
+     "IMODES30",
+     "IMODES33",
      "IMUCADR",
+     "LGYRO",
      "MASS",
      "MINDEX",
      "MMNUMBER",
@@ -1940,6 +2105,8 @@
      "OMEGARD",
      "RATEINDX",
      "RFAILCNT",
+     "RPCRTIME",
+     "RPCRTQSW",
      "RTSTBASE",
      "RTSTDEX",
      "RTSTLOC",
@@ -1959,7 +2126,11 @@
      "UPCOUNT",
      "UPOLDMOD",
      "UPVERB",
-     "UPVERBSV"
+     "UPVERBSV",
+     "channel 7",
+     "channel 12",
+     "channel 13",
+     "channel 14"
     ]
    }
   },
@@ -1987,9 +2158,11 @@
    "where": "P20-P25.agc:997",
    "loc": "24,3073",
    "label": "R21LEM8 +22",
-   "message": "LONGCALL R21LEM9: no active group's restart point leads back here; a restart after it loses the request",
+   "message": "LONGCALL R21LEM9: no active group's restart point leads back here; a restart after it loses the request (it writes channel 12)",
    "detail": {
-    "writes": []
+    "writes": [
+     "channel 12"
+    ]
    }
   },
   {
@@ -2029,88 +2202,16 @@
   },
   {
    "rule": "R3",
-   "code": "R3-duplicate",
-   "severity": "warning",
-   "where": "P20-P25.agc:3174",
-   "loc": "25,3514",
-   "label": "RADNOOP +1",
-   "message": "WAITLIST RGOODEND: groups 1 and 2 can be in force together here (set at SERVICER.agc:689 and P20-P25.agc:268), and each one's restart point leads back here, so a restart may request this twice",
-   "detail": {
-    "groups": [
-     1,
-     2
-    ],
-    "example": [
-     "SERVICER.agc:689",
-     "P20-P25.agc:268"
-    ],
-    "pairs": 13,
-    "tokens": [
-     {
-      "1": 91,
-      "2": 51
-     },
-     {
-      "1": 91,
-      "2": 52
-     },
-     {
-      "1": 91,
-      "2": 53
-     },
-     {
-      "1": 91,
-      "2": 54
-     },
-     {
-      "1": 91,
-      "2": 58
-     },
-     {
-      "1": 91,
-      "2": 59
-     },
-     {
-      "1": 91,
-      "2": 61
-     },
-     {
-      "1": 91,
-      "2": 62
-     },
-     {
-      "1": 91,
-      "2": 63
-     },
-     {
-      "1": 91,
-      "2": 64
-     },
-     {
-      "1": 91,
-      "2": 65
-     },
-     {
-      "1": 91,
-      "2": 67
-     },
-     {
-      "1": 91,
-      "2": 68
-     }
-    ]
-   }
-  },
-  {
-   "rule": "R3",
    "code": "R3-unprotected",
    "severity": "warning",
    "where": "P40-P47.agc:1454",
    "loc": "27,3240",
    "label": "TRIMGIMB +17",
-   "message": "TWIDDLE PITCHOFF: no active group's restart point leads back here; a restart after it loses the request",
+   "message": "TWIDDLE PITCHOFF: no active group's restart point leads back here; a restart after it loses the request (it writes channel 12)",
    "detail": {
-    "writes": []
+    "writes": [
+     "channel 12"
+    ]
    }
   },
   {
@@ -2209,24 +2310,12 @@
   },
   {
    "rule": "R3",
-   "code": "R3-unprotected",
-   "severity": "warning",
-   "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:624",
-   "loc": "36,2646",
-   "label": "COMFAIL2 +15",
-   "message": "TWIDDLE TIG-5: no active group's restart point leads back here; a restart after it loses the request",
-   "detail": {
-    "writes": []
-   }
-  },
-  {
-   "rule": "R3",
    "code": "R3-duplicate",
    "severity": "warning",
    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:676",
    "loc": "36,2713",
    "label": "STCLOK3 +18",
-   "message": "TWIDDLE CLOKTASK: groups 3 and 4 can be in force together here (set at LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:119 and THE_LUNAR_LANDING.agc:38), and each one's restart point leads back here, so a restart may request this twice",
+   "message": "TWIDDLE CLOKTASK: groups 3 and 4 can be in force together here (set at LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:119 and THE_LUNAR_LANDING.agc:201), and each one's restart point leads back here, so a restart may request this twice",
    "detail": {
     "groups": [
      3,
@@ -2235,21 +2324,13 @@
     ],
     "example": [
      "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:119",
-     "THE_LUNAR_LANDING.agc:38"
+     "THE_LUNAR_LANDING.agc:201"
     ],
-    "pairs": 7,
+    "pairs": 4,
     "tokens": [
      {
       "3": 80,
-      "4": 81
-     },
-     {
-      "3": 80,
       "4": 82
-     },
-     {
-      "3": 80,
-      "4": 90
      },
      {
       "3": 80,
@@ -2257,10 +2338,6 @@
      },
      {
       "4": 102,
-      "6": 113
-     },
-     {
-      "4": 81,
       "6": 113
      },
      {
@@ -2403,6 +2480,8 @@
      "FLAGWRD3",
      "GAINBRAK",
      "GCOMPSW",
+     "IMODES30",
+     "IMODES33",
      "IMUCADR",
      "JBRFG*",
      "LENGTHOT",
@@ -2413,7 +2492,9 @@
      "QPLACES",
      "RESULTCT",
      "YLIM",
-     "ZERONDX"
+     "ZERONDX",
+     "channel 12",
+     "channel 14"
     ]
    }
   },
@@ -2480,6 +2561,8 @@
      "ERVECTOR",
      "GAINBRAK",
      "GCOMPSW",
+     "IMODES30",
+     "IMODES33",
      "IMUCADR",
      "JBRFG*",
      "LENGTHOT",
@@ -2493,7 +2576,9 @@
      "QPLACES",
      "RESULTCT",
      "YLIM",
-     "ZERONDX"
+     "ZERONDX",
+     "channel 12",
+     "channel 14"
     ]
    }
   },
@@ -2646,14 +2731,16 @@
    "message": "FINDVAC RRDESK2: no active group's restart point leads back here; the request belongs to a crew-keyed extended verb, which a restart ends by design",
    "detail": {
     "writes": [
+     "1101",
      "DESCOUNT",
      "DESRET",
-     "KEYTEMP2",
-     "RDES",
-     "RRINDEX",
-     "RRRET",
-     "SHAFTCMD",
-     "TRUNNCMD"
+     "DSKYFLAG",
+     "E7,1753",
+     "FLAGWRD0",
+     "LASTYCMD",
+     "LOSSM",
+     "TANGNB",
+     "channel 12"
     ]
    }
   },
@@ -2905,7 +2992,6 @@
      "DELTAX",
      "E5,1401",
      "E5,1403",
-     "E5,1405",
      "E5,1431",
      "E5,1433",
      "E5,1437",
@@ -2920,12 +3006,13 @@
      "E5,1742",
      "E5,1744",
      "ERCOMP",
-     "ERVECTOR",
      "FLAGWRD1",
      "FLAGWRD2",
      "FLAGWRD3",
      "GAINBRAK",
      "IGC",
+     "IMODES30",
+     "IMODES33",
      "IMUCADR",
      "JBRFG*",
      "LATITUDE",
@@ -2941,7 +3028,9 @@
      "TCGIBRAK",
      "VTARGET",
      "YLIM",
-     "ZERONDX"
+     "ZERONDX",
+     "channel 12",
+     "channel 14"
     ]
    }
   },
@@ -3373,12 +3462,13 @@
    "where": "P51-P53.agc:664",
    "loc": "14,3051",
    "label": "R51.3 +1",
-   "message": "group 4: 30 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1305, ATTCADR, AUTR1FLG, BASETHV, CTHETA, CULTRIX, DBB2 ... (and 6 flag word(s), not tracked by bit)",
+   "message": "group 4: 33 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1305, AOTCODE, ATTCADR, AUTR1FLG, BASETHV, CTHETA, CULTRIX ... (and 6 flag word(s), not tracked by bit)",
    "detail": {
     "group": 4,
     "vars": [
      "1/ACOSTT",
      "1305",
+     "AOTCODE",
      "ATTCADR",
      "AUTR1FLG",
      "BASETHV",
@@ -3395,6 +3485,7 @@
      "ECDUW",
      "EXTVBACT",
      "G21",
+     "GDT1/2",
      "MARKSTAT",
      "NEXTIME",
      "NORRMON",
@@ -3406,6 +3497,7 @@
      "TDELTAV",
      "TET",
      "TNUV",
+     "TSIGHT",
      "VCV"
     ],
     "flag_words": [
@@ -3720,17 +3812,12 @@
    "where": "P51-P53.agc:1728",
    "loc": "15,2707",
    "label": "LUNG +17",
-   "message": "group 4: 7 word(s) written after this phase point are read by the relaunched code before it writes them: 1247, 1252, AVEGEXIT, KEEP-2, PGUIDE, PIPAGE, TSIGHT",
+   "message": "group 4: 2 word(s) written after this phase point are read by the relaunched code before it writes them: 1247, PGUIDE",
    "detail": {
     "group": 4,
     "vars": [
      "1247",
-     "1252",
-     "AVEGEXIT",
-     "KEEP-2",
-     "PGUIDE",
-     "PIPAGE",
-     "TSIGHT"
+     "PGUIDE"
     ],
     "flag_words": []
    }
@@ -3742,22 +3829,43 @@
    "where": "P51-P53.agc:1849",
    "loc": "15,3034",
    "label": "1STAR +2",
-   "message": "group 4: 10 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, AOTCODE, DBB2, DBB4, DERCOF-8, EXTVBACT, MARKSTAT, NORRMON ...",
+   "message": "group 4: 25 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, AOTCODE, BASETHV, CULTRIX, DBB2, DBB4, DELDEP, DERCOF-8 ... (and 5 flag word(s), not tracked by bit)",
    "detail": {
     "group": 4,
     "vars": [
      "1/ACOSTT",
      "AOTCODE",
+     "BASETHV",
+     "CULTRIX",
      "DBB2",
      "DBB4",
+     "DELDEP",
      "DERCOF-8",
+     "DIFEQCNT",
+     "E3,1521",
+     "E4,1505",
+     "E5,1707",
      "EXTVBACT",
+     "GDT1/2",
      "MARKSTAT",
      "NORRMON",
      "OLDPIPAY",
-     "OLDPIPAZ"
+     "OLDPIPAZ",
+     "PBODY",
+     "RCV",
+     "TDELTAV",
+     "TET",
+     "TNUV",
+     "TSIGHT",
+     "VCV"
     ],
-    "flag_words": []
+    "flag_words": [
+     "FLAGWRD0",
+     "FLAGWRD3",
+     "FLAGWRD8",
+     "FLAGWRD9",
+     "FLGWRD10"
+    ]
    }
   },
   {
@@ -3979,7 +4087,7 @@
    "where": "SERVICER.agc:353",
    "loc": "22,3672",
    "label": "AVGEND +9",
-   "message": "group 2: 25 word(s) written after this phase point are read by the relaunched code before it writes them: 1220, 1234, 1264, 1342, BASETHV, DIFEQCNT, DSPLOCK, E3,1521 ... (and 14 flag word(s), not tracked by bit)",
+   "message": "group 2: 25 word(s) written after this phase point are read by the relaunched code before it writes them: 1220, 1234, 1264, 1342, BASETHV, DIFEQCNT, DSPLOCK, E3,1521 ... (and 13 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
@@ -4015,7 +4123,6 @@
      "FLAGWRD1",
      "FLAGWRD2",
      "FLAGWRD3",
-     "FLAGWRD4",
      "FLAGWRD5",
      "FLAGWRD6",
      "FLAGWRD7",
@@ -4120,14 +4227,15 @@
    "where": "P20-P25.agc:98",
    "loc": "24,2000",
    "label": "P20S",
-   "message": "group 2: 34 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, 1105, 1107, BASETHV, COGA, COUNT, DBB2 ... (and 8 flag word(s), not tracked by bit)",
+   "message": "group 2: 40 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1105, 1107, AIG, AMG, BASETHV, COGA, COUNT ... (and 8 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
      "1/ACOSTT",
-     "1101",
      "1105",
      "1107",
+     "AIG",
+     "AMG",
      "BASETHV",
      "COGA",
      "COUNT",
@@ -4140,23 +4248,28 @@
      "E4,1505",
      "E5,1740",
      "E5,1742",
+     "E7,1753",
+     "E7,1755",
+     "END-E7.1",
      "FIXLOC",
      "IGC",
      "LMPOS",
      "LMVEL",
-     "LOSSM",
+     "MKTIME",
      "MLOSV",
+     "MODEA",
+     "N49FLAG",
      "NORRMON",
      "OGC",
      "PBODY",
-     "RADCADR",
+     "RANGRDOT",
      "RCV",
-     "RRRET",
-     "SHAFTCMD",
+     "TANGNB",
      "TDELTAV",
      "TET",
+     "THISTPIP",
+     "TIMEHOLD",
      "TNUV",
-     "TRUNNCMD",
      "VCV"
     ],
     "flag_words": [
@@ -4213,17 +4326,13 @@
    "where": "P20-P25.agc:291",
    "loc": "24,2111",
    "label": "P20LEMA",
-   "message": "group 2: 26 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, 1105, BASETHV, DBB2, DBB4, DERCOF-8, DIFEQCNT ... (and 6 flag word(s), not tracked by bit)",
+   "message": "group 2: 17 word(s) written after this phase point are read by the relaunched code before it writes them: 1101, 1105, BASETHV, DIFEQCNT, E3,1521, E4,1505, ECDUW, LMPOS ... (and 5 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
-     "1/ACOSTT",
      "1101",
      "1105",
      "BASETHV",
-     "DBB2",
-     "DBB4",
-     "DERCOF-8",
      "DIFEQCNT",
      "E3,1521",
      "E4,1505",
@@ -4231,17 +4340,12 @@
      "LMPOS",
      "LMVEL",
      "LOSSM",
-     "NORRMON",
      "PBODY",
      "QCDUWUSR",
-     "RADCADR",
      "RCV",
-     "RRRET",
-     "SHAFTCMD",
      "TDELTAV",
      "TET",
      "TNUV",
-     "TRUNNCMD",
      "VCV"
     ],
     "flag_words": [
@@ -4249,8 +4353,7 @@
      "FLAGWRD3",
      "FLAGWRD8",
      "FLAGWRD9",
-     "FLGWRD10",
-     "FLGWRD12"
+     "FLGWRD10"
     ]
    }
   },
@@ -4261,17 +4364,13 @@
    "where": "P20-P25.agc:297",
    "loc": "24,2117",
    "label": "P20LEMB",
-   "message": "group 2: 26 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, 1105, BASETHV, DBB2, DBB4, DERCOF-8, DIFEQCNT ... (and 6 flag word(s), not tracked by bit)",
+   "message": "group 2: 17 word(s) written after this phase point are read by the relaunched code before it writes them: 1101, 1105, BASETHV, DIFEQCNT, E3,1521, E4,1505, ECDUW, LMPOS ... (and 5 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
-     "1/ACOSTT",
      "1101",
      "1105",
      "BASETHV",
-     "DBB2",
-     "DBB4",
-     "DERCOF-8",
      "DIFEQCNT",
      "E3,1521",
      "E4,1505",
@@ -4279,17 +4378,12 @@
      "LMPOS",
      "LMVEL",
      "LOSSM",
-     "NORRMON",
      "PBODY",
      "QCDUWUSR",
-     "RADCADR",
      "RCV",
-     "RRRET",
-     "SHAFTCMD",
      "TDELTAV",
      "TET",
      "TNUV",
-     "TRUNNCMD",
      "VCV"
     ],
     "flag_words": [
@@ -4297,8 +4391,7 @@
      "FLAGWRD3",
      "FLAGWRD8",
      "FLAGWRD9",
-     "FLGWRD10",
-     "FLGWRD12"
+     "FLGWRD10"
     ]
    }
   },
@@ -4309,7 +4402,7 @@
    "where": "P20-P25.agc:370",
    "loc": "24,2217",
    "label": "P20LEMC",
-   "message": "group 2: 23 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, BASETHV, DBB2, DBB4, DERCOF-8, DIFEQCNT, E3,1521 ... (and 6 flag word(s), not tracked by bit)",
+   "message": "group 2: 22 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, BASETHV, DBB2, DBB4, DERCOF-8, DIFEQCNT, E3,1521 ... (and 6 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
@@ -4322,6 +4415,7 @@
      "DIFEQCNT",
      "E3,1521",
      "E4,1505",
+     "E7,1753",
      "LMPOS",
      "LMVEL",
      "LOSSM",
@@ -4329,12 +4423,10 @@
      "PBODY",
      "RADCADR",
      "RCV",
-     "RRRET",
-     "SHAFTCMD",
+     "TANGNB",
      "TDELTAV",
      "TET",
      "TNUV",
-     "TRUNNCMD",
      "VCV"
     ],
     "flag_words": [
@@ -4392,17 +4484,13 @@
    "where": "P20-P25.agc:643",
    "loc": "24,2445",
    "label": "R22LEM",
-   "message": "group 2: 26 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, 1105, BASETHV, DBB2, DBB4, DERCOF-8, DIFEQCNT ... (and 6 flag word(s), not tracked by bit)",
+   "message": "group 2: 17 word(s) written after this phase point are read by the relaunched code before it writes them: 1101, 1105, BASETHV, DIFEQCNT, E3,1521, E4,1505, ECDUW, LMPOS ... (and 5 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
-     "1/ACOSTT",
      "1101",
      "1105",
      "BASETHV",
-     "DBB2",
-     "DBB4",
-     "DERCOF-8",
      "DIFEQCNT",
      "E3,1521",
      "E4,1505",
@@ -4410,17 +4498,12 @@
      "LMPOS",
      "LMVEL",
      "LOSSM",
-     "NORRMON",
      "PBODY",
      "QCDUWUSR",
-     "RADCADR",
      "RCV",
-     "RRRET",
-     "SHAFTCMD",
      "TDELTAV",
      "TET",
      "TNUV",
-     "TRUNNCMD",
      "VCV"
     ],
     "flag_words": [
@@ -4428,8 +4511,7 @@
      "FLAGWRD3",
      "FLAGWRD8",
      "FLAGWRD9",
-     "FLGWRD10",
-     "FLGWRD12"
+     "FLGWRD10"
     ]
    }
   },
@@ -4440,26 +4522,16 @@
    "where": "P20-P25.agc:669",
    "loc": "24,2476",
    "label": "R22LEM12 +15",
-   "message": "group 2: 11 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, 1105, DBB2, DBB4, DERCOF-8, FIXLOC, LOSSM ... (and 3 flag word(s), not tracked by bit)",
+   "message": "group 2: 3 word(s) written after this phase point are read by the relaunched code before it writes them: 1101, 1105, LOSSM (and 1 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
-     "1/ACOSTT",
      "1101",
      "1105",
-     "DBB2",
-     "DBB4",
-     "DERCOF-8",
-     "FIXLOC",
-     "LOSSM",
-     "NORRMON",
-     "SHAFTCMD",
-     "TRUNNCMD"
+     "LOSSM"
     ],
     "flag_words": [
-     "FLAGWRD2",
-     "FLAGWRD3",
-     "FLGWRD12"
+     "FLAGWRD8"
     ]
    }
   },
@@ -4470,7 +4542,7 @@
    "where": "P20-P25.agc:693",
    "loc": "24,2525",
    "label": "R22LEM2",
-   "message": "group 2: 36 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, 1105, BASETHV, DBB2, DBB4, DELTAX, DELX ... (and 7 flag word(s), not tracked by bit)",
+   "message": "group 2: 32 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, 1105, BASETHV, DBB2, DBB4, DELTAX, DELX ... (and 6 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
@@ -4499,16 +4571,12 @@
      "OMEGA",
      "PBODY",
      "QCDUWUSR",
-     "RADCADR",
      "RCV",
-     "RRRET",
      "RXZ",
-     "SHAFTCMD",
      "SINTHETA",
      "TDELTAV",
      "TET",
      "TNUV",
-     "TRUNNCMD",
      "VCV"
     ],
     "flag_words": [
@@ -4517,8 +4585,7 @@
      "FLAGWRD5",
      "FLAGWRD8",
      "FLAGWRD9",
-     "FLGWRD10",
-     "FLGWRD12"
+     "FLGWRD10"
     ]
    }
   },
@@ -4529,17 +4596,13 @@
    "where": "P20-P25.agc:725",
    "loc": "24,2563",
    "label": "R22LEM93 +1",
-   "message": "group 2: 27 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, 1105, BASETHV, DBB2, DBB4, DERCOF-8, DIFEQCNT ... (and 6 flag word(s), not tracked by bit)",
+   "message": "group 2: 18 word(s) written after this phase point are read by the relaunched code before it writes them: 1101, 1105, BASETHV, DIFEQCNT, E3,1521, E4,1505, ECDUW, LMPOS ... (and 5 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
-     "1/ACOSTT",
      "1101",
      "1105",
      "BASETHV",
-     "DBB2",
-     "DBB4",
-     "DERCOF-8",
      "DIFEQCNT",
      "E3,1521",
      "E4,1505",
@@ -4548,17 +4611,12 @@
      "LMVEL",
      "LOSSM",
      "MARKCTR",
-     "NORRMON",
      "PBODY",
      "QCDUWUSR",
-     "RADCADR",
      "RCV",
-     "RRRET",
-     "SHAFTCMD",
      "TDELTAV",
      "TET",
      "TNUV",
-     "TRUNNCMD",
      "VCV"
     ],
     "flag_words": [
@@ -4566,8 +4624,7 @@
      "FLAGWRD3",
      "FLAGWRD8",
      "FLAGWRD9",
-     "FLGWRD10",
-     "FLGWRD12"
+     "FLGWRD10"
     ]
    }
   },
@@ -4578,43 +4635,15 @@
    "where": "P20-P25.agc:786",
    "loc": "24,2654",
    "label": "R22RSTRT",
-   "message": "group 2: 24 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, 1105, BASETHV, DBB2, DBB4, DERCOF-8, DIFEQCNT ... (and 6 flag word(s), not tracked by bit)",
+   "message": "group 2: 3 word(s) written after this phase point are read by the relaunched code before it writes them: 1101, 1105, LOSSM",
    "detail": {
     "group": 2,
     "vars": [
-     "1/ACOSTT",
      "1101",
      "1105",
-     "BASETHV",
-     "DBB2",
-     "DBB4",
-     "DERCOF-8",
-     "DIFEQCNT",
-     "E3,1521",
-     "E4,1505",
-     "LMPOS",
-     "LMVEL",
-     "LOSSM",
-     "NORRMON",
-     "PBODY",
-     "RADCADR",
-     "RCV",
-     "RRRET",
-     "SHAFTCMD",
-     "TDELTAV",
-     "TET",
-     "TNUV",
-     "TRUNNCMD",
-     "VCV"
+     "LOSSM"
     ],
-    "flag_words": [
-     "FLAGWRD0",
-     "FLAGWRD3",
-     "FLAGWRD8",
-     "FLAGWRD9",
-     "FLGWRD10",
-     "FLGWRD12"
-    ]
+    "flag_words": []
    }
   },
   {
@@ -4624,7 +4653,7 @@
    "where": "P20-P25.agc:932",
    "loc": "24,2775",
    "label": "R21SRCH",
-   "message": "group 2: 24 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, BASETHV, DBB2, DBB4, DERCOF-8, DESCOUNT, DIFEQCNT ... (and 6 flag word(s), not tracked by bit)",
+   "message": "group 2: 20 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, BASETHV, DBB2, DBB4, DERCOF-8, DIFEQCNT, E3,1521 ... (and 6 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
@@ -4634,7 +4663,6 @@
      "DBB2",
      "DBB4",
      "DERCOF-8",
-     "DESCOUNT",
      "DIFEQCNT",
      "E3,1521",
      "E4,1505",
@@ -4645,12 +4673,9 @@
      "PBODY",
      "RADCADR",
      "RCV",
-     "RRRET",
-     "SHAFTCMD",
      "TDELTAV",
      "TET",
      "TNUV",
-     "TRUNNCMD",
      "VCV"
     ],
     "flag_words": [
@@ -4670,7 +4695,7 @@
    "where": "P20-P25.agc:1180",
    "loc": "24,3220",
    "label": "R24LEM2",
-   "message": "group 2: 25 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, BASETHV, DBB2, DBB4, DERCOF-8, DESCOUNT, DIFEQCNT, E3,1521 ... (and 6 flag word(s), not tracked by bit)",
+   "message": "group 2: 21 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, BASETHV, DBB2, DBB4, DERCOF-8, DIFEQCNT, E3,1521, E4,1505 ... (and 6 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
@@ -4679,7 +4704,6 @@
      "DBB2",
      "DBB4",
      "DERCOF-8",
-     "DESCOUNT",
      "DIFEQCNT",
      "E3,1521",
      "E4,1505",
@@ -4690,13 +4714,10 @@
      "QAXIS",
      "RADCADR",
      "RCV",
-     "RRRET",
-     "SHAFTCMD",
      "TANGNB",
      "TDELTAV",
      "TET",
      "TNUV",
-     "TRUNNCMD",
      "UHZP",
      "VCV"
     ],
@@ -4717,17 +4738,13 @@
    "where": "P20-P25.agc:1219",
    "loc": "24,3236",
    "label": "R24LEM3",
-   "message": "group 2: 26 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1101, 1105, BASETHV, DBB2, DBB4, DERCOF-8, DIFEQCNT ... (and 6 flag word(s), not tracked by bit)",
+   "message": "group 2: 17 word(s) written after this phase point are read by the relaunched code before it writes them: 1101, 1105, BASETHV, DIFEQCNT, E3,1521, E4,1505, ECDUW, LMPOS ... (and 6 flag word(s), not tracked by bit)",
    "detail": {
     "group": 2,
     "vars": [
-     "1/ACOSTT",
      "1101",
      "1105",
      "BASETHV",
-     "DBB2",
-     "DBB4",
-     "DERCOF-8",
      "DIFEQCNT",
      "E3,1521",
      "E4,1505",
@@ -4735,17 +4752,12 @@
      "LMPOS",
      "LMVEL",
      "LOSSM",
-     "NORRMON",
      "PBODY",
      "QCDUWUSR",
-     "RADCADR",
      "RCV",
-     "RRRET",
-     "SHAFTCMD",
      "TDELTAV",
      "TET",
      "TNUV",
-     "TRUNNCMD",
      "VCV"
     ],
     "flag_words": [
@@ -4801,7 +4813,7 @@
    "where": "P12.agc:115",
    "loc": "30,2170",
    "label": "NEWLOAD +8",
-   "message": "group 4: 30 word(s) written after this phase point are read by the relaunched code before it writes them: -DELGMB, 1/ACOSTT, ATP, ATY, BCDU, COUNT, DBB2, DBB4 ... (and 3 flag word(s), not tracked by bit)",
+   "message": "group 4: 29 word(s) written after this phase point are read by the relaunched code before it writes them: -DELGMB, 1/ACOSTT, ATP, ATY, BCDU, COUNT, DBB2, DBB4 ... (and 3 flag word(s), not tracked by bit)",
    "detail": {
     "group": 4,
     "vars": [
@@ -4824,7 +4836,6 @@
      "FDAIZ",
      "LMPOS",
      "LRXCDUDL",
-     "NDXCDUW",
      "NORRMON",
      "PRATE",
      "RP",
@@ -4872,7 +4883,7 @@
    "where": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:119",
    "loc": "31,2431",
    "label": "LUNLAND +6",
-   "message": "group 3: 86 word(s) written after this phase point are read by the relaunched code before it writes them: -DELGMB, /AFC/, /LAND/, 1/ACOSTT, 1/ATEM2, 1/DV1, 1/DV2, 1/DV3 ... (and 6 flag word(s), not tracked by bit)",
+   "message": "group 3: 84 word(s) written after this phase point are read by the relaunched code before it writes them: -DELGMB, /AFC/, /LAND/, 1/ACOSTT, 1/ATEM2, 1/DV1, 1/DV2, 1/DV3 ... (and 6 flag word(s), not tracked by bit)",
    "detail": {
     "group": 3,
     "vars": [
@@ -4931,7 +4942,6 @@
      "KEEP-2",
      "MKDEX",
      "N49FLAG",
-     "NDXCDUW",
      "NIGNLOOP",
      "NN",
      "NORRMON",
@@ -4960,7 +4970,6 @@
      "UNWC/2",
      "VEC2",
      "VGU",
-     "VPASS3",
      "WCHPHASE"
     ],
     "flag_words": [
@@ -4980,7 +4989,7 @@
    "where": "THE_LUNAR_LANDING.agc:38",
    "loc": "32,3000",
    "label": "P63LM",
-   "message": "group 4: 88 word(s) written after this phase point are read by the relaunched code before it writes them: -DELGMB, /AFC/, /LAND/, 1/ACOSTT, 1/ATEM2, 1/DV2, 1/DV3, 1115 ... (and 9 flag word(s), not tracked by bit)",
+   "message": "group 4: 83 word(s) written after this phase point are read by the relaunched code before it writes them: -DELGMB, /AFC/, /LAND/, 1/ACOSTT, 1/ATEM2, 1/DV2, 1/DV3, 1115 ... (and 8 flag word(s), not tracked by bit)",
    "detail": {
     "group": 4,
     "vars": [
@@ -5020,7 +5029,6 @@
      "E4,1505",
      "E5,1627",
      "E6,1676",
-     "E7,1474",
      "E7,1476",
      "E7,1574",
      "E7,1627",
@@ -5030,12 +5038,10 @@
      "FP",
      "FWEIGHT",
      "GAMPREV",
-     "HDOTDISP",
      "JPARM",
      "LASTTPIP",
      "MKDEX",
      "N49FLAG",
-     "NDXCDUW",
      "NIGNLOOP",
      "NN",
      "NORRMON",
@@ -5051,7 +5057,6 @@
      "QSAVED",
      "RCV",
      "RGU",
-     "RM",
      "RTIG",
      "SUBEXIT",
      "TDEC",
@@ -5070,12 +5075,10 @@
      "UNWC/2",
      "VCV",
      "VGU",
-     "VPASS3",
      "WM"
     ],
     "flag_words": [
      "FLAGWRD0",
-     "FLAGWRD1",
      "FLAGWRD3",
      "FLAGWRD5",
      "FLAGWRD6",
@@ -5150,7 +5153,7 @@
    "where": "SERVICER.agc:166",
    "loc": "33,2206",
    "label": "SERVICER",
-   "message": "group 5: 84 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1/ATEM1, 1/DV0, 1244, 1JACC, 1JACCQ, 1JACCR, 1JACCU ... (and 7 flag word(s), not tracked by bit)",
+   "message": "group 5: 82 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, 1/ATEM1, 1/DV0, 1244, 1JACC, 1JACCQ, 1JACCR, 1JACCU ... (and 7 flag word(s), not tracked by bit)",
    "detail": {
     "group": 5,
     "vars": [
@@ -5165,7 +5168,6 @@
      "ABDVCONV",
      "ABVEL",
      "ACCSW",
-     "ADDRWD",
      "ALLOWGTS",
      "AOSU",
      "AOSV",
@@ -5233,7 +5235,6 @@
      "R1S",
      "RACCDOT",
      "RPASS2",
-     "UNIT/R/",
      "V(CSM)",
      "V1S",
      "VPASS2",
@@ -5247,6 +5248,31 @@
      "FLGWRD11",
      "FLGWRD12",
      "RCSFLAGS"
+    ]
+   }
+  },
+  {
+   "rule": "R2",
+   "code": "R2-reexec",
+   "severity": "info",
+   "where": "SERVICER.agc:689",
+   "loc": "33,2447",
+   "label": "HIGATASK",
+   "message": "group 1: 7 word(s) written after this phase point are read by the relaunched code before it writes them: 1/ACOSTT, ACCSW, CDUSPOT, DBB2, DBB4, DERCOF-8, NORRMON (and 2 flag word(s), not tracked by bit)",
+   "detail": {
+    "group": 1,
+    "vars": [
+     "1/ACOSTT",
+     "ACCSW",
+     "CDUSPOT",
+     "DBB2",
+     "DBB4",
+     "DERCOF-8",
+     "NORRMON"
+    ],
+    "flag_words": [
+     "FLGWRD11",
+     "FLGWRD12"
     ]
    }
   },
@@ -5593,7 +5619,7 @@
    "where": "P40-P47.agc:365",
    "loc": "36,3453",
    "label": "STARTP47",
-   "message": "group 4: 7 word(s) written after this phase point are read by the relaunched code before it writes them: 1247, 1252, AVEGEXIT, KEEP-2, PGUIDE, PIPAGE, TSIGHT (and 3 flag word(s), not tracked by bit)",
+   "message": "group 4: 6 word(s) written after this phase point are read by the relaunched code before it writes them: 1247, 1252, AVEGEXIT, KEEP-2, PGUIDE, TSIGHT (and 3 flag word(s), not tracked by bit)",
    "detail": {
     "group": 4,
     "vars": [
@@ -5602,7 +5628,6 @@
      "AVEGEXIT",
      "KEEP-2",
      "PGUIDE",
-     "PIPAGE",
      "TSIGHT"
     ],
     "flag_words": [
@@ -5826,26 +5851,6 @@
    "rule": "R11",
    "code": "R11-maybe",
    "severity": "info",
-   "where": "FRESH_START_AND_RESTART.agc:879",
-   "loc": "04,2174",
-   "label": "POOH +5",
-   "message": "reads FLAGWRD2 and writes it back at FRESH_START_AND_RESTART.agc:880 with interrupts possibly enabled in between; interrupt-context code also writes FLAGWRD2 (e.g. IMU_MODE_SWITCHING_ROUTINES.agc:299, P20-P25.agc:4727, SERVICER.agc:54 ...), and an interrupt there loses that write",
-   "detail": {
-    "word": "FLAGWRD2",
-    "write": "FRESH_START_AND_RESTART.agc:880",
-    "rupt_writers": [
-     "IMU_MODE_SWITCHING_ROUTINES.agc:299",
-     "P20-P25.agc:4727",
-     "SERVICER.agc:54",
-     "T4RUPT_PROGRAM.agc:454"
-    ],
-    "certainly_enabled": false
-   }
-  },
-  {
-   "rule": "R11",
-   "code": "R11-maybe",
-   "severity": "info",
    "where": "FRESH_START_AND_RESTART.agc:250",
    "loc": "05,2730",
    "label": "SETINFL +1",
@@ -5866,19 +5871,19 @@
    "where": "FRESH_START_AND_RESTART.agc:258",
    "loc": "05,2737",
    "label": "SETINFL +8",
-   "message": "reads IMODES30 and writes it back at FRESH_START_AND_RESTART.agc:260 with interrupts possibly enabled in between; interrupt-context code also writes IMODES30 (e.g. IMU_MODE_SWITCHING_ROUTINES.agc:291, T4RUPT_PROGRAM.agc:407, IMU_MODE_SWITCHING_ROUTINES.agc:365 ...), and an interrupt there loses that write",
+   "message": "reads IMODES30 and writes it back at FRESH_START_AND_RESTART.agc:260 with interrupts possibly enabled in between; interrupt-context code also writes IMODES30 (e.g. IMU_MODE_SWITCHING_ROUTINES.agc:394, IMU_MODE_SWITCHING_ROUTINES.agc:291, T4RUPT_PROGRAM.agc:407 ...), and an interrupt there loses that write",
    "detail": {
     "word": "IMODES30",
     "write": "FRESH_START_AND_RESTART.agc:260",
     "rupt_writers": [
+     "IMU_MODE_SWITCHING_ROUTINES.agc:394",
      "IMU_MODE_SWITCHING_ROUTINES.agc:291",
      "T4RUPT_PROGRAM.agc:407",
-     "IMU_MODE_SWITCHING_ROUTINES.agc:365",
-     "IMU_MODE_SWITCHING_ROUTINES.agc:352",
-     "IMU_MODE_SWITCHING_ROUTINES.agc:355",
      "T4RUPT_PROGRAM.agc:443",
      "IMU_MODE_SWITCHING_ROUTINES.agc:119",
-     "T4RUPT_PROGRAM.agc:284"
+     "IMU_MODE_SWITCHING_ROUTINES.agc:365",
+     "IMU_MODE_SWITCHING_ROUTINES.agc:352",
+     "T4RUPT_PROGRAM.agc:753"
     ],
     "certainly_enabled": false
    }
@@ -5907,19 +5912,19 @@
    "where": "FRESH_START_AND_RESTART.agc:411",
    "loc": "05,3125",
    "label": "STARTSB1 +9",
-   "message": "reads RCSFLAGS and writes it back at FRESH_START_AND_RESTART.agc:412 with interrupts possibly enabled in between; interrupt-context code also writes RCSFLAGS (e.g. TRIM_GIMBAL_CONTROL_SYSTEM.agc:277, DAPIDLER_PROGRAM.agc:72, DAPIDLER_PROGRAM.agc:49 ...), and an interrupt there loses that write",
+   "message": "reads RCSFLAGS and writes it back at FRESH_START_AND_RESTART.agc:412 with interrupts possibly enabled in between; interrupt-context code also writes RCSFLAGS (e.g. TRIM_GIMBAL_CONTROL_SYSTEM.agc:277, P-AXIS_RCS_AUTOPILOT.agc:492, P-AXIS_RCS_AUTOPILOT.agc:495 ...), and an interrupt there loses that write",
    "detail": {
     "word": "RCSFLAGS",
     "write": "FRESH_START_AND_RESTART.agc:412",
     "rupt_writers": [
      "TRIM_GIMBAL_CONTROL_SYSTEM.agc:277",
+     "P-AXIS_RCS_AUTOPILOT.agc:492",
+     "P-AXIS_RCS_AUTOPILOT.agc:495",
      "DAPIDLER_PROGRAM.agc:72",
      "DAPIDLER_PROGRAM.agc:49",
      "DAPIDLER_PROGRAM.agc:245",
-     "DAPIDLER_PROGRAM.agc:124",
-     "DAPIDLER_PROGRAM.agc:435",
-     "DAPIDLER_PROGRAM.agc:135",
-     "DAPIDLER_PROGRAM.agc:423"
+     "P-AXIS_RCS_AUTOPILOT.agc:720",
+     "DAPIDLER_PROGRAM.agc:435"
     ],
     "certainly_enabled": false
    }
@@ -5931,14 +5936,14 @@
    "where": "FRESH_START_AND_RESTART.agc:422",
    "loc": "05,3137",
    "label": "STARTSB1 +19",
-   "message": "reads DAPBOOLS and writes it back at FRESH_START_AND_RESTART.agc:423 with interrupts possibly enabled in between; interrupt-context code also writes DAPBOOLS (e.g. BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:643, DAP_INTERFACE_SUBROUTINES.agc:174, P40-P47.agc:477 ...), and an interrupt there loses that write",
+   "message": "reads DAPBOOLS and writes it back at FRESH_START_AND_RESTART.agc:423 with interrupts possibly enabled in between; interrupt-context code also writes DAPBOOLS (e.g. BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:643, P40-P47.agc:477, DAP_INTERFACE_SUBROUTINES.agc:174 ...), and an interrupt there loses that write",
    "detail": {
     "word": "DAPBOOLS",
     "write": "FRESH_START_AND_RESTART.agc:423",
     "rupt_writers": [
      "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:643",
-     "DAP_INTERFACE_SUBROUTINES.agc:174",
      "P40-P47.agc:477",
+     "DAP_INTERFACE_SUBROUTINES.agc:174",
      "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:650",
      "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:494",
      "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:410",
@@ -5980,11 +5985,11 @@
      "P20-P25.agc:1205",
      "P20-P25.agc:1931",
      "P20-P25.agc:1935",
-     "P20-P25.agc:1821",
-     "P20-P25.agc:1920",
-     "P20-P25.agc:2119",
      "P20-P25.agc:1670",
-     "P20-P25.agc:4639"
+     "P20-P25.agc:1729",
+     "P20-P25.agc:4639",
+     "P20-P25.agc:1821",
+     "P20-P25.agc:1739"
     ],
     "certainly_enabled": false
    }
@@ -6038,19 +6043,19 @@
    "where": "FRESH_START_AND_RESTART.agc:585",
    "loc": "05,3347",
    "label": "DSPOFF +34",
-   "message": "reads IMODES33 and writes it back at FRESH_START_AND_RESTART.agc:587 with interrupts possibly enabled in between; interrupt-context code also writes IMODES33 (e.g. IMU_MODE_SWITCHING_ROUTINES.agc:287, LANDING_ANALOG_DISPLAYS.agc:179, IMU_MODE_SWITCHING_ROUTINES.agc:369 ...), and an interrupt there loses that write",
+   "message": "reads IMODES33 and writes it back at FRESH_START_AND_RESTART.agc:587 with interrupts possibly enabled in between; interrupt-context code also writes IMODES33 (e.g. IMU_MODE_SWITCHING_ROUTINES.agc:287, IMU_MODE_SWITCHING_ROUTINES.agc:123, LANDING_ANALOG_DISPLAYS.agc:179 ...), and an interrupt there loses that write",
    "detail": {
     "word": "IMODES33",
     "write": "FRESH_START_AND_RESTART.agc:587",
     "rupt_writers": [
      "IMU_MODE_SWITCHING_ROUTINES.agc:287",
-     "LANDING_ANALOG_DISPLAYS.agc:179",
-     "IMU_MODE_SWITCHING_ROUTINES.agc:369",
-     "T4RUPT_PROGRAM.agc:448",
      "IMU_MODE_SWITCHING_ROUTINES.agc:123",
-     "T4RUPT_PROGRAM.agc:161",
-     "T4RUPT_PROGRAM.agc:164",
-     "LANDING_ANALOG_DISPLAYS.agc:46"
+     "LANDING_ANALOG_DISPLAYS.agc:179",
+     "T4RUPT_PROGRAM.agc:448",
+     "T4RUPT_PROGRAM.agc:849",
+     "IMU_MODE_SWITCHING_ROUTINES.agc:369",
+     "LANDING_ANALOG_DISPLAYS.agc:523",
+     "T4RUPT_PROGRAM.agc:161"
     ],
     "certainly_enabled": false
    }
@@ -6062,14 +6067,14 @@
    "where": "P70-P71.agc:138",
    "loc": "05,3435",
    "label": "ABRTJASK +14",
-   "message": "reads DAPBOOLS and writes it back at P70-P71.agc:139 with interrupts enabled in between; interrupt-context code also writes DAPBOOLS (e.g. BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:643, DAP_INTERFACE_SUBROUTINES.agc:174, P40-P47.agc:477 ...), and an interrupt there loses that write",
+   "message": "reads DAPBOOLS and writes it back at P70-P71.agc:139 with interrupts enabled in between; interrupt-context code also writes DAPBOOLS (e.g. BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:643, P40-P47.agc:477, DAP_INTERFACE_SUBROUTINES.agc:174 ...), and an interrupt there loses that write",
    "detail": {
     "word": "DAPBOOLS",
     "write": "P70-P71.agc:139",
     "rupt_writers": [
      "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:643",
-     "DAP_INTERFACE_SUBROUTINES.agc:174",
      "P40-P47.agc:477",
+     "DAP_INTERFACE_SUBROUTINES.agc:174",
      "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:650",
      "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:494",
      "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:410",
@@ -6083,22 +6088,163 @@
    "rule": "R11",
    "code": "R11-maybe",
    "severity": "info",
+   "where": "AOTMARK.agc:321",
+   "loc": "07,2206",
+   "label": "GETMKS +4",
+   "message": "reads MARKSTAT and writes it back at AOTMARK.agc:322 with interrupts possibly enabled in between; interrupt-context code also writes MARKSTAT (e.g. AOTMARK.agc:83, AOTMARK.agc:541, AOTMARK.agc:548 ...), and an interrupt there loses that write",
+   "detail": {
+    "word": "MARKSTAT",
+    "write": "AOTMARK.agc:322",
+    "rupt_writers": [
+     "AOTMARK.agc:83",
+     "AOTMARK.agc:541",
+     "AOTMARK.agc:548",
+     "AOTMARK.agc:574",
+     "AOTMARK.agc:508",
+     "AOTMARK.agc:606",
+     "AOTMARK.agc:618"
+    ],
+    "certainly_enabled": false
+   }
+  },
+  {
+   "rule": "R11",
+   "code": "R11-data",
+   "severity": "warning",
+   "where": "AOTMARK.agc:346",
+   "loc": "07,2235",
+   "label": "CNTCHK",
+   "message": "reads MARKCNTR and writes it back at AOTMARK.agc:349 with interrupts enabled in between; interrupt-context code also writes MARKCNTR (e.g. AOTMARK.agc:557, AOTMARK.agc:505), and an interrupt there loses that write",
+   "detail": {
+    "word": "MARKCNTR",
+    "write": "AOTMARK.agc:349",
+    "rupt_writers": [
+     "AOTMARK.agc:557",
+     "AOTMARK.agc:505"
+    ],
+    "certainly_enabled": true
+   }
+  },
+  {
+   "rule": "R11",
+   "code": "R11-maybe",
+   "severity": "info",
+   "where": "AOTMARK.agc:399",
+   "loc": "07,2315",
+   "label": "AVEIT +15",
+   "message": "reads MARKCNTR and writes it back at AOTMARK.agc:349 with interrupts possibly enabled in between; interrupt-context code also writes MARKCNTR (e.g. AOTMARK.agc:557, AOTMARK.agc:505), and an interrupt there loses that write",
+   "detail": {
+    "word": "MARKCNTR",
+    "write": "AOTMARK.agc:349",
+    "rupt_writers": [
+     "AOTMARK.agc:557",
+     "AOTMARK.agc:505"
+    ],
+    "certainly_enabled": false
+   }
+  },
+  {
+   "rule": "R11",
+   "code": "R11-data",
+   "severity": "warning",
+   "where": "AOTMARK.agc:669",
+   "loc": "07,2641",
+   "label": "SURFEND +1",
+   "message": "reads MARKSTAT and writes it back at AOTMARK.agc:671 with interrupts enabled in between; interrupt-context code also writes MARKSTAT (e.g. AOTMARK.agc:83, AOTMARK.agc:541, AOTMARK.agc:548 ...), and an interrupt there loses that write",
+   "detail": {
+    "word": "MARKSTAT",
+    "write": "AOTMARK.agc:671",
+    "rupt_writers": [
+     "AOTMARK.agc:83",
+     "AOTMARK.agc:541",
+     "AOTMARK.agc:548",
+     "AOTMARK.agc:574",
+     "AOTMARK.agc:508",
+     "AOTMARK.agc:606",
+     "AOTMARK.agc:618"
+    ],
+    "certainly_enabled": true
+   }
+  },
+  {
+   "rule": "R11",
+   "code": "R11-maybe",
+   "severity": "info",
+   "where": "IMU_MODE_SWITCHING_ROUTINES.agc:294",
+   "loc": "07,3167",
+   "label": "RNDREFDR +1",
+   "message": "reads FLAGWRD1 and writes it back at IMU_MODE_SWITCHING_ROUTINES.agc:295 with interrupts possibly enabled in between; interrupt-context code also writes FLAGWRD1 (e.g. LANDING_ANALOG_DISPLAYS.agc:526, LANDING_ANALOG_DISPLAYS.agc:153), and an interrupt there loses that write",
+   "detail": {
+    "word": "FLAGWRD1",
+    "write": "IMU_MODE_SWITCHING_ROUTINES.agc:295",
+    "rupt_writers": [
+     "LANDING_ANALOG_DISPLAYS.agc:526",
+     "LANDING_ANALOG_DISPLAYS.agc:153"
+    ],
+    "certainly_enabled": false
+   }
+  },
+  {
+   "rule": "R11",
+   "code": "R11-maybe",
+   "severity": "info",
+   "where": "IMU_MODE_SWITCHING_ROUTINES.agc:298",
+   "loc": "07,3172",
+   "label": "RNDREFDR +4",
+   "message": "reads FLAGWRD2 and writes it back at IMU_MODE_SWITCHING_ROUTINES.agc:299 with interrupts possibly enabled in between; interrupt-context code also writes FLAGWRD2 (e.g. P20-P25.agc:4727, T4RUPT_PROGRAM.agc:454, SERVICER.agc:54), and an interrupt there loses that write",
+   "detail": {
+    "word": "FLAGWRD2",
+    "write": "IMU_MODE_SWITCHING_ROUTINES.agc:299",
+    "rupt_writers": [
+     "P20-P25.agc:4727",
+     "T4RUPT_PROGRAM.agc:454",
+     "SERVICER.agc:54"
+    ],
+    "certainly_enabled": false
+   }
+  },
+  {
+   "rule": "R11",
+   "code": "R11-maybe",
+   "severity": "info",
    "where": "IMU_MODE_SWITCHING_ROUTINES.agc:320",
    "loc": "07,3207",
    "label": "IMUFIN20 +6",
-   "message": "reads IMODES33 and writes it back at IMU_MODE_SWITCHING_ROUTINES.agc:321 with interrupts possibly enabled in between; interrupt-context code also writes IMODES33 (e.g. IMU_MODE_SWITCHING_ROUTINES.agc:287, LANDING_ANALOG_DISPLAYS.agc:179, IMU_MODE_SWITCHING_ROUTINES.agc:369 ...), and an interrupt there loses that write",
+   "message": "reads IMODES33 and writes it back at IMU_MODE_SWITCHING_ROUTINES.agc:321 with interrupts possibly enabled in between; interrupt-context code also writes IMODES33 (e.g. IMU_MODE_SWITCHING_ROUTINES.agc:287, IMU_MODE_SWITCHING_ROUTINES.agc:123, LANDING_ANALOG_DISPLAYS.agc:179 ...), and an interrupt there loses that write",
    "detail": {
     "word": "IMODES33",
     "write": "IMU_MODE_SWITCHING_ROUTINES.agc:321",
     "rupt_writers": [
      "IMU_MODE_SWITCHING_ROUTINES.agc:287",
-     "LANDING_ANALOG_DISPLAYS.agc:179",
-     "IMU_MODE_SWITCHING_ROUTINES.agc:369",
-     "T4RUPT_PROGRAM.agc:448",
      "IMU_MODE_SWITCHING_ROUTINES.agc:123",
-     "T4RUPT_PROGRAM.agc:161",
-     "T4RUPT_PROGRAM.agc:164",
-     "LANDING_ANALOG_DISPLAYS.agc:46"
+     "LANDING_ANALOG_DISPLAYS.agc:179",
+     "T4RUPT_PROGRAM.agc:448",
+     "T4RUPT_PROGRAM.agc:849",
+     "IMU_MODE_SWITCHING_ROUTINES.agc:369",
+     "LANDING_ANALOG_DISPLAYS.agc:523",
+     "T4RUPT_PROGRAM.agc:161"
+    ],
+    "certainly_enabled": false
+   }
+  },
+  {
+   "rule": "R11",
+   "code": "R11-maybe",
+   "severity": "info",
+   "where": "IMU_MODE_SWITCHING_ROUTINES.agc:375",
+   "loc": "07,3260",
+   "label": "NOATTOFF +1",
+   "message": "reads DSPTAB and writes it back at IMU_MODE_SWITCHING_ROUTINES.agc:377 with interrupts possibly enabled in between; interrupt-context code also writes DSPTAB (e.g. T4RUPT_PROGRAM.agc:86, T4RUPT_PROGRAM.agc:88, P20-P25.agc:1617 ...), and an interrupt there loses that write",
+   "detail": {
+    "word": "DSPTAB",
+    "write": "IMU_MODE_SWITCHING_ROUTINES.agc:377",
+    "rupt_writers": [
+     "T4RUPT_PROGRAM.agc:86",
+     "T4RUPT_PROGRAM.agc:88",
+     "P20-P25.agc:1617",
+     "T4RUPT_PROGRAM.agc:1030",
+     "T4RUPT_PROGRAM.agc:644",
+     "T4RUPT_PROGRAM.agc:646"
     ],
     "certainly_enabled": false
    }
@@ -6175,6 +6321,30 @@
    "rule": "R11",
    "code": "R11-maybe",
    "severity": "info",
+   "where": "P20-P25.agc:1931",
+   "loc": "25,2244",
+   "label": "RMODINV",
+   "message": "reads RADMODES and writes it back at P20-P25.agc:1935 with interrupts possibly enabled in between; interrupt-context code also writes RADMODES (e.g. P20-P25.agc:1670, P20-P25.agc:1729, P20-P25.agc:4639 ...), and an interrupt there loses that write",
+   "detail": {
+    "word": "RADMODES",
+    "write": "P20-P25.agc:1935",
+    "rupt_writers": [
+     "P20-P25.agc:1670",
+     "P20-P25.agc:1729",
+     "P20-P25.agc:4639",
+     "P20-P25.agc:1821",
+     "P20-P25.agc:1739",
+     "P20-P25.agc:1741",
+     "T4RUPT_PROGRAM.agc:755",
+     "P20-P25.agc:1920"
+    ],
+    "certainly_enabled": false
+   }
+  },
+  {
+   "rule": "R11",
+   "code": "R11-maybe",
+   "severity": "info",
    "where": "P20-P25.agc:2685",
    "loc": "25,3016",
    "label": "RRDESDUN +1",
@@ -6186,86 +6356,11 @@
      "P20-P25.agc:1205",
      "P20-P25.agc:1931",
      "P20-P25.agc:1935",
-     "P20-P25.agc:1821",
-     "P20-P25.agc:1920",
-     "P20-P25.agc:2119",
      "P20-P25.agc:1670",
-     "P20-P25.agc:4639"
-    ],
-    "certainly_enabled": false
-   }
-  },
-  {
-   "rule": "R11",
-   "code": "R11-maybe",
-   "severity": "info",
-   "where": "P20-P25.agc:4392",
-   "loc": "26,3577",
-   "label": "CONTDES2 +1",
-   "message": "reads RADMODES and writes it back at P20-P25.agc:4394 with interrupts possibly enabled in between; interrupt-context code also writes RADMODES (e.g. P20-P25.agc:1205, P20-P25.agc:1931, P20-P25.agc:1935 ...), and an interrupt there loses that write",
-   "detail": {
-    "word": "RADMODES",
-    "write": "P20-P25.agc:4394",
-    "rupt_writers": [
-     "P20-P25.agc:1205",
-     "P20-P25.agc:1931",
-     "P20-P25.agc:1935",
+     "P20-P25.agc:1729",
+     "P20-P25.agc:4639",
      "P20-P25.agc:1821",
-     "P20-P25.agc:1920",
-     "P20-P25.agc:2119",
-     "P20-P25.agc:1670",
-     "P20-P25.agc:4639"
-    ],
-    "certainly_enabled": false
-   }
-  },
-  {
-   "rule": "R11",
-   "code": "R11-maybe",
-   "severity": "info",
-   "where": "FINDCDUW_-_GUIDAP_INTERFACE.agc:590",
-   "loc": "30,3624",
-   "label": "ARCTRGSP +9",
-   "message": "reads TEM2 and writes it back at FINDCDUW_-_GUIDAP_INTERFACE.agc:598 with interrupts possibly enabled in between; interrupt-context code also writes TEM2 (e.g. POWERED_FLIGHT_SUBROUTINES.agc:85), and an interrupt there loses that write",
-   "detail": {
-    "word": "TEM2",
-    "write": "FINDCDUW_-_GUIDAP_INTERFACE.agc:598",
-    "rupt_writers": [
-     "POWERED_FLIGHT_SUBROUTINES.agc:85"
-    ],
-    "certainly_enabled": false
-   }
-  },
-  {
-   "rule": "R11",
-   "code": "R11-maybe",
-   "severity": "info",
-   "where": "FINDCDUW_-_GUIDAP_INTERFACE.agc:594",
-   "loc": "30,3627",
-   "label": "ARCTRGSP +12",
-   "message": "reads TEM3 and writes it back at FINDCDUW_-_GUIDAP_INTERFACE.agc:600 with interrupts possibly enabled in between; interrupt-context code also writes TEM3 (e.g. POWERED_FLIGHT_SUBROUTINES.agc:88), and an interrupt there loses that write",
-   "detail": {
-    "word": "TEM3",
-    "write": "FINDCDUW_-_GUIDAP_INTERFACE.agc:600",
-    "rupt_writers": [
-     "POWERED_FLIGHT_SUBROUTINES.agc:88"
-    ],
-    "certainly_enabled": false
-   }
-  },
-  {
-   "rule": "R11",
-   "code": "R11-maybe",
-   "severity": "info",
-   "where": "FINDCDUW_-_GUIDAP_INTERFACE.agc:597",
-   "loc": "30,3632",
-   "label": "ARCTRGSP +15",
-   "message": "reads TEM2 and writes it back at FINDCDUW_-_GUIDAP_INTERFACE.agc:598 with interrupts possibly enabled in between; interrupt-context code also writes TEM2 (e.g. POWERED_FLIGHT_SUBROUTINES.agc:85), and an interrupt there loses that write",
-   "detail": {
-    "word": "TEM2",
-    "write": "FINDCDUW_-_GUIDAP_INTERFACE.agc:598",
-    "rupt_writers": [
-     "POWERED_FLIGHT_SUBROUTINES.agc:85"
+     "P20-P25.agc:1739"
     ],
     "certainly_enabled": false
    }
@@ -6291,54 +6386,18 @@
    "rule": "R11",
    "code": "R11-maybe",
    "severity": "info",
-   "where": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:351",
-   "loc": "31,2664",
-   "label": "REDESIG +8",
-   "message": "reads ELINCR1 and writes it back at LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:358 with interrupts possibly enabled in between; interrupt-context code also writes ELINCR1 (e.g. LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1179, LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1184), and an interrupt there loses that write",
-   "detail": {
-    "word": "ELINCR1",
-    "write": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:358",
-    "rupt_writers": [
-     "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1179",
-     "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1184"
-    ],
-    "certainly_enabled": false
-   }
-  },
-  {
-   "rule": "R11",
-   "code": "R11-maybe",
-   "severity": "info",
-   "where": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:353",
-   "loc": "31,2666",
-   "label": "REDESIG +10",
-   "message": "reads AZINCR1 and writes it back at LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:359 with interrupts possibly enabled in between; interrupt-context code also writes AZINCR1 (e.g. LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1169, LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1174), and an interrupt there loses that write",
-   "detail": {
-    "word": "AZINCR1",
-    "write": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:359",
-    "rupt_writers": [
-     "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1169",
-     "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1174"
-    ],
-    "certainly_enabled": false
-   }
-  },
-  {
-   "rule": "R11",
-   "code": "R11-maybe",
-   "severity": "info",
    "where": "P20-P25.agc:4927",
    "loc": "32,2773",
    "label": "END29DOD +1",
-   "message": "reads FLAGWRD2 and writes it back at P20-P25.agc:4928 with interrupts possibly enabled in between; interrupt-context code also writes FLAGWRD2 (e.g. IMU_MODE_SWITCHING_ROUTINES.agc:299, P20-P25.agc:4727, SERVICER.agc:54 ...), and an interrupt there loses that write",
+   "message": "reads FLAGWRD2 and writes it back at P20-P25.agc:4928 with interrupts possibly enabled in between; interrupt-context code also writes FLAGWRD2 (e.g. IMU_MODE_SWITCHING_ROUTINES.agc:299, P20-P25.agc:4727, T4RUPT_PROGRAM.agc:454 ...), and an interrupt there loses that write",
    "detail": {
     "word": "FLAGWRD2",
     "write": "P20-P25.agc:4928",
     "rupt_writers": [
      "IMU_MODE_SWITCHING_ROUTINES.agc:299",
      "P20-P25.agc:4727",
-     "SERVICER.agc:54",
-     "T4RUPT_PROGRAM.agc:454"
+     "T4RUPT_PROGRAM.agc:454",
+     "SERVICER.agc:54"
     ],
     "certainly_enabled": false
    }
@@ -6347,22 +6406,15 @@
    "rule": "R11",
    "code": "R11-maybe",
    "severity": "info",
-   "where": "SERVICER.agc:798",
-   "loc": "33,2571",
-   "label": "R29NODES +2",
-   "message": "reads RADMODES and writes it back at SERVICER.agc:799 with interrupts possibly enabled in between; interrupt-context code also writes RADMODES (e.g. P20-P25.agc:1205, P20-P25.agc:1931, P20-P25.agc:1935 ...), and an interrupt there loses that write",
+   "where": "EXTENDED_VERBS.agc:112",
+   "loc": "43,2076",
+   "label": "TESTXACT",
+   "message": "reads EXTVBACT and writes it back at EXTENDED_VERBS.agc:119 with interrupts possibly enabled in between; interrupt-context code also writes EXTVBACT (e.g. AOTMARK.agc:94), and an interrupt there loses that write",
    "detail": {
-    "word": "RADMODES",
-    "write": "SERVICER.agc:799",
+    "word": "EXTVBACT",
+    "write": "EXTENDED_VERBS.agc:119",
     "rupt_writers": [
-     "P20-P25.agc:1205",
-     "P20-P25.agc:1931",
-     "P20-P25.agc:1935",
-     "P20-P25.agc:1821",
-     "P20-P25.agc:1920",
-     "P20-P25.agc:2119",
-     "P20-P25.agc:1670",
-     "P20-P25.agc:4639"
+     "AOTMARK.agc:94"
     ],
     "certainly_enabled": false
    }

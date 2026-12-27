@@ -61,13 +61,16 @@ def _load():
         for name, res, args in [
             ("sim_new", P, [ctypes.c_char_p]), ("sim_free", None, [P]),
             ("sim_run", U64, [P, U64]), ("sim_run_until", U64, [P, I, U64]),
-            ("sim_cycles", U64, [P]), ("sim_loc", I, [P]),
+            ("sim_cycles", U64, [P]), ("sim_mct", U64, [P]), ("sim_loc", I, [P]),
             ("sim_counts", ctypes.POINTER(ctypes.c_uint32), [P]), ("sim_clear_counts", None, [P]),
             ("sim_log", I, [P, ctypes.POINTER(ctypes.c_int32), I]), ("sim_clear_log", None, [P]),
             ("sim_get", I, [P, I]), ("sim_set", None, [P, I, I]),
             ("sim_get_channel", I, [P, I]), ("sim_set_input", None, [P, I, I]),
             ("sim_in_isr", I, [P]), ("sim_allow_interrupt", I, [P]), ("sim_gojam", None, [P]),
             ("sim_jump", None, [P, I, I]), ("sim_fixed", I, [P, I]), ("sim_alarms", None, [I, I]), ("sim_flags", I, [P]), ("sim_clone", P, [P]),
+            ("sim_mask_interrupts", None, [I]), ("sim_request_interrupt", None, [P, I]),
+            ("sim_set_allow", None, [P, I]), ("sim_rupt_seen", ctypes.POINTER(ctypes.c_uint8), [P]),
+            ("sim_dump", None, [P, ctypes.POINTER(ctypes.c_int32)]),
         ]:
             f = getattr(lib, name)
             f.restype = res
@@ -178,6 +181,11 @@ class Sim:
         return self.lib.sim_cycles(self.h)
 
     @property
+    def mct(self) -> int:
+        """Cycles as the hardware counts them: yaAGC charges an untaken BZF/BZMF one, not two."""
+        return self.lib.sim_mct(self.h)
+
+    @property
     def loc(self) -> int:
         return self.lib.sim_loc(self.h)
 
@@ -209,6 +217,12 @@ class Sim:
 
     def get(self, name_or_addr) -> int:
         return self.lib.sim_get(self.h, self.addr(name_or_addr))
+
+    def dump(self) -> list[int]:
+        """All 2048 erasable words."""
+        buf = (ctypes.c_int32 * 0o4000)()
+        self.lib.sim_dump(self.h, buf)
+        return list(buf)
 
     def set(self, name_or_addr, value: int) -> None:
         self.lib.sim_set(self.h, self.addr(name_or_addr), value)

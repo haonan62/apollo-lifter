@@ -83,12 +83,17 @@ class Node:
         return self.id[0]
 
 
+STORES = ("TS", "XCH", "DXCH", "LXCH", "QXCH", "ADS", "DAS", "INCR", "AUG", "DIM")
+
+
 class CFG:
     def __init__(self, prog: Program):
         self.prog = prog
         self.nodes: dict[NodeId, Node] = {}
         self.unresolved: list[tuple[NodeId, str]] = []
         self.decode_mismatch: list[int] = []
+        self._writers: dict[int, list[int]] | None = None
+        self._skips: dict[int, set[int]] = {}
         self._build()
 
     # ---- helpers ----
@@ -184,6 +189,8 @@ class CFG:
         n = self._add(Node((loc, 0), "basic", i.op, i, indexed=w.indexed))
         nxt = (loc + 1, 0)
         op = i.op
+        if n.indexed and op == "CCS" and w.operator == "TCF":
+            op = n.op = "TCF"           # `INDEX WHICH; TCF 13`: the small address decodes as CCS
         if n.indexed and op in ("TC", "TCF"):
             self._jump_table(n, loc, i, w)
             if op == "TC":
@@ -227,14 +234,32 @@ class CFG:
 
     def _jump_table(self, n: Node, loc: int, i: Instr, w) -> None:
         base = self._target_loc(loc, i.k, w.target)
+        if base is None and (tables := self._index_values(loc)):
+            # the table's address is in the index word: one target per table stored there
+            starts = sorted({s for _, s in tables})
+            for v, start in sorted(tables):
+                t = self._target_loc(loc, (v + i.k) & 0o7777, None)
+                # an entry outside the table the constant names belongs to another
+                # program's table (P41 has entries 5-12 only: its base is P41TABLE -5)
+                if t is not None and max((s for s in starts if s <= t), default=None) == start:
+                    n.succ.append(Edge((t, 0), "table", "address in the index word"))
+            return
         if base is None:
             n.succ.append(Edge(None, "table", "unresolved base"))
             self.unresolved.append((n.id, "indexed jump with unknown base"))
+            return
+        if (counts := self._negative_index(loc)):
+            for v in counts:                    # CCS left |X|-1, COM negated it
+                n.succ.append(Edge((base - (v - 1), 0), "table", "negative index"))
             return
         # Entries are consecutive transfer instructions at the base.
         k = 0
         while k < 64:
             e = self.prog.word(base + k)
+            if e is not None and e.kind != "basic" and k > 0 and self._is_call(base + k - 1) \
+                    and self._is_call(base + k + 1):
+                k += 1                          # an argument: `TC INITREAD; OCT 16; TC INITREAD ...`
+                continue
             if e is None or e.kind != "basic":
                 break
             ei = decode(e.value, e.extend)
@@ -246,6 +271,60 @@ class CFG:
                 break
         if k == 0:
             n.succ.append(Edge((base, 0), "table"))
+
+    def _is_call(self, loc: int) -> bool:
+        w = self.prog.word(loc)
+        return w is not None and w.kind == "basic" and w.operator == "TC"
+
+    def _stores(self, target: int) -> list[int]:
+        """Locations of the basic instructions that write an erasable word by name."""
+        if self._writers is None:
+            self._writers = {}
+            for a, w in self.prog.words.items():
+                if w.kind == "basic" and w.target is not None and w.target < 0o4000 \
+                        and decode(w.value, w.extend).op in STORES:
+                    self._writers.setdefault(w.target, []).append(a)
+        return self._writers.get(target, [])
+
+    def _negative_index(self, loc: int) -> list[int]:
+        """|X| for the negative constants stored in X (`CS VB97DEX; TS DISPDEX`), at a
+        jump by a negative word: `CCS X; ..; ..; COM; INDEX A; TCF base`. Other
+        stores in X (not constant) are not followed."""
+        def op(a):
+            w = self.prog.word(a)
+            return decode(w.value, w.extend) if w is not None and w.kind == "basic" else None
+        ix, a = op(loc - 1), loc - 2
+        if ix is None or ix.op != "INDEX" or ix.k != A:
+            return []
+        while (i := op(a)) is not None and i.op in ("RELINT", "INHINT"):
+            a -= 1
+        if i is None or i.op != "CS" or i.k != A or (c := op(a - 3)) is None or c.op != "CCS":
+            return []
+        x, out = self.prog.word(a - 3).target, set()
+        for s in self._stores(x) if x is not None and x >= 0o60 else ():
+            src, w = op(s - 1), self.prog.word(s - 1)
+            if op(s).op == "TS" and src is not None and src.op == "CS" and w.target is not None and w.target >= 0o4000:
+                v = self.prog.value(loc_of_fixed_pseudo(w.target))
+                if v is not None and 0 < v < 0o40000:
+                    out.add(v)
+        return sorted(out)
+
+    def _index_values(self, loc: int) -> set[tuple[int, int]] | None:
+        """Every (value, table start) the word that indexes the jump at `loc` can hold,
+        if the program only ever stores table addresses there (`CAF P40ADRES; TS WHICH`)."""
+        ix = self.prog.word(loc - 1)
+        if ix is None or ix.operator not in ("INDEX", "NDX") or ix.target is None \
+                or not 0o60 <= ix.target < 0o4000:
+            return None
+        out = set()
+        for a in self._stores(ix.target):
+            src = self._a_source(a) if decode(self.prog.word(a).value, self.prog.word(a).extend).op == "TS" else None
+            v = self.prog.value(src) if src is not None else None
+            start = self.prog.fixed_symbols.get(self.prog.word(src).operand) if v is not None else None
+            if start is None:
+                return None
+            out.add((v, start))
+        return out or None
 
     def _dxch_jump(self, n: Node, loc: int, i: Instr) -> None:
         src = self._a_source(loc)
@@ -286,9 +365,50 @@ class CFG:
             r = self._first_code(loc + 1)
             if r is not None:
                 n.succ.append(Edge((r, 0), "ret"))
+            for d in self._skip_returns(target):
+                if (loc + 1 + d) != r:
+                    n.succ.append(Edge((loc + 1 + d, 0), "ret", f"returns {d} further on"))
             return
         n.callee = conv.name
         self._apply_conv(n, loc, conv, target, call=True)
+
+    def _skip_returns(self, target: int) -> set[int]:
+        """How many words past the call a routine may return: `INCR Q; TC Q` skips one
+        (CAGETSTQ), `INDEX Q; TC 2` two. Follows the routine until it calls, saves or
+        changes Q otherwise."""
+        if target in self._skips:
+            return self._skips[target]
+        out, seen, todo = set(), set(), [(target, 0)]
+        while todo and len(seen) < 200:
+            loc, d = todo.pop()
+            w = self.prog.word(loc)
+            if (loc, d) in seen or d > 3 or w is None or w.kind != "basic":
+                continue
+            seen.add((loc, d))
+            i = decode(w.value, w.extend)
+            if i.op == "RETURN":
+                out.add(d)
+            if i.op == "INDEX" and i.k == Q:
+                t = self.prog.word(loc + 1)
+                j = decode(t.value, t.extend) if t is not None and t.kind == "basic" else None
+                if j is not None and j.op in ("TC", "TCF") and j.k < 4:
+                    out.add(d + j.k)
+                    continue
+            if i.op in ("RETURN", "TC", "RESUME", "EDRUPT") or w.indexed and i.op in ("TCF", "BZF", "BZMF"):
+                continue
+            if i.op == "INCR" and i.k == Q:
+                todo.append((loc + 1, d + 1))
+                continue
+            if i.k in (Q, Z) and i.op in STORES or i.op == "DXCH" and i.k in (1, 4):
+                continue
+            if i.op in ("TCF", "BZF", "BZMF"):
+                t = self._target_loc(loc, i.k, w.target)
+                if t is not None:
+                    todo.append((t, d))
+            if i.op != "TCF":
+                todo += [(loc + j, d) for j in {"CCS": (1, 2, 3, 4), "TS": (1, 2)}.get(i.op, (1,))]
+        self._skips[target] = out - {0}
+        return self._skips[target]
 
     def _tcf(self, n: Node, loc: int, i: Instr, w) -> None:
         target = self._target_loc(loc, i.k, w.target)

@@ -369,6 +369,7 @@
     "P20-P25.agc:323",
     "P20-P25.agc:409",
     "P20-P25.agc:660",
+    "P20-P25.agc:703",
     "P20-P25.agc:711",
     "P20-P25.agc:743",
     "P20-P25.agc:749",
@@ -376,6 +377,7 @@
    ],
    "seen": [
     "ALOADED +3",
+    "ATAN=90 +1",
     "COMPMAT +5",
     "DVTRANS +5",
     "ENTMID2 +1",
@@ -421,6 +423,7 @@
     "P20-P25.agc:323",
     "P20-P25.agc:409",
     "P20-P25.agc:660",
+    "P20-P25.agc:703",
     "P20-P25.agc:711",
     "P20-P25.agc:743",
     "P20-P25.agc:749",
@@ -428,6 +431,7 @@
    ],
    "seen": [
     "ALOADED +3",
+    "ATAN=90 +1",
     "COMPMAT +5",
     "DVTRANS +5",
     "ENTMID2 +1",
@@ -471,6 +475,7 @@
     "P20-P25.agc:323",
     "P20-P25.agc:409",
     "P20-P25.agc:660",
+    "P20-P25.agc:703",
     "P20-P25.agc:711",
     "P20-P25.agc:743",
     "P20-P25.agc:749",
@@ -482,6 +487,7 @@
     "DOCSM1",
     "FAZAB5",
     "FAZB1 +4",
+    "INCOR1A +18",
     "INCOR1B +3",
     "INCOR1C +27",
     "INCOR2",
@@ -549,7 +555,6 @@
    "previous": [
     "INTEGRATION_INITIALIZATION.agc:619",
     "INTEGRATION_INITIALIZATION.agc:801",
-    "MEASUREMENT_INCORPORATION.agc:252",
     "P20-P25.agc:1256",
     "P20-P25.agc:1342"
    ],
@@ -557,7 +562,6 @@
     "526ALRM1 +11",
     "P20LEMB3 +7",
     "P21PROG2 +3",
-    "R21LEM",
     "R23LEM +2"
    ],
    "exposed": [],
@@ -634,6 +638,7 @@
     "P20-P25.agc:409",
     "P20-P25.agc:599",
     "P20-P25.agc:660",
+    "P20-P25.agc:703",
     "P20-P25.agc:711",
     "P20-P25.agc:743",
     "P20-P25.agc:749",
@@ -646,6 +651,7 @@
     "FAZAB5",
     "FAZB1 +4",
     "HIUNITY",
+    "INCOR1A +18",
     "INCOR1B +3",
     "INCOR1C +27",
     "INCOR2",
@@ -683,6 +689,7 @@
     "P20-P25.agc:323",
     "P20-P25.agc:409",
     "P20-P25.agc:660",
+    "P20-P25.agc:703",
     "P20-P25.agc:711",
     "P20-P25.agc:743",
     "P20-P25.agc:749",
@@ -694,6 +701,7 @@
     "DOCSM1",
     "FAZAB5",
     "FAZB1 +4",
+    "INCOR1A +18",
     "INCOR1B +3",
     "INCOR1C +27",
     "INCOR2",
@@ -890,6 +898,32 @@
   {
    "kind": "wrong-code",
    "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P20-P25.agc:703",
+   "label": "R22LEM1",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:619",
+    "INTEGRATION_INITIALIZATION.agc:801",
+    "MEASUREMENT_INCORPORATION.agc:252",
+    "P20-P25.agc:1256",
+    "P20-P25.agc:1342"
+   ],
+   "seen": [
+    "526ALRM1 +11",
+    "P20LEMB3 +7",
+    "P21PROG2 +3",
+    "R21LEM",
+    "R23LEM +2"
+   ],
+   "exposed": [],
+   "new": "R22LEM1 +2"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
    "where": "P20-P25.agc:711",
    "label": "R22LEM2",
    "group": 2,
@@ -977,7 +1011,6 @@
    "previous": [
     "INTEGRATION_INITIALIZATION.agc:619",
     "INTEGRATION_INITIALIZATION.agc:801",
-    "MEASUREMENT_INCORPORATION.agc:252",
     "P20-P25.agc:1256",
     "P20-P25.agc:1342"
    ],
@@ -985,7 +1018,6 @@
     "526ALRM1 +11",
     "P20LEMB3 +7",
     "P21PROG2 +3",
-    "R21LEM",
     "R23LEM +2"
    ],
    "exposed": [],
@@ -1109,13 +1141,33 @@
     "PHSBB4"
    ],
    "previous": [
-    "P51-P53.agc:2001"
+    "P51-P53.agc:2001",
+    "P51-P53.agc:691"
    ],
    "seen": [
-    "POSITF +14"
+    "POSITF +14",
+    "R59RET +4"
    ],
    "exposed": [],
    "new": "1STAR +4"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P51-P53.agc:1836",
+   "label": "R59RET +3",
+   "group": 4,
+   "after_write": [
+    "PHSBB4"
+   ],
+   "previous": [
+    "P51-P53.agc:691"
+   ],
+   "seen": [
+    "R59RET +4"
+   ],
+   "exposed": [],
+   "new": "R59RET +5"
   },
   {
    "kind": "wrong-code",
@@ -1138,24 +1190,6 @@
   {
    "kind": "wrong-code",
    "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "P51-P53.agc:1945",
-   "label": "P57POST +11",
-   "group": 4,
-   "after_write": [
-    "PHSBB4"
-   ],
-   "previous": [
-    "P51-P53.agc:2001"
-   ],
-   "seen": [
-    "POSITF +14"
-   ],
-   "exposed": [],
-   "new": "P57POST +13"
-  },
-  {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
    "where": "P51-P53.agc:2001",
    "label": "COATRIM +20",
    "group": 4,
@@ -1163,26 +1197,14 @@
     "PHSBB4"
    ],
    "previous": [
-    "P51-P53.agc:1673",
-    "P51-P53.agc:1692",
-    "P51-P53.agc:1705",
-    "P51-P53.agc:1827",
     "P51-P53.agc:1836",
-    "P51-P53.agc:1912",
-    "P51-P53.agc:1945",
     "P51-P53.agc:2208",
     "P51-P53.agc:2215"
    ],
    "seen": [
     "COARSE +3",
-    "GYCOARS +7",
-    "NEWPAR +4",
     "P51G +8",
-    "PIC4 +14",
-    "R51.3 +4",
-    "R51E +1",
-    "R55.1 +2",
-    "STRAT +1"
+    "R51.3 +4"
    ],
    "exposed": [],
    "new": "COATRIM +22"
@@ -1208,20 +1230,132 @@
   {
    "kind": "wrong-code",
    "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "P51-P53.agc:2215",
-   "label": "P57JUMP",
+   "where": "P51-P53.agc:648",
+   "label": "R51.1 +1",
    "group": 4,
    "after_write": [
     "PHSBB4"
    ],
    "previous": [
-    "P51-P53.agc:2001"
+    "P51-P53.agc:1827",
+    "P51-P53.agc:1836",
+    "P51-P53.agc:1912",
+    "P51-P53.agc:1945",
+    "P51-P53.agc:2215"
    ],
    "seen": [
-    "POSITF +14"
+    "COARSE +3",
+    "GYCOARS +7",
+    "R51.3 +4",
+    "R51E +1",
+    "R55.1 +2"
    ],
    "exposed": [],
-   "new": "P57JUMP +2"
+   "new": "R51C"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P51-P53.agc:691",
+   "label": "R51.3 +1",
+   "group": 4,
+   "after_write": [
+    "PHSBB4"
+   ],
+   "previous": [
+    "P51-P53.agc:1827",
+    "P51-P53.agc:1836",
+    "P51-P53.agc:1912",
+    "P51-P53.agc:1945",
+    "P51-P53.agc:2215"
+   ],
+   "seen": [
+    "COARSE +3",
+    "GYCOARS +7",
+    "R51.3 +4",
+    "R51E +1",
+    "R55.1 +2"
+   ],
+   "exposed": [],
+   "new": "R51.3 +3"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P51-P53.agc:706",
+   "label": "R51.3 +15",
+   "group": 4,
+   "after_write": [
+    "PHSBB4"
+   ],
+   "previous": [
+    "P51-P53.agc:1827",
+    "P51-P53.agc:1836",
+    "P51-P53.agc:1912",
+    "P51-P53.agc:1945",
+    "P51-P53.agc:2215"
+   ],
+   "seen": [
+    "COARSE +3",
+    "GYCOARS +7",
+    "R51.3 +4",
+    "R51E +1",
+    "R55.1 +2"
+   ],
+   "exposed": [],
+   "new": "R51.3 +17"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P51-P53.agc:777",
+   "label": "GYCOARS +16",
+   "group": 4,
+   "after_write": [
+    "PHSBB4"
+   ],
+   "previous": [
+    "P51-P53.agc:1827",
+    "P51-P53.agc:1836",
+    "P51-P53.agc:1912",
+    "P51-P53.agc:1945",
+    "P51-P53.agc:2215"
+   ],
+   "seen": [
+    "COARSE +3",
+    "GYCOARS +7",
+    "R51.3 +4",
+    "R51E +1",
+    "R55.1 +2"
+   ],
+   "exposed": [],
+   "new": "GYCOARS +18"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P51-P53.agc:902",
+   "label": "CALOOP +13",
+   "group": 4,
+   "after_write": [
+    "PHSBB4"
+   ],
+   "previous": [
+    "P51-P53.agc:1827",
+    "P51-P53.agc:1836",
+    "P51-P53.agc:1912",
+    "P51-P53.agc:1945",
+    "P51-P53.agc:2215"
+   ],
+   "seen": [
+    "COARSE +3",
+    "GYCOARS +7",
+    "R51.3 +4",
+    "R51E +1",
+    "R55.1 +2"
+   ],
+   "exposed": [],
+   "new": "CALOOP +15"
   },
   {
    "kind": "wrong-code",
@@ -1262,6 +1396,7 @@
     "P20-P25.agc:323",
     "P20-P25.agc:409",
     "P20-P25.agc:660",
+    "P20-P25.agc:703",
     "P20-P25.agc:711",
     "P20-P25.agc:743",
     "P20-P25.agc:749",
@@ -1276,6 +1411,7 @@
     "R21DISP +2 (EBANK 3)",
     "R21SRCH +2 (EBANK 3)",
     "R22LEM +2 (EBANK 3)",
+    "R22LEM1 +2 (EBANK 3)",
     "R22LEM2 +2 (EBANK 3)",
     "R22LEM93 +3 (EBANK 3)",
     "R22LEM96 +5 (EBANK 3)",
@@ -1283,13 +1419,15 @@
     "R24LEM3 +2 (EBANK 3)"
    ],
    "exposed": [
-    "526ALRM1 +14: TS LOSCOUNT at P20-P25.agc:897",
-    "ALRMLT +3: TS LOSCOUNT at P20-P25.agc:897",
+    "526ALRM1 +14: TS DATAGOOD at P20-P25.agc:1143",
+    "ALRMLT +3: TS DATAGOOD at P20-P25.agc:1143",
     "P20LEM1 +2: TS MARKCTR at P20-P25.agc:250",
-    "P20LEMA +2: TS LOSCOUNT at P20-P25.agc:897",
+    "P20LEMA +2: TS DATAGOOD at P20-P25.agc:1143",
     "P20LEMC +2: TS LOSCOUNT at P20-P25.agc:897",
+    "R21DISP +2: TS DATAGOOD at P20-P25.agc:1143",
     "R21SRCH +2: TS REPOSCNT at P20-P25.agc:942",
     "R22LEM +2: TS N49FLAG at P20-P25.agc:802",
+    "R22LEM1 +2: TS LRS22.1X at P20-P25.agc:3638",
     "R22LEM2 +2: TS LRS22.1X at P20-P25.agc:3638",
     "R22LEM93 +3: INCR MARKCTR at P20-P25.agc:777",
     "R24LEM2 +2: TS NSRCHPNT at P20-P25.agc:4382",
@@ -1538,6 +1676,24 @@
   {
    "kind": "wrong-ebank",
    "effect": "relaunches the old restart point with the new one's EBANK",
+   "where": "P20-P25.agc:703",
+   "label": "R22LEM1",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1111"
+   ],
+   "seen": [
+    "GRP2PC +4 (EBANK 7)"
+   ],
+   "exposed": [],
+   "new": "R22LEM1 +2"
+  },
+  {
+   "kind": "wrong-ebank",
+   "effect": "relaunches the old restart point with the new one's EBANK",
    "where": "P20-P25.agc:711",
    "label": "R22LEM2",
    "group": 2,
@@ -1617,6 +1773,7 @@
     "-PHASE3"
    ],
    "previous": [
+    "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:379",
     "any other phase"
    ],
    "seen": [],
@@ -1634,6 +1791,8 @@
    ],
    "previous": [
     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:379",
+    "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:128",
+    "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:988",
     "any other phase"
    ],
    "seen": [],
@@ -1711,8 +1870,8 @@
   }
  ],
  "replay": {
-  "replayed": 220,
-  "confirmed": 218,
+  "replayed": 249,
+  "confirmed": 247,
   "inconclusive": [
    "wrong-code at P40-P47.agc:947, group 5, DUMPTFF2",
    "wrong-code at P40-P47.agc:557, group 5, P63IGN +2"
@@ -1721,13 +1880,13 @@
  },
  "tear_stats": {
   "sites": 134,
-  "pairs": 1136,
-  "cuts": 5204,
-  "silent_cuts": 230,
+  "pairs": 1378,
+  "cuts": 6234,
+  "silent_cuts": 262,
   "undecided": 0
  },
  "static_r0c": {
-  "both": 38,
+  "both": 43,
   "only_static": [],
   "only_model": []
  }

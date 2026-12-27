@@ -171,7 +171,7 @@ def test_checks_catch_a_seeded_bug(l099):
 def test_site_tears(l099):
     from agclift.smt.report import model
     res = model(l099, checks=False, yaagc=os.path.exists(os.path.join(VAGC, "yaAGC", "agc_engine.c")))
-    assert res["static_r0c"] == {"both": 25, "only_static": [], "only_model": []}
+    assert res["static_r0c"] == {"both": 26, "only_static": [], "only_model": []}
     kinds = [r["kind"] for r in res["tears"]]
     assert (kinds.count("wrong-ebank"), kinds.count("stale-tbase")) == (5, 5)
     if res["replay"]:

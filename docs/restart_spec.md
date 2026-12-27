@@ -144,6 +144,10 @@ yaAGC restarts only between instructions. The gate-level replica disagrees Ⓥ
 - The scaler-timed hardware alarm observed lands at T12, so it can tear pairs
   but misses the erasure window.
 
+Measured on yaAGC for Luminary 099 (`agclift timing`; 1 MCT = 11.72 µs): a phase
+change takes 79–188 MCT, `GOJAM` to `ENDRSTRT` 1132 MCT, and each `TBASE` written
+after the commit is late by 8 MCT.
+
 **Restart edges in the IR therefore go between memory cycles**, and
 asynchronous sources may also zero the word being accessed.
 
@@ -168,18 +172,18 @@ asynchronous sources may also zero the word being accessed.
 
 | ID | Checked by | Result |
 |---|---|---|
-| R0 | emulated PHASCHNG + phase dataflow; model checked (z3) and replayed on yaAGC | proved safe when the stored phase changes; 25 cross-bank PHSNAME tears; 5 same-bank tears that restart with the wrong EBANK; 5 `2PHSCHNG` TBASE-after-commit windows |
+| R0 | emulated PHASCHNG + phase dataflow; model checked (z3) and replayed on yaAGC | proved safe when the stored phase changes; 26 cross-bank PHSNAME tears; 5 same-bank tears that restart with the wrong EBANK; 5 `2PHSCHNG` TBASE-after-commit windows |
 | R1 | table decode + emulated RESTARTS; RESTARTS model checked | all entries consistent; every setting relaunched as stored, with the time it had left |
-| R2 | must-write dataflow with callee summaries | 67 candidate sites, 1185 data words (flag words listed apart) |
-| R3 | phase flow (with resolved direct writes and pruned CCS/TS edges), pairwise joint flow, phase guards; cross-checked in Datalog; replayed on yaAGC | 13 unprotected state-changing requests (yaAGC: 12 lost, 1 inconclusive), 1 window (`ENGOFTSK`), 4 duplicates (yaAGC: 2 reproduce) |
-| R4 | emulated STARTSB2 | locks cleared; CH14 keeps only gyro enable (bit 6); LGYRO never re-taken by a restart point |
+| R2 | must-write dataflow with callee summaries | 67 candidate sites, 1107 data words (flag words listed apart) |
+| R3 | phase flow (with resolved direct writes and pruned CCS/TS edges), pairwise joint flow, phase guards; cross-checked in Datalog; replayed on yaAGC | 12 unprotected state-changing requests (yaAGC: 11 lost, 1 inconclusive), 1 window (`ENGOFTSK`, 119 MCT), 5 duplicates (yaAGC: 2 reproduce) |
+| R4 | emulated STARTSB2 | locks cleared; CH14 keeps only gyro enable (bit 6); after each LGYRO writer some active restart point redoes the gyro work |
 | R5 | phase dataflow | no conflict found |
 | R6 | constant delays + relaunched tasks | all within 1..16250 cs; activity duration not checked |
 | R7 | GOJAM injected at every instruction boundary (emulator and yaAGC); restart path proved never to write the restart table | hardware restart converges; POODOO abort lost if hit in its first 27 instructions (same window on yaAGC) |
 | R8 | engine-command sites | flag always updated first |
 | R9 | emulated writes + direct writers | no negative or inconsistent pairs (12 computed writers unchecked) |
-| R10 | thread contexts + requester walk; replayed on yaAGC | `P40ZOOM` throttle-up not redone by 3.3 (`ZOOM = P40ZOOMA`; on yaAGC `THRUST` stays 0, while Luminary 116+ throttles up); `ENGOFF1` after P12's 4.2 (lost on yaAGC) |
-| R11 | thread contexts, inhibit flow, same-symbol interrupt writers | 1 certain (`DAPBOOLS` in P70), 29 where interrupts are only possibly enabled |
+| R10 | thread contexts + requester walk; replayed on yaAGC | `P63ZOOM` (landing throttle-up and guidance hookup) and `P40ZOOM` not redone by 3.3 (`ZOOM = P40ZOOMA`; on yaAGC `THRUST` stays 0, while Luminary 116+ throttles up); `ENGOFF1` after P12's 4.2 (lost on yaAGC) |
+| R11 | thread contexts, inhibit flow, same-symbol interrupt writers; replayed on yaAGC with an interrupt at every instruction boundary | 33 candidates: 11 lose the interrupt's write (windows of 2–7 MCT), 4 more if interrupts are enabled, 12 closed, 1 harmless, 5 not replayed |
 
 ## 9. Site statistics (Luminary 099)
 

@@ -21,7 +21,8 @@ thread edges (and calls) from the entries of each kind:
   are interrupt exits (RESUME, TASKOVER, NOQRSM ...);
 - job entries: every NOVAC/FINDVAC target (requested or relaunched), and code
   with no predecessor whose only exits are job exits (ENDOFJOB, JOBSLEEP,
-  delays, display waits).
+  delays, display waits), and the code Pinball branches to (V37, extended
+  verbs).
 
 For job-context nodes it also computes whether interrupts may be enabled after
 the node (a may-analysis: INHINT/RELINT, with a call adding whatever its callee
@@ -34,7 +35,7 @@ from collections import deque
 
 from ..lift.cfg import CFG, INTERRUPT_VECTORS, NodeId
 from ..lift.conventions import CONVENTIONS
-from ..restart.dataflow import in_layer, in_os, thread_succ
+from ..restart.dataflow import in_layer, in_os, in_ui, thread_succ
 
 JOB, RUPT, RESTART = "job", "rupt", "restart"
 
@@ -61,7 +62,7 @@ SERVICE_INHIBIT = {
     "PHASCHNG": {"E"}, "2PHSCHNG": {"E"},                     # RELINT; DTCB
     "UPFLAG": {"E"}, "DOWNFLAG": {"E"}, "INVFLAG": {"E"},     # RELINT; TC L
     "PRIOCHNG": {"E"}, "DELAYJOB": {"E"}, "CHANG1": {"E"}, "CHANG2": {"E"},  # redispatched: ENDPRCHG RELINT
-    "JOBWAKE": {"I", "E"}, "KILLTASK": {"X", "I", "E"},
+    "JOBWAKE": {"I", "E"}, "KILLTASK": {"I"},                 # KILLTASK: INHINT ... DTCB, no RELINT
     "BANKCALL": {"X", "I", "E"}, "IBNKCALL": {"X", "I", "E"},
 }
 RAW_LOCAL = {"fall", "branch", "skip", "table"}
@@ -112,6 +113,13 @@ class Threads:
                     for e in cfg.nodes[nid].succ:
                         if e.dst is not None and e.kind == "branch":
                             entry(e.dst[0], RUPT, f"vector {name}")
+        # Pinball runs as a job (CHARIN); flow does not descend into it, so what it
+        # hands over to (V37, the extended verbs) is entered from there
+        for nid in cfg.nodes:
+            if in_ui(cfg, nid):
+                for e in self._succ(nid):
+                    if e.dst is not None and e.kind in ("branch", "call", "table"):
+                        entry(e.dst[0], JOB, "display")
         for nm in RESTART_LABELS:
             if nm in prog.fixed_symbols:
                 entry(prog.loc(nm), RESTART, "restart")
@@ -122,6 +130,16 @@ class Threads:
                 tgt = cfg._const_target(src) if src is not None else None
                 if tgt is not None:
                     entry(tgt, RUPT, "T5ADR")
+
+        # what follows a call that only one kind of code may make is of that kind
+        for nid, n in cfg.nodes.items():
+            if in_layer(cfg, nid):
+                continue
+            for kind in (JOB, RUPT):
+                if self._only_for(n) == kind:
+                    for e in n.succ:
+                        if e.kind == "ret" and e.dst is not None:
+                            entry(e.dst[0], kind, "wait")
 
         # code with no predecessor: classify by its exits
         preds: dict[NodeId, int] = {}
@@ -153,16 +171,34 @@ class Threads:
             while dq:
                 u = dq.popleft()
                 self.kinds.setdefault(u, set()).add(kind)
+                if self._only_for(cfg.nodes[u]) not in (None, kind):
+                    continue
                 for e in thread_succ(cfg, u):
                     if e.dst not in seen:
                         seen.add(e.dst)
                         dq.append(e.dst)
 
         self._inh_eff: dict[NodeId, set[str]] = {}
+        self.inh_bounded: set[NodeId] = set()     # callees whose effect is a bound, not a flow result
         self.enabled_out: dict[NodeId, frozenset] = {}
         self._inhint_flow()
 
+    def _succ(self, nid: NodeId):
+        """Edges of a node, less those conc.values proved infeasible."""
+        inf = getattr(self.cfg, "infeasible", ())
+        return [e for i, e in enumerate(self.cfg.nodes[nid].succ) if (nid, i) not in inf]
+
     # --- exits -----------------------------------------------------------
+    def _only_for(self, n) -> str | None:
+        """The one kind of code that may make this call: only a job can sleep, wait for
+        the crew or change its priority; only a task can use FIXDELAY/VARDELAY."""
+        if any(ev.service in ("fixdelay", "vardelay") for ev in n.events):
+            return RUPT
+        if is_display_wait(n) or n.callee in JOB_SWITCH_ROUTINES or self._calls_named(n, JOB_SWITCH_ROUTINES) \
+                or any(ev.service in SLEEP_SERVICES for ev in n.events):
+            return JOB
+        return None
+
     def _os_reaching_resume(self) -> set[NodeId]:
         cfg = self.cfg
         out = set()
@@ -178,7 +214,7 @@ class Threads:
                     break
                 if d >= 15:
                     continue
-                for e in cfg.nodes[u].succ:
+                for e in self._succ(u):
                     if e.dst is not None and e.kind in RAW_LOCAL and e.dst in cfg.nodes and e.dst not in seen:
                         seen.add(e.dst)
                         dq.append((e.dst, d + 1))
@@ -245,6 +281,8 @@ class Threads:
         cfg = self.cfg
         unknown = self._scan_bound(entry)
         self._inh_eff[entry] = unknown          # recursion: unknown
+        self.inh_bounded.add(entry)
+        bounded = False
         state: dict[NodeId, set[str]] = {entry: {"X"}}
         dq = deque([entry])
         exits: set[str] = set()
@@ -260,13 +298,14 @@ class Threads:
             if any(e.kind in ("return", "rupt_return") for e in n.succ):
                 exits |= out
             calls = [e.dst for e in n.succ if e.kind == "call" and e.dst in cfg.nodes]
-            for e in n.succ:
+            for e in self._succ(u):
                 if e.dst is None or e.dst not in cfg.nodes:
                     continue
                 if e.kind in RAW_LOCAL:
                     s2 = out
                 elif e.kind == "ret":
                     eff = self.call_effect(n) if depth < 6 else unknown
+                    bounded |= not self.effect_known(n)
                     s2 = (out if "X" in eff else set()) | (eff - {"X"})
                 else:
                     continue
@@ -276,7 +315,20 @@ class Threads:
                     dq.append(e.dst)
         res = exits or unknown
         self._inh_eff[entry] = res
+        if exits and not bounded:
+            self.inh_bounded.discard(entry)
         return res
+
+    def effect_known(self, n) -> bool:
+        """Did call_effect(n) come from a service's documented state or from the
+        callee's own returns, rather than from a bound for unresolved code?"""
+        definite = {k for k, v in SERVICE_INHIBIT.items() if len(v) == 1}
+        if n.callee in definite or (n.callee is not None and is_display_wait(n)):
+            return True
+        calls = [e.dst for e in n.succ if e.kind == "call" and e.dst in self.cfg.nodes]
+        labels = self.cfg.prog.labels_at
+        return bool(calls) and all(any(x in definite for x in labels.get(c[0], ()))
+                                   or c not in self.inh_bounded for c in calls)
 
     def _scan_bound(self, entry: NodeId) -> set[str]:
         """Sound bound when the returns cannot be found: a callee whose reachable
@@ -299,7 +351,7 @@ class Threads:
                 out |= SERVICE_INHIBIT[n.callee] - {"X"}
             elif is_display_wait(n) or n.callee in JOB_SWITCH_ROUTINES:
                 out.add("E")
-            for e in n.succ:
+            for e in self._succ(u):
                 if e.dst is None:
                     if e.kind not in ("return", "rupt_return"):
                         return {"X", "I", "E"}      # computed transfer
@@ -329,6 +381,8 @@ class Threads:
                 out = s
             self.enabled_out[u] = out
             calls = [e.dst for e in n.succ if e.kind == "call" and e.dst is not None]
+            if self._only_for(n) == RUPT:
+                continue
             for e in thread_succ(cfg, u):
                 s2 = out
                 if e.kind == "ret" and (calls or n.callee):

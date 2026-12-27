@@ -73,6 +73,8 @@ CONVENTIONS: dict[str, Conv] = {c.name: c for c in [
     Conv("FIXDELAY", 1, (0,), service="fixdelay"),
     Conv("KILLTASK", 1, (0,), service="killtask"),
     Conv("TASKOVER", 0, NEVER, service="endtask"),
+    # interrupt exits: `TC RESUME` does not come back
+    Conv("RESUME", 0, NEVER), Conv("NOQRSM", 0, NEVER), Conv("NOQBRSM", 0, NEVER),
     # executive
     Conv("NOVAC", 2, (0,), service="novac"),
     Conv("FINDVAC", 2, (0,), service="findvac"),
@@ -98,8 +100,15 @@ CONVENTIONS: dict[str, Conv] = {c.name: c for c in [
     Conv("ALM/END", 0, NEVER),
     # flag words and small helpers with one inline word
     Conv("UPFLAG", 1), Conv("DOWNFLAG", 1), Conv("INVFLAG", 1),
-    Conv("DMP", 1), Conv("DVOVSUB", 1), Conv("MAGSUB", 1),
-    Conv("RRLIMCHK", 1), Conv("RRLIMNB", 1), Conv("CHECKMM", 1),
+    Conv("DMP", 1), Conv("DVOVSUB", 1),
+    # these answer a question by where they return
+    Conv("MAGSUB", 1, (0, 1)),                                # greater / within
+    Conv("RRLIMCHK", 1, (0, 1)), Conv("RRLIMNB", 1, (0, 1)),  # out of limits / within
+    Conv("CHECKMM", 1, (0, 1)),                               # other mode / this mode
+    Conv("BRANCH", 0, (0, 1, 2)),                             # MPAC positive / zero / negative
+    Conv("ALTCHK", 0, (0, 1)),                                # above / below the altitude
+    *[Conv(n, 0, (0, 1)) for n in ("IMUSTALL", "OPTSTALL", "AOTSTALL", "RADSTALL")],  # failed / good
+    Conv("P370GOF", 0, (0, 1)), Conv("P37GFRB1", 0, (0, 1)),  # recycle / proceed (P37)
     Conv("NEWMODEX", 1), Conv("USPRCADR", 1), Conv("INITREAD", 1),
     Conv("GSELECT", 1), Conv("DOWNENT2", 1), Conv("UPENT2", 1),
     Conv("BORTENT", 1), Conv("WTLST2", 1),
@@ -108,10 +117,10 @@ CONVENTIONS: dict[str, Conv] = {c.name: c for c in [
     # display routines (reached through BANKCALL): terminate / proceed / enter
     *[Conv(n, 0, _D3) for n in ("GOFLASH", "GOPERF1", "GOPERF2", "GOPERF3", "GOPERF4",
                                 "GOPERFS", "GOMARKF", "GOMARK2", "GOMARK3", "GOMARK4",
-                                "GOXDSPF", "REFLASH", "PRIODSP")],
+                                "GOXDSPF", "REFLASH", "PRIODSP", "CLOCPLAY", "PRIOMONR")],
     *[Conv(n, 0, _D4) for n in ("GOFLASHR", "GOPERF1R", "GOPERF2R", "GOPERF4R", "GOPERFRS",
                                 "GOMARKFR", "GOMARK2R", "GOMARK3R", "GOXDSPFR",
-                                "REFLASHR", "PRIODSPR")],
+                                "REFLASHR", "PRIODSPR", "PRIOLARM")],
     # "REGODSP DOES A TCF ENDOFJOB" (BURN, BABY, BURN): re-display, then end the job
     Conv("REGODSP", 0, NEVER),
 ]}

@@ -477,7 +477,8 @@ def _display_words(prog: Program, cfg: CFG) -> set[int]:
     for nm in ("DISPDEX",):
         if nm in prog.erasable_symbols:
             out.add(prog.erasable_symbols[nm])
-    return out
+    # shared with the lamp and display code, but they hold the IMU's state
+    return out - {prog.erasable_symbols.get(nm) for nm in ("IMODES30", "IMODES33")}
 
 
 def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict, dir_phase=None) -> dict:
@@ -504,16 +505,20 @@ def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict, d
 
     def request_kind(target: int | None) -> tuple[str, list[str]]:
         """'display' if the requested job/task only writes display or scratch
-        words and schedules nothing else; otherwise 'state' and what it writes."""
+        words, no output channel, and schedules nothing else; otherwise 'state' and what it writes."""
         if target is None or cfg.node_at(target) is None:
             return "unknown", []
         if target not in kind_cache:
             w: set[int] = set()
+            ch: set[int] = set()
             spawns = False
             for u in reach(cfg, cfg.node_at(target), stop=lambda x: x in flow.site_at, limit=4000):
-                w |= node_effects(prog, cfg.nodes[u]).writes
+                eff = node_effects(prog, cfg.nodes[u])
+                w |= eff.writes
+                ch |= eff.channels_written - {0o10, 0o11}     # DSKY and lamps
                 spawns |= any(e.service in SPAWN_SERVICES for e in cfg.nodes[u].events)
-            state = sorted(prog.erasable_names.get(a, fmt_erasable(a)) for a in w - excluded - display)
+            state = sorted(prog.erasable_names.get(a, fmt_erasable(a)) for a in w - excluded - display) \
+                + [f"channel {c:o}" for c in sorted(ch) if c > 0o4]
             kind_cache[target] = ("state" if state or spawns else "display", state)
         return kind_cache[target]
 

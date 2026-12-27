@@ -100,6 +100,22 @@ def cmd_model(args) -> int:
     return 0
 
 
+def cmd_timing(args) -> int:
+    from .lift.program import Program
+    from .restart.rules import analyze
+    from .timing import report
+    name = os.path.basename(os.path.normpath(args.source))
+    an = analyze(Program.from_source(_main_path(args.source), name))
+    res = report.timing(an)
+    os.makedirs(args.out, exist_ok=True)
+    md = os.path.join(args.out, f"{name.lower()}_timing.md")
+    js = os.path.join(args.out, f"{name.lower()}_timing.json")
+    report.write(res, md, js)
+    print(f"races: {dict(Counter(r['verdict'] for r in res['races']))}")
+    print(f"wrote {md} and {js}")
+    return 0
+
+
 def cmd_restart(args) -> int:
     from .lift.program import Program
     from .restart import report
@@ -169,6 +185,10 @@ def main(argv=None) -> int:
     p.add_argument("--tears-only", action="store_true", help="only the per-site tear search (seconds)")
     p.add_argument("--no-yaagc", action="store_true", help="skip the yaAGC replay")
     p.set_defaults(fn=cmd_model)
+    p = sub.add_parser("timing", help="time the race windows and restart exposure on yaAGC (needs yaAGC sources)")
+    p.add_argument("source")
+    p.add_argument("-o", "--out", default="reports")
+    p.set_defaults(fn=cmd_timing)
     p = sub.add_parser("datalog", help="export restart facts, run restart.dl, cross-check with the Python analysis")
     p.add_argument("source")
     p.add_argument("-o", "--out", required=True, help="directory for facts/ and restart.dl")

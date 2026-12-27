@@ -61,6 +61,24 @@ def test_zoom_after_restart(build, throttles_up):
 
 
 @pytest.mark.slow
+@pytest.mark.parametrize("build,redone", [("Luminary099", False), ("Luminary116", True)])
+def test_landing_throttle_up_after_restart(build, redone):
+    """The same table entry in the landing: after TIG-0 in P63, a Luminary 099 restart
+    never runs P63ZOOM, which throttles up and is the only place that connects LUNLAND."""
+    _need()
+    from agclift.sim.scenarios import phase_sites, restart_after_site
+    prog = _prog(build)
+    where = {"Luminary099": 411, "Luminary116": 383}[build]
+    site = next(s for s in phase_sites(prog) if prog.where(s.loc) == f"{BBB}:{where}")
+    for keep in ({3}, None):
+        o = restart_after_site(prog, site, preset={"ZOOMTIME": 500, "MODREG": 63}, keep_groups=keep,
+                               seconds=8, watch=("P63ZOOM", "FLATOUT", "P40ZOOMA"), words=("THRUST",))
+        assert o.phases_before[3] == 3 and o.restarts == 0 and o.executed["P40ZOOMA"] == 1
+        assert (o.executed["P63ZOOM"], o.executed["FLATOUT"]) == ((1, 1) if redone else (0, 0))
+        assert (o.words["THRUST"] == 0o10000) == redone
+
+
+@pytest.mark.slow
 def test_requests_after_restart(l099):
     from agclift.sim.scenarios import check_request
     prog = l099.prog

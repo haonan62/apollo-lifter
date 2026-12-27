@@ -1,0 +1,1911 @@
+{
+ "program": "Luminary116",
+ "races": [
+  {
+   "word": "EXTVBACT",
+   "kind": "data",
+   "read": "SERVICE_ROUTINES.agc:221",
+   "label": "B5OFF +1",
+   "write": "SERVICE_ROUTINES.agc:222",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry FLAGGON +3",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "AOTMARK.agc:91"
+    ],
+    "writers_tried": 1,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "SERVICE_ROUTINES.agc:220",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "AOTMARK.agc:91",
+     "from": "MKRELEAS"
+    }
+   ]
+  },
+  {
+   "word": "FLGWRD10",
+   "kind": "flag",
+   "read": "FRESH_START_AND_RESTART.agc:253",
+   "label": "SETINFL +1",
+   "write": "FRESH_START_AND_RESTART.agc:254",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited in every restart run on yaAGC",
+   "observed": "inhibited",
+   "restart_code": true,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:299"
+    ],
+    "writers_tried": 1,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "FRESH_START_AND_RESTART.agc:252",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:299",
+     "from": "TIG-30"
+    }
+   ]
+  },
+  {
+   "word": "IMODES30",
+   "kind": "data",
+   "read": "FRESH_START_AND_RESTART.agc:263",
+   "label": "SETINFL +8",
+   "write": "FRESH_START_AND_RESTART.agc:265",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited in every restart run on yaAGC",
+   "observed": "inhibited",
+   "restart_code": true,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "IMU_MODE_SWITCHING_ROUTINES.agc:113",
+     "IMU_MODE_SWITCHING_ROUTINES.agc:285",
+     "IMU_MODE_SWITCHING_ROUTINES.agc:349",
+     "IMU_MODE_SWITCHING_ROUTINES.agc:388",
+     "T4RUPT_PROGRAM.agc:1027",
+     "T4RUPT_PROGRAM.agc:369",
+     "T4RUPT_PROGRAM.agc:438",
+     "T4RUPT_PROGRAM.agc:739",
+     "T4RUPT_PROGRAM.agc:890"
+    ],
+    "writers_tried": 15,
+    "read_to_write_mct": 6,
+    "exposed_mct": 4,
+    "deferred": false,
+    "starts_at": "FRESH_START_AND_RESTART.agc:254",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:388",
+     "from": "ENDTNON"
+    },
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:285",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:402",
+     "from": "ENDTNON"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:438",
+     "from": "ISSUP"
+    },
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:113",
+     "from": "IMUZERO3"
+    },
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:359",
+     "from": "PFAILOK"
+    },
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:346",
+     "from": "IFAILOK"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:747",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:349",
+     "from": "PFAILOK"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:369",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:376",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1027",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:279",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:282",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:739",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:890",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:892",
+     "from": "30RDMSK +1"
+    }
+   ]
+  },
+  {
+   "word": "FLGWRD10",
+   "kind": "flag",
+   "read": "FRESH_START_AND_RESTART.agc:292",
+   "label": "GOPROG2A +2",
+   "write": "FRESH_START_AND_RESTART.agc:293",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited in every restart run on yaAGC",
+   "observed": "inhibited",
+   "restart_code": true,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:299"
+    ],
+    "writers_tried": 1,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "FRESH_START_AND_RESTART.agc:291",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:299",
+     "from": "TIG-30"
+    }
+   ]
+  },
+  {
+   "word": "RCSFLAGS",
+   "kind": "flag",
+   "read": "FRESH_START_AND_RESTART.agc:422",
+   "label": "STARTSB1 +9",
+   "write": "FRESH_START_AND_RESTART.agc:423",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited in every restart run on yaAGC",
+   "observed": "inhibited",
+   "restart_code": true,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "DAPIDLER_PROGRAM.agc:124",
+     "DAPIDLER_PROGRAM.agc:135",
+     "DAPIDLER_PROGRAM.agc:415",
+     "DAPIDLER_PROGRAM.agc:423",
+     "DAPIDLER_PROGRAM.agc:435",
+     "DAPIDLER_PROGRAM.agc:49",
+     "DAPIDLER_PROGRAM.agc:72",
+     "P-AXIS_RCS_AUTOPILOT.agc:456",
+     "P-AXIS_RCS_AUTOPILOT.agc:639",
+     "P-AXIS_RCS_AUTOPILOT.agc:702",
+     "P-AXIS_RCS_AUTOPILOT.agc:706",
+     "P-AXIS_RCS_AUTOPILOT.agc:797",
+     "P-AXIS_RCS_AUTOPILOT.agc:801",
+     "P-AXIS_RCS_AUTOPILOT.agc:892",
+     "Q,R-AXES_RCS_AUTOPILOT.agc:253",
+     "Q,R-AXES_RCS_AUTOPILOT.agc:372",
+     "Q,R-AXES_RCS_AUTOPILOT.agc:376",
+     "TRIM_GIMBAL_CONTROL_SYSTEM.agc:277",
+     "TRIM_GIMBAL_CONTROL_SYSTEM.agc:572"
+    ],
+    "writers_tried": 19,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "FRESH_START_AND_RESTART.agc:414",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "TRIM_GIMBAL_CONTROL_SYSTEM.agc:277",
+     "from": "PAXIS"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:503",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:506",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "DAPIDLER_PROGRAM.agc:72",
+     "from": "DAPIDLER"
+    },
+    {
+     "where": "DAPIDLER_PROGRAM.agc:49",
+     "from": "PAXIS"
+    },
+    {
+     "where": "DAPIDLER_PROGRAM.agc:245",
+     "from": "PAXIS"
+    },
+    {
+     "where": "DAPIDLER_PROGRAM.agc:435",
+     "from": "PAXIS"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:639",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "DAPIDLER_PROGRAM.agc:423",
+     "from": "PAXIS"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:702",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "DAPIDLER_PROGRAM.agc:124",
+     "from": "DAPIDLER"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:706",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "DAPIDLER_PROGRAM.agc:415",
+     "from": "PAXIS"
+    },
+    {
+     "where": "DAPIDLER_PROGRAM.agc:135",
+     "from": "DAPIDLER"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:892",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:801",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:797",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "TRIM_GIMBAL_CONTROL_SYSTEM.agc:572",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "Q,R-AXES_RCS_AUTOPILOT.agc:253",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "Q,R-AXES_RCS_AUTOPILOT.agc:376",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "Q,R-AXES_RCS_AUTOPILOT.agc:372",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:456",
+     "from": "SUPERJOB"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:510",
+     "from": "SUPERJOB"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:513",
+     "from": "SUPERJOB"
+    }
+   ]
+  },
+  {
+   "word": "DAPBOOLS",
+   "kind": "flag",
+   "read": "FRESH_START_AND_RESTART.agc:433",
+   "label": "STARTSB1 +19",
+   "write": "FRESH_START_AND_RESTART.agc:434",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited in every restart run on yaAGC",
+   "observed": "inhibited",
+   "restart_code": true,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:410",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:495",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:644",
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:651",
+     "DAP_INTERFACE_SUBROUTINES.agc:169",
+     "P-AXIS_RCS_AUTOPILOT.agc:668",
+     "P-AXIS_RCS_AUTOPILOT.agc:687",
+     "P40-P47.agc:473"
+    ],
+    "writers_tried": 8,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "FRESH_START_AND_RESTART.agc:426",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:644",
+     "from": "ULLAGOFF"
+    },
+    {
+     "where": "P40-P47.agc:473",
+     "from": "ENGOFF1"
+    },
+    {
+     "where": "DAP_INTERFACE_SUBROUTINES.agc:169",
+     "from": "COASTSET"
+    },
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:651",
+     "from": "ULLGTASK"
+    },
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:495",
+     "from": "P63IGN1 +4"
+    },
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:410",
+     "from": "IGNITION"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:687",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:668",
+     "from": "SELECTYZ +2"
+    }
+   ]
+  },
+  {
+   "word": "FLAGWRD3",
+   "kind": "flag",
+   "read": "FRESH_START_AND_RESTART.agc:445",
+   "label": "STARTSB2 +4",
+   "write": "FRESH_START_AND_RESTART.agc:446",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited in every restart run on yaAGC",
+   "observed": "inhibited",
+   "restart_code": true,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "IMU_MODE_SWITCHING_ROUTINES.agc:297"
+    ],
+    "writers_tried": 1,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "FRESH_START_AND_RESTART.agc:438",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:297",
+     "from": "30RDMSK +1"
+    }
+   ]
+  },
+  {
+   "word": "RADMODES",
+   "kind": "flag",
+   "read": "FRESH_START_AND_RESTART.agc:458",
+   "label": "STARTSB2 +13",
+   "write": "FRESH_START_AND_RESTART.agc:459",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited in every restart run on yaAGC",
+   "observed": "inhibited",
+   "restart_code": true,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "P20-P25.agc:1122",
+     "P20-P25.agc:1633",
+     "P20-P25.agc:1635",
+     "T4RUPT_PROGRAM.agc:1126",
+     "T4RUPT_PROGRAM.agc:1267",
+     "T4RUPT_PROGRAM.agc:749"
+    ],
+    "writers_tried": 11,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "FRESH_START_AND_RESTART.agc:455",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "P20-P25.agc:1122",
+     "from": "R21LEM9"
+    },
+    {
+     "where": "P20-P25.agc:1819",
+     "from": "REMODE"
+    },
+    {
+     "where": "P20-P25.agc:1823",
+     "from": "REMODE"
+    },
+    {
+     "where": "P20-P25.agc:1566",
+     "from": "RRTURNON +3"
+    },
+    {
+     "where": "P20-P25.agc:1623",
+     "from": "RRZEROSB +15"
+    },
+    {
+     "where": "P20-P25.agc:4587",
+     "from": "PREPOS29"
+    },
+    {
+     "where": "P20-P25.agc:1710",
+     "from": "RR1AX2"
+    },
+    {
+     "where": "P20-P25.agc:1633",
+     "from": "RRZEROSB +15"
+    },
+    {
+     "where": "P20-P25.agc:1635",
+     "from": "RRZEROSB +15"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:749",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "P20-P25.agc:1808",
+     "from": "REMODE"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1117",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "P20-P25.agc:2878",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1121",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1126",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1190",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "P20-P25.agc:2852",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "P20-P25.agc:2776",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1193",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "P20-P25.agc:2856",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "P20-P25.agc:2928",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1267",
+     "from": "EARTHLOC"
+    }
+   ]
+  },
+  {
+   "word": "FLAGWRD5",
+   "kind": "flag",
+   "read": "FRESH_START_AND_RESTART.agc:467",
+   "label": "STARTSB2 +19",
+   "write": "FRESH_START_AND_RESTART.agc:468",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited in every restart run on yaAGC",
+   "observed": "inhibited",
+   "restart_code": true,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:397",
+     "P40-P47.agc:463",
+     "T4RUPT_PROGRAM.agc:789"
+    ],
+    "writers_tried": 4,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "FRESH_START_AND_RESTART.agc:458",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "P40-P47.agc:463",
+     "from": "ENGOFF1"
+    },
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:397",
+     "from": "IGNITION"
+    },
+    {
+     "where": "KEYRUPT,_UPRUPT.agc:37",
+     "from": "KEYRUPT1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:789",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:901",
+     "from": "SELECTYZ +2"
+    }
+   ]
+  },
+  {
+   "word": "FLAGWRD5",
+   "kind": "flag",
+   "read": "FRESH_START_AND_RESTART.agc:471",
+   "label": "STARTSB2 +22",
+   "write": "FRESH_START_AND_RESTART.agc:472",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited in every restart run on yaAGC",
+   "observed": "inhibited",
+   "restart_code": true,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:397",
+     "P40-P47.agc:463",
+     "T4RUPT_PROGRAM.agc:789"
+    ],
+    "writers_tried": 4,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "FRESH_START_AND_RESTART.agc:461",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "P40-P47.agc:463",
+     "from": "ENGOFF1"
+    },
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:397",
+     "from": "IGNITION"
+    },
+    {
+     "where": "KEYRUPT,_UPRUPT.agc:37",
+     "from": "KEYRUPT1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:789",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:901",
+     "from": "SELECTYZ +2"
+    }
+   ]
+  },
+  {
+   "word": "IMODES33",
+   "kind": "data",
+   "read": "FRESH_START_AND_RESTART.agc:584",
+   "label": "DSPOFF +34",
+   "write": "FRESH_START_AND_RESTART.agc:586",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited in every restart run on yaAGC",
+   "observed": "inhibited",
+   "restart_code": true,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "IMU_MODE_SWITCHING_ROUTINES.agc:117",
+     "IMU_MODE_SWITCHING_ROUTINES.agc:281",
+     "T4RUPT_PROGRAM.agc:1031",
+     "T4RUPT_PROGRAM.agc:442",
+     "T4RUPT_PROGRAM.agc:843"
+    ],
+    "writers_tried": 11,
+    "read_to_write_mct": 6,
+    "exposed_mct": 4,
+    "deferred": false,
+    "starts_at": "FRESH_START_AND_RESTART.agc:577",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:281",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:117",
+     "from": "IMUZERO3"
+    },
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:176",
+     "from": "INTLZE"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:442",
+     "from": "ISSUP"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:843",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:363",
+     "from": "PFAILOK"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:156",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:537",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:159",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:540",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:43",
+     "from": "R10,R11"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1031",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:513",
+     "from": "R10,R11"
+    },
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:86",
+     "from": "R10,R11"
+    },
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:153",
+     "from": "R10,R11"
+    }
+   ]
+  },
+  {
+   "word": "DAPBOOLS",
+   "kind": "flag",
+   "read": "P70-P71.agc:140",
+   "label": "ABRTJASK +14",
+   "write": "P70-P71.agc:141",
+   "certain": true,
+   "enabled": "yes",
+   "how": "certain in the static flow",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "P-AXIS_RCS_AUTOPILOT.agc:668",
+     "P-AXIS_RCS_AUTOPILOT.agc:687",
+     "P40-P47.agc:473"
+    ],
+    "writers_tried": 8,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "P70-P71.agc:136",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:644",
+     "from": "ULLAGOFF"
+    },
+    {
+     "where": "P40-P47.agc:473",
+     "from": "ENGOFF1"
+    },
+    {
+     "where": "DAP_INTERFACE_SUBROUTINES.agc:169",
+     "from": "COASTSET"
+    },
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:651",
+     "from": "ULLGTASK"
+    },
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:495",
+     "from": "P63IGN1 +4"
+    },
+    {
+     "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:410",
+     "from": "IGNITION"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:687",
+     "from": "SELECTYZ +2"
+    },
+    {
+     "where": "P-AXIS_RCS_AUTOPILOT.agc:668",
+     "from": "SELECTYZ +2"
+    }
+   ]
+  },
+  {
+   "word": "MARKSTAT",
+   "kind": "data",
+   "read": "AOTMARK.agc:313",
+   "label": "GETMKS +4",
+   "write": "AOTMARK.agc:314",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry DSPV6N79 +4",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "AOTMARK.agc:80"
+    ],
+    "writers_tried": 5,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "AOTMARK.agc:309",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "AOTMARK.agc:80",
+     "from": "MKRELEAS"
+    },
+    {
+     "where": "AOTMARK.agc:534",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:541",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:567",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:501",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:599",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:611",
+     "from": "MARKRUPT"
+    }
+   ]
+  },
+  {
+   "word": "MARKCNTR",
+   "kind": "data",
+   "read": "AOTMARK.agc:338",
+   "label": "CNTCHK",
+   "write": "AOTMARK.agc:341",
+   "certain": true,
+   "enabled": "yes",
+   "how": "certain in the static flow",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "AOTMARK.agc:498"
+    ],
+    "writers_tried": 1,
+    "read_to_write_mct": 5,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "AOTMARK.agc:338",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "AOTMARK.agc:550",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:498",
+     "from": "MARKRUPT"
+    }
+   ]
+  },
+  {
+   "word": "MARKCNTR",
+   "kind": "data",
+   "read": "AOTMARK.agc:391",
+   "label": "AVEIT +15",
+   "write": "AOTMARK.agc:341",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry PASTIT +3",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "AOTMARK.agc:498"
+    ],
+    "writers_tried": 1,
+    "read_to_write_mct": 6,
+    "exposed_mct": 3,
+    "deferred": false,
+    "starts_at": "AOTMARK.agc:391",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "AOTMARK.agc:550",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:498",
+     "from": "MARKRUPT"
+    }
+   ]
+  },
+  {
+   "word": "MARKSTAT",
+   "kind": "data",
+   "read": "AOTMARK.agc:662",
+   "label": "SURFEND +1",
+   "write": "AOTMARK.agc:664",
+   "certain": true,
+   "enabled": "yes",
+   "how": "certain in the static flow",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "AOTMARK.agc:501",
+     "AOTMARK.agc:534",
+     "AOTMARK.agc:567",
+     "AOTMARK.agc:80"
+    ],
+    "writers_tried": 5,
+    "read_to_write_mct": 6,
+    "exposed_mct": 4,
+    "deferred": false,
+    "starts_at": "AOTMARK.agc:661",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "AOTMARK.agc:80",
+     "from": "MKRELEAS"
+    },
+    {
+     "where": "AOTMARK.agc:534",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:541",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:567",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:501",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:599",
+     "from": "MARKRUPT"
+    },
+    {
+     "where": "AOTMARK.agc:611",
+     "from": "MARKRUPT"
+    }
+   ]
+  },
+  {
+   "word": "FLAGWRD1",
+   "kind": "flag",
+   "read": "IMU_MODE_SWITCHING_ROUTINES.agc:288",
+   "label": "RNDREFDR +1",
+   "write": "IMU_MODE_SWITCHING_ROUTINES.agc:289",
+   "certain": false,
+   "enabled": "unresolved",
+   "how": "unresolved return of the call at IMU_MODE_SWITCHING_ROUTINES.agc:128",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost if enabled",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "LANDING_ANALOG_DISPLAYS.agc:150",
+     "LANDING_ANALOG_DISPLAYS.agc:516"
+    ],
+    "writers_tried": 2,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "IMU_MODE_SWITCHING_ROUTINES.agc:280",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:516",
+     "from": "R10,R11"
+    },
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:150",
+     "from": "R10,R11"
+    }
+   ]
+  },
+  {
+   "word": "FLAGWRD2",
+   "kind": "flag",
+   "read": "IMU_MODE_SWITCHING_ROUTINES.agc:292",
+   "label": "RNDREFDR +4",
+   "write": "IMU_MODE_SWITCHING_ROUTINES.agc:293",
+   "certain": false,
+   "enabled": "unresolved",
+   "how": "unresolved return of the call at IMU_MODE_SWITCHING_ROUTINES.agc:128",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "harmless",
+   "replay": {
+    "verdict": "harmless",
+    "generic_writer": false,
+    "writers_lost": [],
+    "writers_tried": 1,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "IMU_MODE_SWITCHING_ROUTINES.agc:284",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "P20-P25.agc:4679",
+     "from": "R29DLOOP +2"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:448",
+     "from": "ISSUP"
+    },
+    {
+     "where": "SERVICER.agc:51",
+     "from": "REDO4.2"
+    }
+   ]
+  },
+  {
+   "word": "IMODES33",
+   "kind": "data",
+   "read": "IMU_MODE_SWITCHING_ROUTINES.agc:314",
+   "label": "IMUFIN20 +6",
+   "write": "IMU_MODE_SWITCHING_ROUTINES.agc:315",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited on yaAGC from the read to the write",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "closed",
+    "generic_writer": false,
+    "writers_lost": [],
+    "writers_tried": 11,
+    "read_to_write_mct": 4,
+    "exposed_mct": 0,
+    "deferred": false,
+    "starts_at": "IMU_MODE_SWITCHING_ROUTINES.agc:306",
+    "calls": [
+     "IMU_MODE_SWITCHING_ROUTINES.agc:307"
+    ],
+    "only_if": "",
+    "own_inhint": true,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:281",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:117",
+     "from": "IMUZERO3"
+    },
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:176",
+     "from": "INTLZE"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:442",
+     "from": "ISSUP"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:843",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:363",
+     "from": "PFAILOK"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:156",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:537",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:159",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:540",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:43",
+     "from": "R10,R11"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1031",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:513",
+     "from": "R10,R11"
+    },
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:86",
+     "from": "R10,R11"
+    },
+    {
+     "where": "LANDING_ANALOG_DISPLAYS.agc:153",
+     "from": "R10,R11"
+    }
+   ]
+  },
+  {
+   "word": "DSPTAB",
+   "kind": "data",
+   "read": "IMU_MODE_SWITCHING_ROUTINES.agc:369",
+   "label": "NOATTOFF +1",
+   "write": "IMU_MODE_SWITCHING_ROUTINES.agc:371",
+   "certain": false,
+   "enabled": "unresolved",
+   "how": "unresolved return of the call at IMU_MODE_SWITCHING_ROUTINES.agc:307",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost if enabled",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "T4RUPT_PROGRAM.agc:639",
+     "T4RUPT_PROGRAM.agc:641",
+     "T4RUPT_PROGRAM.agc:81"
+    ],
+    "writers_tried": 4,
+    "read_to_write_mct": 6,
+    "exposed_mct": 4,
+    "deferred": false,
+    "starts_at": "IMU_MODE_SWITCHING_ROUTINES.agc:368",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "T4RUPT_PROGRAM.agc:79",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:81",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "P20-P25.agc:1515",
+     "from": "R10,R11"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1023",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:639",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:641",
+     "from": "30RDMSK +1"
+    }
+   ]
+  },
+  {
+   "word": "-TPER",
+   "kind": "data",
+   "read": "R30.agc:207",
+   "label": "TICKTPER",
+   "write": "R30.agc:210",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry V82GOFF1",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "not replayed",
+   "replay": {
+    "verdict": "not replayed",
+    "note": "the window runs interpretive code"
+   },
+   "writers": [
+    {
+     "where": "R30.agc:256",
+     "from": "TICKTEST"
+    }
+   ]
+  },
+  {
+   "word": "VACZ",
+   "kind": "data",
+   "read": "R30.agc:207",
+   "label": "TICKTPER",
+   "write": "R30.agc:210",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry V82GOFF1",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "not replayed",
+   "replay": {
+    "verdict": "not replayed",
+    "note": "the window runs interpretive code"
+   },
+   "writers": [
+    {
+     "where": "R30.agc:256",
+     "from": "TICKTEST"
+    }
+   ]
+  },
+  {
+   "word": "TFF",
+   "kind": "data",
+   "read": "R30.agc:216",
+   "label": "TICKTFF",
+   "write": "R30.agc:219",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry V82GOFF1",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "not replayed",
+   "replay": {
+    "verdict": "not replayed",
+    "note": "the window runs interpretive code"
+   },
+   "writers": [
+    {
+     "where": "R30.agc:251",
+     "from": "TICKTEST"
+    }
+   ]
+  },
+  {
+   "word": "VACY",
+   "kind": "data",
+   "read": "R30.agc:216",
+   "label": "TICKTFF",
+   "write": "R30.agc:219",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry V82GOFF1",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "not replayed",
+   "replay": {
+    "verdict": "not replayed",
+    "note": "the window runs interpretive code"
+   },
+   "writers": [
+    {
+     "where": "R30.agc:251",
+     "from": "TICKTEST"
+    }
+   ]
+  },
+  {
+   "word": "RADMODES",
+   "kind": "flag",
+   "read": "P20-P25.agc:1819",
+   "label": "RMODINV",
+   "write": "P20-P25.agc:1823",
+   "certain": false,
+   "enabled": "yes",
+   "how": "DOWNFLAG at P20-P25.agc:854 returns enabled",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "P20-P25.agc:1566",
+     "P20-P25.agc:1623",
+     "P20-P25.agc:1633",
+     "P20-P25.agc:1710",
+     "P20-P25.agc:1808",
+     "P20-P25.agc:4587",
+     "T4RUPT_PROGRAM.agc:1126",
+     "T4RUPT_PROGRAM.agc:1267",
+     "T4RUPT_PROGRAM.agc:749"
+    ],
+    "writers_tried": 10,
+    "read_to_write_mct": 10,
+    "exposed_mct": 7,
+    "deferred": false,
+    "starts_at": "P20-P25.agc:1819",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "P20-P25.agc:1566",
+     "from": "RRTURNON +3"
+    },
+    {
+     "where": "P20-P25.agc:1623",
+     "from": "RRZEROSB +15"
+    },
+    {
+     "where": "P20-P25.agc:4587",
+     "from": "PREPOS29"
+    },
+    {
+     "where": "P20-P25.agc:1710",
+     "from": "RR1AX2"
+    },
+    {
+     "where": "P20-P25.agc:1633",
+     "from": "RRZEROSB +15"
+    },
+    {
+     "where": "P20-P25.agc:1635",
+     "from": "RRZEROSB +15"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:749",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "P20-P25.agc:1808",
+     "from": "REMODE"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1117",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "P20-P25.agc:2878",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1121",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1126",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1190",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "P20-P25.agc:2852",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "P20-P25.agc:2776",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1193",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "P20-P25.agc:2856",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "P20-P25.agc:2928",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1267",
+     "from": "EARTHLOC"
+    }
+   ]
+  },
+  {
+   "word": "RADMODES",
+   "kind": "flag",
+   "read": "P20-P25.agc:2557",
+   "label": "RRDESDUN +1",
+   "write": "P20-P25.agc:2559",
+   "certain": false,
+   "enabled": "no",
+   "how": "inhibited on yaAGC from the read to the write",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "closed",
+   "replay": {
+    "verdict": "closed",
+    "generic_writer": false,
+    "writers_lost": [],
+    "writers_tried": 11,
+    "read_to_write_mct": 5,
+    "exposed_mct": 0,
+    "deferred": false,
+    "starts_at": "P20-P25.agc:2556",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "P20-P25.agc:1122",
+     "from": "R21LEM9"
+    },
+    {
+     "where": "P20-P25.agc:1819",
+     "from": "REMODE"
+    },
+    {
+     "where": "P20-P25.agc:1823",
+     "from": "REMODE"
+    },
+    {
+     "where": "P20-P25.agc:1566",
+     "from": "RRTURNON +3"
+    },
+    {
+     "where": "P20-P25.agc:1623",
+     "from": "RRZEROSB +15"
+    },
+    {
+     "where": "P20-P25.agc:4587",
+     "from": "PREPOS29"
+    },
+    {
+     "where": "P20-P25.agc:1710",
+     "from": "RR1AX2"
+    },
+    {
+     "where": "P20-P25.agc:1633",
+     "from": "RRZEROSB +15"
+    },
+    {
+     "where": "P20-P25.agc:1635",
+     "from": "RRZEROSB +15"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:749",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "P20-P25.agc:1808",
+     "from": "REMODE"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1117",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "P20-P25.agc:2878",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1121",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1126",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1190",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "P20-P25.agc:2852",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "P20-P25.agc:2776",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1193",
+     "from": "EARTHLOC"
+    },
+    {
+     "where": "P20-P25.agc:2856",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "P20-P25.agc:2928",
+     "from": "RADAREAD"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:1267",
+     "from": "EARTHLOC"
+    }
+   ]
+  },
+  {
+   "word": "RODCOUNT",
+   "kind": "data",
+   "read": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:214",
+   "label": "P66NOW? +4",
+   "write": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:235",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry GUILDEN",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1298"
+    ],
+    "writers_tried": 1,
+    "read_to_write_mct": 9,
+    "exposed_mct": 6,
+    "deferred": false,
+    "starts_at": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:214",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1298",
+     "from": "MARKRUPT"
+    }
+   ]
+  },
+  {
+   "word": "FLAGWRD2",
+   "kind": "flag",
+   "read": "P20-P25.agc:4882",
+   "label": "END29DOD +1",
+   "write": "P20-P25.agc:4883",
+   "certain": false,
+   "enabled": "unresolved",
+   "how": "unresolved return of the call at P20-P25.agc:4863",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost if enabled",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "IMU_MODE_SWITCHING_ROUTINES.agc:293",
+     "SERVICER.agc:51"
+    ],
+    "writers_tried": 2,
+    "read_to_write_mct": 4,
+    "exposed_mct": 2,
+    "deferred": false,
+    "starts_at": "P20-P25.agc:4881",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "IMU_MODE_SWITCHING_ROUTINES.agc:293",
+     "from": "30RDMSK +1"
+    },
+    {
+     "where": "P20-P25.agc:4679",
+     "from": "R29DLOOP +2"
+    },
+    {
+     "where": "T4RUPT_PROGRAM.agc:448",
+     "from": "ISSUP"
+    },
+    {
+     "where": "SERVICER.agc:51",
+     "from": "REDO4.2"
+    }
+   ]
+  },
+  {
+   "word": "EXTVBACT",
+   "kind": "data",
+   "read": "EXTENDED_VERBS.agc:111",
+   "label": "TESTXACT",
+   "write": "EXTENDED_VERBS.agc:118",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry EXTVERBS",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "not replayed",
+   "replay": {
+    "verdict": "not replayed",
+    "note": "no tried state follows the path to the write"
+   },
+   "writers": [
+    {
+     "where": "AOTMARK.agc:91",
+     "from": "MKRELEAS"
+    }
+   ]
+  },
+  {
+   "word": "RTSTDEX",
+   "kind": "data",
+   "read": "EXTENDED_VERBS.agc:763",
+   "label": "R04Y +9",
+   "write": "EXTENDED_VERBS.agc:679",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry R04RR +10",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": true,
+    "writers_lost": [
+     "bit 2",
+     "bit 3"
+    ],
+    "writers_tried": 15,
+    "read_to_write_mct": 9,
+    "exposed_mct": 7,
+    "deferred": false,
+    "starts_at": "EXTENDED_VERBS.agc:758",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": ""
+   },
+   "writers": [
+    {
+     "where": "RADAR_LEADIN_ROUTINES.agc:48",
+     "from": "RADSAMP"
+    }
+   ]
+  }
+ ],
+ "exposure": {
+  "phase_changes": {
+   "timed": 130,
+   "sites": 130,
+   "min": 79,
+   "median": 144,
+   "max": 188
+  },
+  "tbase_late": [
+   {
+    "where": "P32-P35,_P72-P75.agc:1387",
+    "group": 6,
+    "mct": 8
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:383",
+    "group": 3,
+    "mct": 8
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:462",
+    "group": 3,
+    "mct": 8
+   },
+   {
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:679",
+    "group": 6,
+    "mct": 8
+   },
+   {
+    "where": "P40-P47.agc:580",
+    "group": 4,
+    "mct": 8
+   }
+  ],
+  "tbase_late_found": 5,
+  "torn_name_sites": 26,
+  "requests": [
+   {
+    "code": "R3-unprotected",
+    "where": "IMU_MODE_SWITCHING_ROUTINES.agc:85",
+    "request": "WAITLIST IMUZERO2",
+    "delay_cs": 32,
+    "delay": "constant",
+    "gap_mct": null
+   },
+   {
+    "code": "R3-unprotected",
+    "where": "R30.agc:110",
+    "request": "WAITLIST TICKTEST",
+    "delay_cs": 8,
+    "delay": "constant",
+    "gap_mct": null
+   },
+   {
+    "code": "R3-unprotected",
+    "where": "R30.agc:121",
+    "request": "FINDVAC V82GOFF1",
+    "delay_cs": 0,
+    "delay": "job: until the Executive starts it",
+    "gap_mct": null
+   },
+   {
+    "code": "R3-unprotected",
+    "where": "R30.agc:231",
+    "request": "NOVAC ENDEXT",
+    "delay_cs": 0,
+    "delay": "job: until the Executive starts it",
+    "gap_mct": null
+   },
+   {
+    "code": "R3-unprotected",
+    "where": "R30.agc:237",
+    "request": "WAITLIST TICKTEST",
+    "delay_cs": 100,
+    "delay": "constant",
+    "gap_mct": null
+   },
+   {
+    "code": "R3-unprotected",
+    "where": "P20-P25.agc:946",
+    "request": "LONGCALL R21LEM9",
+    "delay_cs": null,
+    "delay": "computed at run time",
+    "gap_mct": null
+   },
+   {
+    "code": "R3-unprotected",
+    "where": "RADAR_LEADIN_ROUTINES.agc:35",
+    "request": "WAITLIST RADSAMP",
+    "delay_cs": null,
+    "delay": "computed at run time",
+    "gap_mct": null
+   },
+   {
+    "code": "R3-unprotected",
+    "where": "RADAR_LEADIN_ROUTINES.agc:40",
+    "request": "NOVAC DORSAMP",
+    "delay_cs": 0,
+    "delay": "job: until the Executive starts it",
+    "gap_mct": null
+   },
+   {
+    "code": "R3-unprotected",
+    "where": "P40-P47.agc:1387",
+    "request": "TWIDDLE PITCHOFF",
+    "delay_cs": null,
+    "delay": "read from PITTIME",
+    "gap_mct": null
+   },
+   {
+    "code": "R3-unprotected",
+    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:245",
+    "request": "TWIDDLE TIG-30.1",
+    "delay_cs": 490,
+    "delay": "constant",
+    "gap_mct": null
+   },
+   {
+    "code": "R3-unprotected",
+    "where": "P40-P47.agc:356",
+    "request": "TWIDDLE STARTP47",
+    "delay_cs": null,
+    "delay": "read from -EPSILON",
+    "gap_mct": null
+   },
+   {
+    "code": "R3-window",
+    "where": "P40-P47.agc:578",
+    "request": "TWIDDLE ENGOFTSK",
+    "delay_cs": null,
+    "delay": "computed at run time",
+    "gap_mct": 119
+   },
+   {
+    "code": "R3-unprotected",
+    "where": "R31.agc:29",
+    "request": "FINDVAC V83CALL",
+    "delay_cs": 0,
+    "delay": "job: until the Executive starts it",
+    "gap_mct": null
+   },
+   {
+    "code": "R10-pending",
+    "where": "ASCENT_GUIDANCE.agc:495",
+    "request": "TWIDDLE ENGOFF1",
+    "delay_cs": null,
+    "delay": "computed at run time",
+    "gap_mct": null
+   }
+  ],
+  "abort": {
+   "from": "AOTMARK.agc:36",
+   "mct": 55
+  },
+  "restart": {
+   "mct": 1132,
+   "to": "ENDRSTRT"
+  }
+ }
+}

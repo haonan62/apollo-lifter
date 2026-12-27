@@ -3,230 +3,6 @@
  "checks": [
   {
    "code": "R3-duplicate",
-   "where": "SXTMARK.agc:139",
-   "request": "NOVAC MKVB51",
-   "mode": "pair",
-   "verdict": "once",
-   "delay_s": 0.5,
-   "then": [],
-   "runs": [
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "2": "P20-P25.agc:255"
-     },
-     "control": 1,
-     "after_restart": 1
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "2": "P20-P25.agc:401"
-     },
-     "control": 1,
-     "after_restart": 1
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "2": "P20-P25.agc:2918"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "2": "P20-P25.agc:255"
-     },
-     "control": 1,
-     "after_restart": 1
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "2": "P20-P25.agc:401"
-     },
-     "control": 1,
-     "after_restart": 1
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "2": "P20-P25.agc:2918"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
-    }
-   ],
-   "note": "0 of 12 pairs of settings repeat the work"
-  },
-  {
-   "code": "R3-duplicate",
-   "where": "SXTMARK.agc:357",
-   "request": "NOVAC MARKDISP",
-   "mode": "pair",
-   "verdict": "lost",
-   "delay_s": 0.5,
-   "then": [],
-   "runs": [
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "2": "P20-P25.agc:255"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "2": "P20-P25.agc:277"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "2": "P20-P25.agc:401"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "2": "P20-P25.agc:2918"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "2": "P20-P25.agc:255"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "2": "P20-P25.agc:401"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "2": "P20-P25.agc:2918"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
-    }
-   ],
-   "note": "0 of 13 pairs of settings repeat the work"
-  },
-  {
-   "code": "R3-duplicate",
    "where": "SXTMARK.agc:503",
    "request": "NOVAC MKVB51",
    "mode": "pair",
@@ -289,173 +65,9 @@
      },
      "control": 1,
      "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
     }
    ],
-   "note": "0 of 13 pairs of settings repeat the work"
-  },
-  {
-   "code": "R3-duplicate",
-   "where": "SXTMARK.agc:571",
-   "request": "WAITLIST ENDMARKS",
-   "mode": "pair",
-   "verdict": "lost",
-   "delay_s": 0.05,
-   "then": [],
-   "runs": [
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "2": "P20-P25.agc:255"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "2": "P20-P25.agc:277"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "2": "P20-P25.agc:401"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "2": "P20-P25.agc:2918"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "2": "P20-P25.agc:255"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "2": "P20-P25.agc:401"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "2": "P20-P25.agc:2918"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
-    }
-   ],
-   "note": "0 of 13 pairs of settings repeat the work"
+   "note": "0 of 7 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -521,57 +133,9 @@
      },
      "control": 1,
      "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
     }
    ],
-   "note": "delay computed at run time; 3 s used; 0 of 13 pairs of settings repeat the work"
+   "note": "delay computed at run time; 3 s used; 0 of 7 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -705,57 +269,9 @@
      },
      "control": 1,
      "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
     }
    ],
-   "note": "0 of 13 pairs of settings repeat the work"
+   "note": "0 of 7 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -813,57 +329,9 @@
      },
      "control": 1,
      "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
     }
    ],
-   "note": "0 of 12 pairs of settings repeat the work"
+   "note": "0 of 6 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",
@@ -940,57 +408,9 @@
      },
      "control": 1,
      "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:231"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:1070"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:940"
-     },
-     "control": 1,
-     "after_restart": 0
     }
    ],
-   "note": "delay computed at run time; 3 s used; 0 of 12 pairs of settings repeat the work"
+   "note": "delay computed at run time; 3 s used; 0 of 6 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -1048,11 +468,23 @@
      },
      "control": 1,
      "after_restart": 0
-    },
+    }
+   ],
+   "note": "0 of 6 pairs of settings repeat the work"
+  },
+  {
+   "code": "R3-duplicate",
+   "where": "KALCMANU_STEERING.agc:104",
+   "request": "WAITLIST DAPS3",
+   "mode": "pair",
+   "verdict": "lost",
+   "delay_s": 0.01,
+   "then": [],
+   "runs": [
     {
      "setting": {
       "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:231"
+      "2": "P20-P25.agc:255"
      },
      "control": 1,
      "after_restart": 0
@@ -1060,7 +492,7 @@
     {
      "setting": {
       "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:1070"
+      "2": "P20-P25.agc:401"
      },
      "control": 1,
      "after_restart": 0
@@ -1068,7 +500,7 @@
     {
      "setting": {
       "1": "P20-P25.agc:700",
-      "4": "P51-P53.agc:940"
+      "2": "P20-P25.agc:2918"
      },
      "control": 1,
      "after_restart": 0
@@ -1076,7 +508,7 @@
     {
      "setting": {
       "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:231"
+      "2": "P20-P25.agc:255"
      },
      "control": 1,
      "after_restart": 0
@@ -1084,7 +516,7 @@
     {
      "setting": {
       "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:1070"
+      "2": "P20-P25.agc:401"
      },
      "control": 1,
      "after_restart": 0
@@ -1092,13 +524,13 @@
     {
      "setting": {
       "1": "R60,R62.agc:145",
-      "4": "P51-P53.agc:940"
+      "2": "P20-P25.agc:2918"
      },
      "control": 1,
      "after_restart": 0
     }
    ],
-   "note": "0 of 12 pairs of settings repeat the work"
+   "note": "0 of 6 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",
@@ -1206,23 +638,31 @@
   },
   {
    "code": "R3-duplicate",
-   "where": "P40-P47.agc:802",
-   "request": "FINDVAC S40.9",
+   "where": "P40-P47.agc:1113",
+   "request": "WAITLIST PRE40.6",
    "mode": "pair",
-   "verdict": "lost",
-   "delay_s": 0.5,
+   "verdict": "once",
+   "delay_s": 0.01,
    "then": [],
    "runs": [
     {
      "setting": {
-      "3": "P40-P47.agc:631",
-      "4": "P40-P47.agc:986"
+      "4": "P40-P47.agc:1106",
+      "6": "P40-P47.agc:133"
      },
      "control": 1,
-     "after_restart": 0
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "4": "P40-P47.agc:1106",
+      "6": "P40-P47.agc:1121"
+     },
+     "control": 1,
+     "after_restart": 1
     }
    ],
-   "note": "0 of 1 pairs of settings repeat the work"
+   "note": "0 of 2 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -1396,74 +836,6 @@
   },
   {
    "code": "R3-duplicate",
-   "where": "P11.agc:362",
-   "request": "WAITLIST READACCS",
-   "mode": "pair",
-   "verdict": "once",
-   "delay_s": 3.0,
-   "then": [],
-   "runs": [
-    {
-     "setting": {
-      "3": "P11.agc:334",
-      "5": "IMU_CALIBRATION_AND_ALIGNMENT.agc:647"
-     },
-     "control": 1,
-     "after_restart": 1
-    },
-    {
-     "setting": {
-      "3": "P11.agc:334",
-      "5": "IMU_CALIBRATION_AND_ALIGNMENT.agc:991"
-     },
-     "control": 1,
-     "after_restart": 1
-    },
-    {
-     "setting": {
-      "3": "P11.agc:334",
-      "5": "IMU_CALIBRATION_AND_ALIGNMENT.agc:1006"
-     },
-     "control": 1,
-     "after_restart": 1
-    },
-    {
-     "setting": {
-      "3": "P11.agc:334",
-      "5": "IMU_CALIBRATION_AND_ALIGNMENT.agc:1015"
-     },
-     "control": 1,
-     "after_restart": 1
-    },
-    {
-     "setting": {
-      "3": "P11.agc:334",
-      "5": "IMU_CALIBRATION_AND_ALIGNMENT.agc:1042"
-     },
-     "control": 1,
-     "after_restart": 1
-    },
-    {
-     "setting": {
-      "3": "P11.agc:334",
-      "5": "IMU_CALIBRATION_AND_ALIGNMENT.agc:510"
-     },
-     "control": 1,
-     "after_restart": 1
-    },
-    {
-     "setting": {
-      "3": "P11.agc:334",
-      "5": "IMU_CALIBRATION_AND_ALIGNMENT.agc:558"
-     },
-     "control": 1,
-     "after_restart": 1
-    }
-   ],
-   "note": "delay computed at run time; 3 s used; 0 of 7 pairs of settings repeat the work"
-  },
-  {
-   "code": "R3-duplicate",
    "where": "P11.agc:430",
    "request": "FINDVAC ATERJOB",
    "mode": "pair",
@@ -1483,107 +855,24 @@
    "note": "0 of 1 pairs of settings repeat the work"
   },
   {
-   "code": "R3-duplicate",
+   "code": "R10-pending",
    "where": "SERVICER207.agc:307",
-   "request": "WAITLIST QUIKREAD",
-   "mode": "pair",
-   "verdict": "lost",
-   "delay_s": 0.5,
-   "then": [],
-   "runs": [
-    {
-     "setting": {
-      "3": "P11.agc:204",
-      "5": "SERVICER207.agc:276"
-     },
-     "control": 1,
-     "after_restart": 0
-    }
-   ],
-   "note": "0 of 1 pairs of settings repeat the work"
+   "verdict": "not-run",
+   "note": "protection dropped by a direct write (not replayed)"
   },
   {
-   "code": "R3-duplicate",
+   "code": "R10-pending",
    "where": "SERVICER207.agc:329",
-   "request": "WAITLIST SETJTAG",
-   "mode": "pair",
-   "verdict": "lost",
-   "delay_s": 1.2,
-   "then": [],
-   "runs": [
-    {
-     "setting": {
-      "3": "P11.agc:204",
-      "5": "SERVICER207.agc:276"
-     },
-     "control": 1,
-     "after_restart": 0
-    }
-   ],
-   "note": "0 of 1 pairs of settings repeat the work"
-  },
-  {
-   "code": "R3-duplicate",
-   "where": "SERVICER207.agc:348",
-   "request": "WAITLIST READACCS",
-   "mode": "pair",
-   "verdict": "duplicated",
-   "delay_s": 2.0,
-   "then": [],
-   "runs": [
-    {
-     "setting": {
-      "3": "P11.agc:204",
-      "5": "SERVICER207.agc:276"
-     },
-     "control": 1,
-     "after_restart": 2
-    },
-    {
-     "setting": {
-      "3": "P11.agc:204",
-      "5": "SERVICER207.agc:340"
-     },
-     "control": 1,
-     "after_restart": 2
-    }
-   ],
-   "note": "2 of 2 pairs of settings repeat the work"
-  },
-  {
-   "code": "R3-duplicate",
-   "where": "SERVICER207.agc:353",
-   "request": "FINDVAC SERVICER",
-   "mode": "pair",
-   "verdict": "once",
-   "delay_s": 0.5,
-   "then": [],
-   "runs": [
-    {
-     "setting": {
-      "3": "P11.agc:204",
-      "5": "SERVICER207.agc:276"
-     },
-     "control": 3,
-     "after_restart": 2
-    },
-    {
-     "setting": {
-      "3": "P11.agc:204",
-      "5": "SERVICER207.agc:340"
-     },
-     "control": 3,
-     "after_restart": 2
-    }
-   ],
-   "note": "0 of 2 pairs of settings repeat the work"
+   "verdict": "not-run",
+   "note": "protection dropped by a direct write (not replayed)"
   }
  ],
  "abort": null,
  "summary": {
-  "R3-duplicate once": 7,
-  "R3-duplicate lost": 10,
-  "R3-duplicate duplicated": 2,
-  "R3-unprotected lost": 6
+  "R3-duplicate once": 5,
+  "R3-duplicate lost": 6,
+  "R3-duplicate duplicated": 1,
+  "R3-unprotected lost": 6,
+  "R10-pending not-run": 2
  }
 }

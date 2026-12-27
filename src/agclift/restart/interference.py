@@ -323,9 +323,13 @@ def _r11(an, th: Threads, eff, excluded, flags) -> dict:
 
     counts = Counter()
     by_word: dict[int, list] = {}
+    an.races = []               # the reported pairs as nodes, for agclift.timing
     for r, ks in sorted(th.kinds.items()):
-        if not (ks & {"job", "restart"}) or "rupt" in ks:
+        if not ks & {"job", "restart"}:
             continue
+        # code interrupts may run as well (AOTMARK's display loop): a job in it is
+        # still open to interrupts, but only code of theirs alone counts as a writer
+        shared = "rupt" in ks
         cands = (eff[r].reads & rupt_w.keys()) - excluded
         if not cands:
             continue
@@ -334,6 +338,7 @@ def _r11(an, th: Threads, eff, excluded, flags) -> dict:
             # 1 an interrupt may be possible, 2 one is certainly possible
             frontier = [(r, 0, 0)]
             seen = {r}
+            came = {}
             hit = None
             while frontier:
                 u, d, gap = frontier.pop()
@@ -347,6 +352,7 @@ def _r11(an, th: Threads, eff, excluded, flags) -> dict:
                     if v in seen:
                         continue
                     seen.add(v)
+                    came[v] = u
                     ev = eff[v]
                     if x in ev.writes and x not in ev.reads:
                         # a plain overwrite (TS, STORE): an interrupt's write since the read is lost
@@ -363,7 +369,8 @@ def _r11(an, th: Threads, eff, excluded, flags) -> dict:
             # overlays (P40's TTOGO is reentry's DVL): count only interrupt
             # writers that name the word as this job does.
             mine = syms(r) | syms(w)
-            ws = [v for v in rupt_w[x] if not mine or not syms(v) or syms(v) & mine]
+            ws = [v for v in rupt_w[x] if (not mine or not syms(v) or syms(v) & mine)
+                  and not (shared and th.kinds[v] != {"rupt"})]
             if not ws:
                 counts["overlay"] += 1
                 continue
@@ -371,8 +378,14 @@ def _r11(an, th: Threads, eff, excluded, flags) -> dict:
             sure = gap == 2
             counts[f"{kind}{'' if sure else '-maybe'}"] += 1
             by_word.setdefault(x, []).append((r, w))
+            path = [w]
+            while path[-1] != r:
+                path.append(came[path[-1]])
+            an.races.append({"addr": x, "path": path[::-1], "writers": ws, "kind": kind, "certain": sure,
+                             "name": None})
             own = sorted(syms(r) & set(prog.erasable_symbols)) if cfg.nodes[r].kind == "basic" else []
             name = own[0] if len(own) == 1 else prog.erasable_names.get(x, f"{x:04o}")
+            an.races[-1]["name"] = name
             findings.append(_finding(
                 "R11", f"R11-{kind}" if sure else "R11-maybe", r[0],
                 f"reads {name} and writes it back at {prog.where(w[0])} with interrupts "

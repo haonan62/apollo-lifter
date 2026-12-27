@@ -267,10 +267,18 @@
     "PHSBB4"
    ],
    "previous": [
-    "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:168"
+    "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:168",
+    "P34-P35,_P74-P75.agc:983",
+    "P34-P35,_P74-P75.agc:989",
+    "P40-P47.agc:276",
+    "THE_LUNAR_LANDING.agc:210"
    ],
    "seen": [
-    "P12LMB +6"
+    "DELGMBLP +36",
+    "P12LMB +6",
+    "PAUTNO +16",
+    "SINZERO +3",
+    "USECOS +6"
    ],
    "exposed": [],
    "new": "CUTOFF2 +2"
@@ -285,10 +293,18 @@
     "PHSBB4"
    ],
    "previous": [
-    "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:168"
+    "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:168",
+    "P34-P35,_P74-P75.agc:983",
+    "P34-P35,_P74-P75.agc:989",
+    "P40-P47.agc:276",
+    "THE_LUNAR_LANDING.agc:210"
    ],
    "seen": [
-    "P12LMB +6"
+    "DELGMBLP +36",
+    "P12LMB +6",
+    "PAUTNO +16",
+    "SINZERO +3",
+    "USECOS +6"
    ],
    "exposed": [],
    "new": "TERMASC +2"
@@ -336,6 +352,7 @@
     "P20-P25.agc:381",
     "P20-P25.agc:574",
     "P20-P25.agc:656",
+    "P20-P25.agc:698",
     "P20-P25.agc:706",
     "P20-P25.agc:738",
     "P20-P25.agc:744",
@@ -343,6 +360,7 @@
    ],
    "seen": [
     "CANTROO",
+    "DNLADMM1 +19",
     "DNLADMM1 +27",
     "DUMMYAD +8",
     "E/BKCALL +1",
@@ -386,6 +404,7 @@
     "P20-P25.agc:381",
     "P20-P25.agc:574",
     "P20-P25.agc:656",
+    "P20-P25.agc:698",
     "P20-P25.agc:706",
     "P20-P25.agc:738",
     "P20-P25.agc:744",
@@ -393,6 +412,7 @@
    ],
    "seen": [
     "CALLRTRP +28",
+    "CLROVFLW +9",
     "ENTMID1 +15",
     "INTEGRVS +12",
     "INTEXIT +9",
@@ -436,6 +456,7 @@
     "P20-P25.agc:381",
     "P20-P25.agc:574",
     "P20-P25.agc:656",
+    "P20-P25.agc:698",
     "P20-P25.agc:706",
     "P20-P25.agc:738",
     "P20-P25.agc:744",
@@ -443,6 +464,7 @@
    ],
    "seen": [
     "CALLRTRP +28",
+    "CLROVFLW +9",
     "ENTMID1 +15",
     "INTEGRVS +12",
     "INTEXIT +9",
@@ -483,6 +505,7 @@
     "P20-P25.agc:302",
     "P20-P25.agc:381",
     "P20-P25.agc:656",
+    "P20-P25.agc:698",
     "P20-P25.agc:706",
     "P20-P25.agc:738",
     "P20-P25.agc:744",
@@ -498,6 +521,7 @@
     "FAZB2 +2",
     "GIMLOCK1 +5",
     "GOMOVE +2",
+    "HI6ZEROS +2",
     "INCOR1 +4",
     "INCOR1A +3",
     "INCORP1 +2",
@@ -560,14 +584,12 @@
     "INTEGRATION_INITIALIZATION.agc:1107",
     "INTEGRATION_INITIALIZATION.agc:628",
     "INTEGRATION_INITIALIZATION.agc:812",
-    "MEASUREMENT_INCORPORATION.agc:262",
     "P20-P25.agc:1327",
     "P20-P25.agc:1376"
    ],
    "seen": [
     "P20LEMB6 +3",
     "P20LEMWT +2",
-    "R21SRCH +1",
     "R23LEM11 +8",
     "R24LEM3 +12",
     "R29RDJOB +19"
@@ -648,6 +670,7 @@
     "P20-P25.agc:381",
     "P20-P25.agc:574",
     "P20-P25.agc:656",
+    "P20-P25.agc:698",
     "P20-P25.agc:706",
     "P20-P25.agc:738",
     "P20-P25.agc:744",
@@ -663,6 +686,7 @@
     "FAZB2 +2",
     "GIMLOCK1 +5",
     "GOMOVE +2",
+    "HI6ZEROS +2",
     "INCOR1 +4",
     "INCOR1A +3",
     "INCORP1 +2",
@@ -686,12 +710,14 @@
     "INTEGRATION_INITIALIZATION.agc:1107",
     "INTEGRATION_INITIALIZATION.agc:628",
     "INTEGRATION_INITIALIZATION.agc:812",
+    "MEASUREMENT_INCORPORATION.agc:262",
     "P20-P25.agc:1327",
     "P20-P25.agc:1376"
    ],
    "seen": [
     "P20LEMB6 +3",
     "P20LEMWT +2",
+    "R21SRCH +1",
     "R23LEM11 +8",
     "R24LEM3 +12",
     "R29RDJOB +19"
@@ -712,14 +738,12 @@
     "INTEGRATION_INITIALIZATION.agc:1107",
     "INTEGRATION_INITIALIZATION.agc:628",
     "INTEGRATION_INITIALIZATION.agc:812",
-    "MEASUREMENT_INCORPORATION.agc:262",
     "P20-P25.agc:1327",
     "P20-P25.agc:1376"
    ],
    "seen": [
     "P20LEMB6 +3",
     "P20LEMWT +2",
-    "R21SRCH +1",
     "R23LEM11 +8",
     "R24LEM3 +12",
     "R29RDJOB +19"
@@ -765,6 +789,7 @@
     "PHSBB2"
    ],
    "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1107",
     "INTEGRATION_INITIALIZATION.agc:628",
     "INTEGRATION_INITIALIZATION.agc:812",
     "P20-P25.agc:1327",
@@ -774,6 +799,7 @@
     "P20LEMB6 +3",
     "P20LEMWT +2",
     "R23LEM11 +8",
+    "R24LEM3 +12",
     "R29RDJOB +19"
    ],
    "exposed": [],
@@ -806,6 +832,34 @@
    ],
    "exposed": [],
    "new": "R22LEM +2"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P20-P25.agc:698",
+   "label": "R22LEM1",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1107",
+    "INTEGRATION_INITIALIZATION.agc:628",
+    "INTEGRATION_INITIALIZATION.agc:812",
+    "MEASUREMENT_INCORPORATION.agc:262",
+    "P20-P25.agc:1327",
+    "P20-P25.agc:1376"
+   ],
+   "seen": [
+    "P20LEMB6 +3",
+    "P20LEMWT +2",
+    "R21SRCH +1",
+    "R23LEM11 +8",
+    "R24LEM3 +12",
+    "R29RDJOB +19"
+   ],
+   "exposed": [],
+   "new": "R22LEM1 +2"
   },
   {
    "kind": "wrong-code",
@@ -904,14 +958,12 @@
     "INTEGRATION_INITIALIZATION.agc:1107",
     "INTEGRATION_INITIALIZATION.agc:628",
     "INTEGRATION_INITIALIZATION.agc:812",
-    "MEASUREMENT_INCORPORATION.agc:262",
     "P20-P25.agc:1327",
     "P20-P25.agc:1376"
    ],
    "seen": [
     "P20LEMB6 +3",
     "P20LEMWT +2",
-    "R21SRCH +1",
     "R23LEM11 +8",
     "R24LEM3 +12",
     "R29RDJOB +19"
@@ -1086,6 +1138,7 @@
     "-PHASE3"
    ],
    "previous": [
+    "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:387",
     "any other phase"
    ],
    "seen": [],
@@ -1103,6 +1156,9 @@
    ],
    "previous": [
     "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:387",
+    "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:129",
+    "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:932",
+    "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:951",
     "any other phase"
    ],
    "seen": [],
@@ -1160,20 +1216,20 @@
   }
  ],
  "replay": {
-  "replayed": 167,
-  "confirmed": 167,
+  "replayed": 185,
+  "confirmed": 185,
   "inconclusive": [],
   "failed": []
  },
  "tear_stats": {
   "sites": 130,
-  "pairs": 921,
-  "cuts": 4195,
-  "silent_cuts": 174,
+  "pairs": 1052,
+  "cuts": 4790,
+  "silent_cuts": 196,
   "undecided": 0
  },
  "static_r0c": {
-  "both": 25,
+  "both": 26,
   "only_static": [],
   "only_model": []
  }

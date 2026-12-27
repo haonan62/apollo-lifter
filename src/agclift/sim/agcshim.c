@@ -31,10 +31,13 @@ void CpuWriteIO(agc_t *State, int Address, int Value);
 typedef struct {
     agc_t agc;
     uint32_t counts[NLOCS];
+    uint8_t rupt[NLOCS];        /* job code: 1 = seen with interrupts enabled, 2 = inhibited */
     int lastloc;
     int32_t log[LOGMAX][3];     /* cycle (low 31 bits), channel, value */
     int nlog;
     uint64_t lastcycle;
+    uint64_t extra;             /* cycles yaAGC leaves out: untaken BZF/BZMF take 2, not 1 */
+    int lastbz;                 /* lastloc holds a BZF or BZMF */
 } sim_t;
 
 static sim_t *current = NULL;
@@ -79,6 +82,18 @@ static int cur_loc(agc_t *State) {
     return bank * 02000 + (z & 01777);
 }
 
+/* Z has moved from lastloc to loc: was that a BZF/BZMF falling through? */
+static void moved(sim_t *s, int loc) {
+    agc_t *State = &s->agc;
+    if (s->lastbz && loc == s->lastloc + 1) s->extra++;
+    s->lastbz = 0;
+    if (loc >= 0 && State->ExtraCode) {
+        int w = State->Fixed[loc / 02000][loc % 02000] & 077777;
+        s->lastbz = ((w >> 12) == 1 || (w >> 12) == 6) && (w & 06000);
+    }
+    s->lastloc = loc;
+}
+
 /* ---- API ------------------------------------------------------------------ */
 
 void *sim_new(const char *rom) {
@@ -103,8 +118,11 @@ uint64_t sim_run(void *p, uint64_t n) {
     for (uint64_t i = 0; i < n; i++) {
         int loc = cur_loc(State);
         if (loc != s->lastloc) {
-            if (loc >= 0) s->counts[loc]++;
-            s->lastloc = loc;
+            if (loc >= 0) {
+                s->counts[loc]++;
+                if (!State->InIsr) s->rupt[loc] |= State->AllowInterrupt ? 1 : 2;
+            }
+            moved(s, loc);
         }
         agc_engine(State);
     }
@@ -119,7 +137,7 @@ uint64_t sim_run_until(void *p, int loc, uint64_t n) {
         int l = cur_loc(State);
         if (l != s->lastloc) {
             if (l >= 0) s->counts[l]++;
-            s->lastloc = l;
+            moved(s, l);
             if (l == loc) return i;
         }
         agc_engine(State);
@@ -128,6 +146,12 @@ uint64_t sim_run_until(void *p, int loc, uint64_t n) {
 }
 
 uint64_t sim_cycles(void *p) { return ((sim_t *)p)->agc.CycleCounter; }
+/* as the hardware would count them; brings a transition not yet noted up to date */
+uint64_t sim_mct(void *p) {
+    sim_t *s = (sim_t *)p;
+    int l = cur_loc(&s->agc);
+    return s->agc.CycleCounter + s->extra + (s->lastbz && l == s->lastloc + 1);
+}
 int sim_loc(void *p) { return cur_loc(&((sim_t *)p)->agc); }
 
 uint32_t *sim_counts(void *p) { return ((sim_t *)p)->counts; }
@@ -148,7 +172,10 @@ int sim_get(void *p, int addr) {
 }
 void sim_set(void *p, int addr, int value) {
     agc_t *State = &((sim_t *)p)->agc;
-    State->Erasable[(addr >> 8) & 7][addr & 0377] = value & 077777;
+    value &= 077777;
+    if (addr == RegA || addr == RegQ)       /* 16-bit registers: repeat the sign, no overflow */
+        value |= (value & 040000) << 1;
+    State->Erasable[(addr >> 8) & 7][addr & 0377] = value;
 }
 int sim_get_channel(void *p, int ch) {
     agc_t *State = &((sim_t *)p)->agc;
@@ -157,6 +184,19 @@ int sim_get_channel(void *p, int ch) {
 }
 void sim_set_input(void *p, int ch, int value) {
     ((sim_t *)p)->agc.InputChannel[ch & 0777] = value;
+}
+/* ---- interrupts under the experiment's control ---- */
+extern int DebuggerInterruptMasks[1 + NUM_INTERRUPT_TYPES];
+/* let only interrupt `only` through (0: none, -1: all, the normal state). Global to the process. */
+void sim_mask_interrupts(int only) {
+    for (int i = 1; i <= NUM_INTERRUPT_TYPES; i++)
+        DebuggerInterruptMasks[i] = only < 0 || i == only;
+}
+void sim_request_interrupt(void *p, int i) { ((sim_t *)p)->agc.InterruptRequests[i] = 1; }
+void sim_set_allow(void *p, int v) { ((sim_t *)p)->agc.AllowInterrupt = v; }
+uint8_t *sim_rupt_seen(void *p) { return ((sim_t *)p)->rupt; }
+void sim_dump(void *p, int32_t *out) {
+    for (int a = 0; a < 04000; a++) out[a] = sim_get(p, a);
 }
 int sim_in_isr(void *p) { return ((sim_t *)p)->agc.InIsr; }
 int sim_allow_interrupt(void *p) { return ((sim_t *)p)->agc.AllowInterrupt; }

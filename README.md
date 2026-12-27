@@ -64,9 +64,16 @@ PYTHONPATH=src python3 -m agclift model third_party/virtualagc/Luminary099
 ```
 
 ```bash
+PYTHONPATH=src python3 -m agclift timing third_party/virtualagc/Luminary099
+```
+
+```bash
 python3 -m pytest -q
 ```
 
+`timing` replays each R11 race on yaAGC with a real interrupt at every
+instruction boundary, measures how long each restart finding stays open, and
+writes `reports/<program>_timing.md` and `.json` (about a minute).
 `model` proves or refutes contracts of the restart code with z3 and writes
 `reports/<program>_model.md` and `.json`. It takes several minutes;
 `--tears-only` runs just the per-site tear search, in seconds. `confirm` replays the R3, R10 and R7 findings on yaAGC and writes
@@ -234,6 +241,39 @@ files and `restart.dl`; with Soufflé installed they also run as
   `DAS` normalised signs, `INCR`/`AUG` did not wrap 37777 to +0, `MASK` and
   `CCS A` mishandled an overflowed A, and `MP` got signs of zero wrong.
 
+**Milestone 7: timing-aware interference** (`src/agclift/timing/`)
+- **Races replayed with real interrupts** (`races.py`). For each R11 candidate:
+  - a witness for how interrupts come to be enabled there: a `RELINT`, a call
+    that returns enabled, or a known job entry. A guessed entry doesn't count;
+  - a yaAGC run of the job's own path from the read to the write-back, with an
+    interrupt requested at each instruction boundary. The interrupt applies the
+    effect of the program's own writer;
+  - a verdict. *Lost*: the result matches neither running order. *Lost if
+    enabled*: the same, but the inhibit state is unresolved. Otherwise
+    *harmless*, *closed* (inhibited throughout) or *not replayed*.
+- **Exposure times** (`exposure.py`): how long a phase change, a late `TBASE`
+  write, an abort, a restart and each unprotected request stay vulnerable.
+- **Cycle counts.** Times are in memory cycles (1 MCT = 11.72 us). yaAGC charges
+  a `BZF`/`BZMF` that isn't taken one cycle instead of two; `Sim.mct` corrects
+  that. `tests/test_timing.py` checks the cost table against yaAGC.
+- **The lifter's flow was wrong in several places.** Checking the races against
+  the source and yaAGC turned these up; all are fixed, and every report was
+  regenerated:
+  - **missing returns.** `IMUSTALL`, `RADSTALL`, `AOTSTALL`, `OPTSTALL`,
+    `CHECKMM`, `MAGSUB`, `RRLIMCHK`, `RRLIMNB`, `BRANCH`, `ALTCHK`, `PRIOLARM`,
+    `CLOCPLAY` and routines that skip with `INCR Q` or `INDEX Q; TC n` answer
+    by *where* they return. Only the first return was modelled, so the code
+    after a successful IMU or radar wait looked like a separate program;
+  - **misread jumps.** `INDEX WHICH; TCF 13` decodes as `CCS 13`; the burn
+    programs' jump tables are now followed;
+  - **impossible branches.** `TS` overflow skips are now ruled out by a
+    may-overflow analysis over the whole CFG (1754 on Luminary 099, was 846).
+    In 5 million instructions per build on yaAGC, no skip ruled out this way
+    was taken. The value-based `CCS` pruning was contradicted once each in two
+    builds, by runs started mid-program on memory the program hadn't set up;
+  - **contexts.** `TC RESUME` doesn't return, and code after a crew wait is a
+    job's, while code after `FIXDELAY` is a task's.
+
 ## Results on Luminary 099
 
 These are from `reports/luminary099_restart.md`; the other four builds have
@@ -242,7 +282,7 @@ their own reports.
 - **Spec confirmed by running the code.** The emulated `PHASCHNG` stores
   `(W & 17770) >> 3` at all 140 updates. Single-group updates write `PHASE`
   first and `-PHASE` last, and `PHSBB` is written before `PHSNAME`.
-- **R0, torn `PHSNAME` across banks.** In 25 site/group cases a restart
+- **R0, torn `PHSNAME` across banks.** In 26 site/group cases a restart
   inside the `PHSNAME` `DXCH` would relaunch an unrelated address, and alarm
   1107 cannot catch it. Example: P12 and `BURNBABY` both write `OCT 04024`
   for group 4, from banks 24 and 36.
@@ -251,20 +291,29 @@ their own reports.
 - **R1.** All restart-table entries decode to the code their source names.
 - **R3, lost or duplicated work.** 135 Waitlist/Executive requests outside the
   display layer:
-  - 30 where no group's setting is known;
-  - 52 protected directly, 3 protected by different groups in different
-    contexts, and 15 protected later through work a restart point schedules;
-  - **13 unprotected requests that change program state**, among them
+  - 25 where no group's setting is known;
+  - 53 protected directly, 3 protected by different groups in different
+    contexts, and 19 protected later through work a restart point schedules;
+  - **12 unprotected requests that change program state**, among them
     `TWIDDLE STARTP47` (nothing protects P47's start during the Waitlist
     delay);
   - 1 window: `TWIDDLE ENGOFTSK` in P40 is scheduled just before the
     `2PHSCHNG` that protects it;
   - 5 display-only, 6 crew-keyed and 6 ground-test losses, reported as info;
-  - **4 duplicates.** Milestone 3's `LOTHRUST` false positive is gone, because
+  - **5 duplicates.** Milestone 3's `LOTHRUST` false positive is gone, because
     the `DVCNTR` −0 branch is now pruned. The `TWIDDLE TIG-5` at line 302 is no
     longer unprotected: the `DXCH -PHASE4` that stores 4.2 is now resolved, and
-    4.2 restarts at `TIG-5`. The one at line 652 still is.
-- **R10, a lost throttle-up.**
+    4.2 restarts at `TIG-5`. The one at line 652 is now unknown: the earlier
+    verdict carried phase settings over a misread jump.
+- **R10, a lost throttle-up in the landing.** At
+  `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:407`, P63 requests `P63ZOOM`
+  after TIG-0, and the next `2PHSCHNG` sets 3.3. As for P40 below, 3.3 restarts
+  `ZOOM = P40ZOOMA`, which only clears group 3. `P63ZOOM` throttles the descent
+  engine up *and* is the only place that connects the landing guidance
+  (`LUNLAND`) to `AVEGEXIT`. So a restart between TIG-0 and throttle-up loses
+  both. On yaAGC, `P63ZOOM` never runs after that restart in Luminary 099; in
+  116 and 131 it does. Found only once `CHECKMM`'s second return was modelled.
+- **R10, a lost throttle-up in P40.**
   - At `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:486` P40 requests the
     `P40ZOOM` task (throttle up), and the next `2PHSCHNG` sets 3.3, "FOR ZOOM
     RESTART".
@@ -277,18 +326,31 @@ their own reports.
     Luminary 099 only.
   - The other R10 candidate, `TWIDDLE ENGOFF1` in ascent guidance (P12's
     later 4.2 phase change), is in every Luminary build.
-- **R11.** 1 certain lost-update candidate: P70 clears `DAPBOOLS` bits with
-  `CS`/`MASK`/`TS` while the DAP also writes it. Another 29 are info, where
-  interrupts are only possibly enabled; 6 more pairs were dropped as `EQUALS`
-  overlays.
+- **R11 and timing** (`reports/luminary099_timing.md`). 33 candidates, 4 of
+  them with interrupts certainly enabled in the static flow:
+  - **11 lose an interrupt's write on yaAGC.** The windows are 2 to 7 MCT (23 to
+    82 us). Among them: P70 clearing `DAPBOOLS` bits while the DAP writes them;
+    `RODCOUNT`, where a rate-of-descent click during the landing guidance's read
+    and reset is lost (6 MCT); the AOT mark counters `MARKSTAT` and `MARKCNTR`;
+    and `RADMODES`, when `RRANGLES` overflows into `LUNDESCH`, which calls
+    `RMODINV` without the `INHINT` the normal path has;
+  - 4 would lose it, but whether interrupts are enabled is unresolved;
+  - 12 are closed: interrupts are inhibited from the read to the write;
+  - 1 is harmless, and 5 weren't replayed (4 run interpretive code).
+  - **All five builds:** 40 lost, 15 lost if enabled, 51 closed, 5 harmless, 25
+    not replayed.
+- **Exposure.** A phase change takes 79 to 188 MCT (median 144, 1.7 ms), a
+  restart 1132 MCT (13.3 ms) up to `ENDRSTRT`, and an abort can be lost for
+  51 MCT (0.6 ms). Each late `TBASE` write leaves 8 MCT, `ENGOFTSK` 119 MCT.
+  Unprotected requests are exposed far longer, for their whole delay: 4.9 s for
+  `TIG-30.1`.
 - **Replayed on yaAGC** (`reports/luminary099_confirm.md`):
-  - **R3 unprotected:** yaAGC agrees on 12 of 13. With every possible group
+  - **R3 unprotected:** yaAGC agrees on 11 of 12. With every possible group
     setting in turn, the work starts without a restart and never after one.
     The other request (a `LONGCALL`) is inconclusive.
-  - **R3 duplicates:** 2 of 4 reproduce. `NOVAC 1/ACCJOB` starts 3 times
-    after the restart, against once without it. The other 2 restart neither
-    time.
-  - **R10:** both agree. `P40ZOOM` is lost in Luminary 099. Run directly, the
+  - **R3 duplicates:** 2 of 5 reproduce. `NOVAC 1/ACCJOB` starts 3 times
+    after the restart, against once without it.
+  - **R10:** all 3 agree. `P40ZOOM` is lost in Luminary 099. Run directly, the
     3.3 restart point schedules `ZOOM = P40ZOOMA`, `P40ZOOM` never runs and
     `THRUST` stays 0. In Luminary 116, 131 and 210 the same restart runs
     `P40ZOOM` 5.0 s later (`ZOOMTIME` after `TBASE3`), sets `THRUST` to
@@ -296,9 +358,9 @@ their own reports.
   - **R7:** a `GOJAM` at each of 542 boundaries of the `POODOO` abort loses it
     at the call and the first 27 instructions, up to the `DXCH -PHASE4` that
     sets 4.35 (`ALARM_AND_ABORT.agc:166`). That is the static result.
-  - **Other builds:** R3 unprotected agrees on 55 requests and is inconclusive
-    on 4; R10 agrees on 5 of 5. Duplicates reproduce in only 10 of 45, trying
-    every pair of settings each finding allows, so R3's duplicate check
+  - **Other builds:** R3 unprotected agrees on 34 requests and is inconclusive
+    on 3; R10 agrees on 3, and 2 in Comanche 055 are inconclusive. Over all five
+    builds duplicates reproduce in only 9 of 39, trying every pair of settings each finding allows, so R3's duplicate check
     over-reports. The abort window matches R7 on all four
     Luminary builds.
 - **Model checked** (`reports/luminary099_model.md`), for every input:
@@ -314,7 +376,7 @@ their own reports.
     the first group of a `2PHSCHNG` that sets `TBASE`, can be torn unseen.
   - **Other builds.** The same contracts are proved and refuted on all five
     builds (Comanche 055 has no indirect variable tasks, so M8b is vacuous).
-  - **Per site:** the same 25 cross-bank `PHSNAME` tears as the static check,
+  - **Per site:** the same 26 cross-bank `PHSNAME` tears as the static check,
     found independently, and the same 5 late `TBASE` writes.
   - **New: 5 wrong-`EBANK` tears.** The static check called a tear harmless
     when both restart points share a bank. But `PHSBB` also holds `EBANK`, so
@@ -323,16 +385,17 @@ their own reports.
     a restart inside `FAZA`'s phase change can make R61 read its counter
     `R65CNTR` from the wrong bank, and one inside `INTWAKUP`'s can make the P27
     clock update work on the wrong words.
-  - **On yaAGC** all 167 `PHSNAME` tears start the predicted code with the
+  - **On yaAGC** all 185 `PHSNAME` tears start the predicted code with the
     predicted `EBANK`, and every untorn control starts the old one. Across all
-    builds 800 of 802 are confirmed; the other 2 are inconclusive, because the
+    builds 879 of 881 are confirmed; the other 2 are inconclusive, because the
     untorn control does not start either.
-- **R2.** 67 sites with 1185 candidate data words, down from 77 sites and
-  3157 in milestone 2. Another 290 flag-word candidates are listed separately.
+- **R2.** 67 sites with 1107 candidate data words, down from 77 sites and
+  3157 in milestone 2. Another 280 flag-word candidates are listed separately.
 - **R4.** `STARTSB2` clears `IMUCADR`, `OPTCADR`, `RADCADR`, `ATTCADR`,
   `LGYRO` and `DSPLOCK`, and leaves only bit 6 (gyro enable) set in channel
-  14. No active group's restart point retakes `LGYRO` after any of its 4
-  writers.
+  14. Some active group's restart point redoes the gyro work after each of
+  `LGYRO`'s 4 writers. (Earlier reports said none did: they missed P51/P52's
+  phase changes, which come after `IMUSTALL`'s good return.)
 - **R5, R6, R8, R9.** No violations:
   - 58 delays are in range;
   - all 4 engine commands follow their flag update;
@@ -352,9 +415,15 @@ their own reports.
 - **Concurrency is partly modelled.**
   - R10 and R11 model job versus interrupt context, interrupt inhibition and
     job switch points.
-  - They don't model which programs can be active at once in a mission, or
-    timing: a pending task with a short delay has usually run before the next
-    phase change.
+  - They don't model which programs can be active at once in a mission, so a
+    race that `timing` calls lost is possible, not certain to occur.
+  - R10 ignores timing: a pending task with a short delay has usually run
+    before the next phase change.
+- **Race replays are partial.** One path per race is run, on otherwise idle
+  state. The interrupt applies the writer's effect to the word rather than
+  running the whole handler; where the effect can't be derived it is taken as
+  any one-bit change. Windows that run interpretive code aren't replayed, and
+  some context entry points are still guessed from how code exits.
   - The phase flow behind R2/R3 is still sequential.
   - R10 does not follow calls, because without calling context returns join
     unrelated programs, and callee summaries include abort paths.
@@ -367,7 +436,7 @@ their own reports.
   categories are identified by source file name.
 - **No interpretive mode tracking.** Interpretive store widths are
   approximate. The sign analysis assumes a store may write up to six words.
-- **Unresolved transfers.** 207 transfers can't be resolved statically
+- **Unresolved transfers.** 208 transfers can't be resolved statically
   (computed jumps, code in erasable, push-down targets). The CFG lists them.
 - **Partial emulator.** It covers basic instructions only: no interrupts,
   timing or interpreter.
@@ -382,8 +451,8 @@ their own reports.
   verdict says what the restart logic does with that phase table. It doesn't
   replay a mission: a 2PHSCHNG's other group may run its restart point on
   unset state, as Luminary 210's P40 group 4 does, which loops on restarts.
-- **Not yet done.** Timing-aware interference, and mid-instruction restarts on the gate-level
-  replica are later milestones.
+- **Not yet done.** Mid-instruction restarts on the gate-level replica are a
+  later milestone.
 - **What "proved" covers.** M1–M13 hold for the routines they name, with
   interrupts inhibited, the clock still during a run, and the assumptions the
   report lists. In particular:

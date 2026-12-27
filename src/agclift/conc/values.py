@@ -32,9 +32,13 @@ At a read in interrupt context every write of X counts.
   tracked), an indexed write sixteen.
 
 **TS overflow skips.** `TS` skips the next word only if A holds an overflow,
-which needs arithmetic (AD, SU, ADS, DAS) since A was last loaded. A TS whose
+which needs arithmetic (AD, SU, ADS, DAS) since A was last loaded, on values
+large enough to overflow (`MASK THREE; AD A` is not). A TS whose
 A comes from a load (CA, CS, CCS, XCH, DCA ...) never skips, and that edge is
-marked infeasible too.
+marked infeasible too. Overflow is followed forward through the whole CFG.
+
+**CCS A after a mask.** `MASK BIT5; CCS A` tests a bit, so A there is never
+negative or −0 (unless the mask constant has the sign bit).
 
 Words the crew can load through a noun (named in the Pinball noun tables) may
 hold any sign. Assumptions: values before the first write (fresh start) and
@@ -97,6 +101,10 @@ class SignRanges:
         self.raw_preds = self._preds()
         self.ts_skips = self._prune_ts_skips()
         self.raw_preds = self._preds()
+        self.ccs_a = 0
+        while k := self._prune_masked_ccs():
+            self.ccs_a += k
+            self.raw_preds = self._preds()
         # reverse sequential flow
         self.rev: dict[NodeId, list[tuple[NodeId, str]]] = {}
         for nid in cfg.nodes:
@@ -142,41 +150,124 @@ class SignRanges:
         return preds
 
     # --- TS overflow skips ------------------------------------------------
-    def _may_overflow(self, nid: NodeId) -> bool:
-        """May A hold an overflow when this node runs?"""
-        cur = nid
-        for _ in range(10):
-            ps = self.raw_preds.get(cur, [])
-            if len(ps) != 1:
-                return True
-            p, e = ps[0]
-            if e.kind not in ("fall", "branch"):
-                return True
-            n = self.cfg.nodes[p]
+    def _overflow_in(self) -> set[NodeId]:
+        """Nodes that may start with an overflow in A (a forward may-analysis).
+        Entries nothing known leads to, and returns from calls, may hold one."""
+        cfg = self.cfg
+        loads = ("CA", "CS", "CCS", "XCH", "DCA", "DCS", "DXCH", "MP", "DV")
+        keeps = ("INHINT", "RELINT", "EXTEND", "TCF", "TC", "INDEX", "MASK", "NOOP", "INCR", "AUG", "DIM",
+                 "LXCH", "QXCH", "BZF", "BZMF", "WRITE")
+        logic = ("READ", "RAND", "WAND", "ROR", "WOR", "RXOR")
+        flow = ("fall", "branch", "skip", "table", "call")
+
+        def out(nid, came: bool) -> bool:
+            n = cfg.nodes[nid]
             if n.kind != "basic":
                 return True
-            op = n.op
-            if op in ("CA", "CS", "CCS", "XCH", "DCA", "DCS", "TS", "DXCH", "MP", "DV", "LXCH") \
-                    and not (op in ("XCH", "DXCH", "LXCH") and n.instr.k in (0, 1)):
-                if op == "LXCH":
-                    cur = p
-                    continue          # A unchanged
-                return False
-            if op in ("INHINT", "RELINT", "EXTEND", "TCF", "INDEX", "MASK", "NOOP", "INCR", "AUG", "DIM"):
-                if op in ("INCR", "AUG", "DIM") and n.instr.k == 0:
-                    return True
-                cur = p
+            k = n.instr.k
+            if n.op == "TS":                    # stored: A is ±1 or was no overflow
+                return came and k == 0          # TS A only tests
+            if n.op in loads:                   # CA A is a NOOP; Q has 16 bits as well
+                return came if k == 0 and n.op in ("CA", "CS", "CCS") else k in (0, 1, 2)
+            if n.op in logic:                   # channel 2 is Q, with its 16 bits
+                return k == 2 or came and n.op != "READ"
+            return came if n.op in keeps and (k != 0 or n.op in ("INDEX", "MASK")) else True
+        may = {nid for nid in cfg.nodes if not self.raw_preds.get(nid)}
+        for nid, ps in self.raw_preds.items():
+            if any(e.kind not in flow or out(p, False) for p, e in ps):
+                may.add(nid)
+        dq = deque(may)
+        while dq:
+            u = dq.popleft()
+            if not out(u, True):
                 continue
-            return True
-        return True
+            for e in cfg.nodes[u].succ:
+                if e.dst in cfg.nodes and e.dst not in may:
+                    may.add(e.dst)
+                    dq.append(e.dst)
+        return may
 
     def _prune_ts_skips(self) -> int:
-        k = 0
+        """Mark impossible TS skips, and skips from the last word of one source
+        file into the next routine of the bank: what follows there is the
+        assembler's layout, not the program's."""
+        may, k = self._overflow_in(), 0
         for nid, n in self.cfg.nodes.items():
-            if n.kind != "basic" or n.op != "TS" or n.indexed:
+            if n.kind != "basic":
                 continue
             for i, e in enumerate(n.succ):
-                if e.kind == "skip" and e.note == "overflow" and not self._may_overflow(nid):
+                if e.kind != "skip" or e.dst not in self.cfg.nodes or (nid, i) in self.cfg.infeasible:
+                    continue
+                a, b = self.prog.word(nid[0]).line, self.prog.word(e.dst[0]).line
+                strays = a is not None and b is not None and a.file != b.file
+                if strays or (e.note == "overflow" and (nid not in may or self._a_bound(nid) <= 0o37777)):
+                    self.cfg.infeasible.add((nid, i))
+                    k += 1
+        return k
+
+    def _a_bound(self, nid: NodeId, depth: int = 0) -> int:
+        """An upper bound of |A| when nid runs, from the constants and masks right
+        before it (`MASK THREE; AD A`: 6); past 37777 if nothing is known."""
+        big = 0o100000
+        p, e = self._unique_pred(nid)
+        if p is None or e.kind != "fall" or self.cfg.nodes[p].kind != "basic" or depth > 6:
+            return big
+        n = self.cfg.nodes[p]
+        c = self._fixed_operand(p)
+        c = abs(W.to_int(c)) if c is not None else None
+        if n.op == "AD" and not n.indexed:
+            if n.instr.k == 0:
+                return 2 * self._a_bound(p, depth + 1)
+            return self._a_bound(p, depth + 1) + c if c is not None else big
+        if n.op in ("CA", "CS"):
+            return c if c is not None else self._a_bound(p, depth + 1) if n.op == "CS" and n.instr.k == 0 else big
+        m = self._mask_of_a(nid)
+        return big if m is None else 0o37777 if m & 0o40000 else m
+
+    # --- CCS A after a mask ---------------------------------------------------
+    def _fixed_operand(self, nid: NodeId) -> int | None:
+        n = self.cfg.nodes[nid]
+        if n.indexed or n.instr.k < 0o2000:
+            return None
+        loc = self.cfg._target_loc(nid[0], n.instr.k, self.prog.word(nid[0]).target)
+        return self.prog.value(loc) if loc is not None else None
+
+    def _mask_of_a(self, nid: NodeId) -> int | None:
+        """A constant K such that A is `something AND K` when nid runs, if the
+        instructions right before it say so (MASK or RAND with a constant)."""
+        def fall_pred(v):
+            p, e = self._unique_pred(v)
+            return p if p is not None and e.kind == "fall" and self.cfg.nodes[p].kind == "basic" else None
+        p = fall_pred(nid)
+        if p is None:
+            return None
+        op = self.cfg.nodes[p].op
+        if op == "MASK":
+            k = self._fixed_operand(p)
+            if k is not None:
+                return k
+            q = fall_pred(p)
+        elif op == "RAND":
+            q = fall_pred(p)                    # its EXTEND
+            q = fall_pred(q) if q is not None else None
+        else:
+            return None
+        return self._fixed_operand(q) if q is not None and self.cfg.nodes[q].op == "CA" else None
+
+    def _prune_masked_ccs(self) -> int:
+        """`MASK BIT5; CCS A` tests a bit: A is never negative or -0 there."""
+        k = 0
+        for nid, n in self.cfg.nodes.items():
+            if n.kind != "basic" or n.op != "CCS" or n.indexed or n.instr.k != 0:
+                continue
+            m = self._mask_of_a(nid)
+            if m is None:
+                continue
+            can = {Z} | ({P} if m & 0o37777 else set()) | ({N} if m & 0o40000 else set()) \
+                | ({M} if m == 0o77777 else set())
+            for i, e in enumerate(n.succ):
+                sg = CCS_SIGN.get(e.note)
+                if sg is not None and sg not in can and (nid, i) not in self.cfg.infeasible:
                     self.cfg.infeasible.add((nid, i))
                     k += 1
         return k
@@ -383,6 +474,7 @@ class SignRanges:
 
     def stats(self) -> dict:
         return {"ts_overflow_skips_pruned": self.ts_skips,
+                "ccs_a_branches_pruned": self.ccs_a,
                 "ccs_branches_pruned": len(getattr(self, "pruned", ())),
                 "ccs_nodes_refined": len({n for n, _, _ in getattr(self, "pruned", ())}),
                 "crew_loadable_words": len(self.crew),
