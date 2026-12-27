@@ -40,14 +40,33 @@ def build(force: bool = False) -> str:
     if not all(os.path.exists(s) for s in srcs):
         raise SimUnavailable("yaAGC sources missing: run scripts/fetch_sources.sh")
     if not force and os.path.exists(LIB) and \
-            os.path.getmtime(LIB) >= max(os.path.getmtime(s) for s in srcs):
+            os.path.getmtime(LIB) >= max(os.path.getmtime(s) for s in [*srcs, __file__]):
         return LIB
     os.makedirs(BUILD, exist_ok=True)
-    cmd = [os.environ.get("CC", "cc"), "-O2", "-fcommon", "-shared", "-fPIC", "-w", "-I", YAAGC, "-o", LIB, *srcs]
+    srcs[1] = _corrected_engine(srcs[1])
+    tmp = f"{LIB}.{os.getpid()}"               # moved into place: several runs may build at once
+    cmd = [os.environ.get("CC", "cc"), "-O2", "-fcommon", "-shared", "-fPIC", "-w", "-I", YAAGC, "-o", tmp, *srcs]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         raise SimUnavailable(f"building the yaAGC shim failed:\n{r.stderr[-2000:]}")
+    os.replace(tmp, LIB)
     return LIB
+
+
+def _corrected_engine(path: str) -> str:
+    """A copy of agc_engine.c with one bug fixed. DV takes L as 16 bits but tests it for
+    -0 as 15, so a positive A with L = -0 loses a unit of A: 3216,-0 / 14464 gives 3641
+    where the gate-level replica gives 3642 (tests/test_interp.py). The interpreter's
+    DDV gets there for a negative dividend whose low word is +0."""
+    s = open(path).read()
+    old = "AccPair[1] = c (RegL);\n\t  Dividend = SpToDecent"
+    if s.count(old) != 1:
+        raise SimUnavailable("agc_engine.c: the DV code has changed; check whether its -0 bug is fixed")
+    out = os.path.join(BUILD, "agc_engine_dv.c")
+    with open(f"{out}.{os.getpid()}", "w") as f:
+        f.write(s.replace(old, old.replace("c (RegL)", "077777 & c (RegL)")))
+    os.replace(f.name, out)
+    return out
 
 
 _lib = None
@@ -61,6 +80,7 @@ def _load():
         for name, res, args in [
             ("sim_new", P, [ctypes.c_char_p]), ("sim_free", None, [P]),
             ("sim_run", U64, [P, U64]), ("sim_run_until", U64, [P, I, U64]),
+            ("sim_run_stops", I, [P, ctypes.POINTER(ctypes.c_int32), I, U64]), ("sim_load", None, [P, ctypes.POINTER(ctypes.c_int32), I]),
             ("sim_cycles", U64, [P]), ("sim_mct", U64, [P]), ("sim_loc", I, [P]),
             ("sim_counts", ctypes.POINTER(ctypes.c_uint32), [P]), ("sim_clear_counts", None, [P]),
             ("sim_log", I, [P, ctypes.POINTER(ctypes.c_int32), I]), ("sim_clear_log", None, [P]),
@@ -148,6 +168,11 @@ class Sim:
         loc = self._loc(where)
         return self.lib.sim_run_until(self.h, loc, max_cycles) < max_cycles
 
+    def run_stops(self, locs, max_cycles: int) -> int | None:
+        """Take a step, then run until one of the locations is reached; that location or None."""
+        r = self.lib.sim_run_stops(self.h, (ctypes.c_int32 * len(locs))(*locs), len(locs), max_cycles)
+        return None if r < 0 else r
+
     def jump(self, where, ebank: int | None = None) -> None:
         """Continue at a rope location, with its source EBANK= unless given.
         Waits until no interrupt is being serviced, so the jump leaves the
@@ -223,6 +248,10 @@ class Sim:
         buf = (ctypes.c_int32 * 0o4000)()
         self.lib.sim_dump(self.h, buf)
         return list(buf)
+
+    def load(self, mem: list[int], start: int = 0o61) -> None:
+        """Set all erasable words from `start` (past the registers and counters) on."""
+        self.lib.sim_load(self.h, (ctypes.c_int32 * 0o4000)(*mem), start)
 
     def set(self, name_or_addr, value: int) -> None:
         self.lib.sim_set(self.h, self.addr(name_or_addr), value)

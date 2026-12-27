@@ -1295,7 +1295,7 @@
    "verdict": "not replayed",
    "replay": {
     "verdict": "not replayed",
-    "note": "the window runs interpretive code"
+    "note": "the writers change nothing in the states tried"
    },
    "writers": [
     {
@@ -1315,10 +1315,37 @@
    "how": "runs from job entry V82GOFF1",
    "observed": "not run",
    "restart_code": false,
-   "verdict": "not replayed",
+   "verdict": "lost",
    "replay": {
-    "verdict": "not replayed",
-    "note": "the window runs interpretive code"
+    "verdict": "lost",
+    "generic_writer": true,
+    "writers_lost": [
+     "bit 1",
+     "bit 10",
+     "bit 11",
+     "bit 12",
+     "bit 13",
+     "bit 14",
+     "bit 15",
+     "bit 2",
+     "bit 3",
+     "bit 4",
+     "bit 5",
+     "bit 6",
+     "bit 7",
+     "bit 8",
+     "bit 9"
+    ],
+    "writers_tried": 15,
+    "read_to_write_mct": 195,
+    "exposed_mct": 130,
+    "deferred": false,
+    "starts_at": "R30.agc:207",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": "",
+    "interpretive": true
    },
    "writers": [
     {
@@ -1341,7 +1368,7 @@
    "verdict": "not replayed",
    "replay": {
     "verdict": "not replayed",
-    "note": "the window runs interpretive code"
+    "note": "the writers change nothing in the states tried"
    },
    "writers": [
     {
@@ -1361,10 +1388,37 @@
    "how": "runs from job entry V82GOFF1",
    "observed": "not run",
    "restart_code": false,
-   "verdict": "not replayed",
+   "verdict": "lost",
    "replay": {
-    "verdict": "not replayed",
-    "note": "the window runs interpretive code"
+    "verdict": "lost",
+    "generic_writer": true,
+    "writers_lost": [
+     "bit 1",
+     "bit 10",
+     "bit 11",
+     "bit 12",
+     "bit 13",
+     "bit 14",
+     "bit 15",
+     "bit 2",
+     "bit 3",
+     "bit 4",
+     "bit 5",
+     "bit 6",
+     "bit 7",
+     "bit 8",
+     "bit 9"
+    ],
+    "writers_tried": 15,
+    "read_to_write_mct": 195,
+    "exposed_mct": 130,
+    "deferred": false,
+    "starts_at": "R30.agc:216",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": "",
+    "interpretive": true
    },
    "writers": [
     {
@@ -1784,7 +1838,7 @@
    }
   ],
   "tbase_late_found": 5,
-  "torn_name_sites": 26,
+  "torn_name_sites": 23,
   "requests": [
    {
     "code": "R3-unprotected",

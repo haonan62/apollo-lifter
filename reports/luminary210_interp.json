@@ -1,0 +1,1079 @@
+{
+ "program": "Luminary210",
+ "check": {
+  "program": "Luminary210",
+  "instructions": 8220,
+  "runs": 83452,
+  "ops": {
+   "ABS": {
+    "instructions": 43,
+    "runs": 344,
+    "skipped": 0
+   },
+   "ABVAL": {
+    "instructions": 55,
+    "runs": 220,
+    "skipped": 0
+   },
+   "ACOS": {
+    "instructions": 12,
+    "runs": 96,
+    "skipped": 0
+   },
+   "ARCCOS": {
+    "instructions": 9,
+    "runs": 72,
+    "skipped": 0
+   },
+   "ARCSIN": {
+    "instructions": 6,
+    "runs": 48,
+    "skipped": 0
+   },
+   "ASIN": {
+    "instructions": 9,
+    "runs": 72,
+    "skipped": 0
+   },
+   "AXC,1": {
+    "instructions": 19,
+    "runs": 228,
+    "skipped": 0
+   },
+   "AXC,2": {
+    "instructions": 15,
+    "runs": 180,
+    "skipped": 0
+   },
+   "AXT,1": {
+    "instructions": 25,
+    "runs": 300,
+    "skipped": 0
+   },
+   "AXT,2": {
+    "instructions": 38,
+    "runs": 456,
+    "skipped": 0
+   },
+   "BDDV": {
+    "instructions": 28,
+    "runs": 224,
+    "skipped": 0
+   },
+   "BDDV*": {
+    "instructions": 2,
+    "runs": 16,
+    "skipped": 0
+   },
+   "BDSU": {
+    "instructions": 88,
+    "runs": 704,
+    "skipped": 0
+   },
+   "BDSU*": {
+    "instructions": 1,
+    "runs": 8,
+    "skipped": 0
+   },
+   "BHIZ": {
+    "instructions": 23,
+    "runs": 276,
+    "skipped": 0
+   },
+   "BMN": {
+    "instructions": 104,
+    "runs": 1248,
+    "skipped": 0
+   },
+   "BOF": {
+    "instructions": 26,
+    "runs": 312,
+    "skipped": 0
+   },
+   "BOFCLR": {
+    "instructions": 1,
+    "runs": 12,
+    "skipped": 0
+   },
+   "BOFF": {
+    "instructions": 59,
+    "runs": 708,
+    "skipped": 0
+   },
+   "BOFINV": {
+    "instructions": 1,
+    "runs": 12,
+    "skipped": 0
+   },
+   "BOFSET": {
+    "instructions": 1,
+    "runs": 12,
+    "skipped": 0
+   },
+   "BON": {
+    "instructions": 94,
+    "runs": 1128,
+    "skipped": 0
+   },
+   "BONCLR": {
+    "instructions": 4,
+    "runs": 48,
+    "skipped": 0
+   },
+   "BONSET": {
+    "instructions": 1,
+    "runs": 12,
+    "skipped": 0
+   },
+   "BOV": {
+    "instructions": 67,
+    "runs": 804,
+    "skipped": 0
+   },
+   "BOVB": {
+    "instructions": 23,
+    "runs": 276,
+    "skipped": 0
+   },
+   "BPL": {
+    "instructions": 99,
+    "runs": 1188,
+    "skipped": 0
+   },
+   "BVSU": {
+    "instructions": 19,
+    "runs": 76,
+    "skipped": 0
+   },
+   "BZE": {
+    "instructions": 35,
+    "runs": 420,
+    "skipped": 0
+   },
+   "CALL": {
+    "instructions": 396,
+    "runs": 4752,
+    "skipped": 0
+   },
+   "CALRB": {
+    "instructions": 2,
+    "runs": 24,
+    "skipped": 0
+   },
+   "CCALL": {
+    "instructions": 2,
+    "runs": 24,
+    "skipped": 0
+   },
+   "CGOTO": {
+    "instructions": 1,
+    "runs": 12,
+    "skipped": 0
+   },
+   "CLEAR": {
+    "instructions": 129,
+    "runs": 1548,
+    "skipped": 0
+   },
+   "CLR": {
+    "instructions": 1,
+    "runs": 12,
+    "skipped": 0
+   },
+   "CLRGO": {
+    "instructions": 17,
+    "runs": 204,
+    "skipped": 0
+   },
+   "COS": {
+    "instructions": 36,
+    "runs": 288,
+    "skipped": 0
+   },
+   "COSINE": {
+    "instructions": 2,
+    "runs": 16,
+    "skipped": 0
+   },
+   "DAD": {
+    "instructions": 157,
+    "runs": 1256,
+    "skipped": 0
+   },
+   "DAD*": {
+    "instructions": 7,
+    "runs": 56,
+    "skipped": 0
+   },
+   "DCOMP": {
+    "instructions": 65,
+    "runs": 520,
+    "skipped": 0
+   },
+   "DDV": {
+    "instructions": 107,
+    "runs": 856,
+    "skipped": 0
+   },
+   "DDV*": {
+    "instructions": 2,
+    "runs": 16,
+    "skipped": 0
+   },
+   "DLOAD": {
+    "instructions": 399,
+    "runs": 4788,
+    "skipped": 0
+   },
+   "DLOAD*": {
+    "instructions": 28,
+    "runs": 336,
+    "skipped": 0
+   },
+   "DMP": {
+    "instructions": 233,
+    "runs": 1864,
+    "skipped": 0
+   },
+   "DMP*": {
+    "instructions": 10,
+    "runs": 80,
+    "skipped": 0
+   },
+   "DMPR": {
+    "instructions": 38,
+    "runs": 304,
+    "skipped": 0
+   },
+   "DMPR*": {
+    "instructions": 5,
+    "runs": 40,
+    "skipped": 0
+   },
+   "DOT": {
+    "instructions": 102,
+    "runs": 408,
+    "skipped": 0
+   },
+   "DOT*": {
+    "instructions": 4,
+    "runs": 16,
+    "skipped": 0
+   },
+   "DSQ": {
+    "instructions": 51,
+    "runs": 408,
+    "skipped": 0
+   },
+   "DSU": {
+    "instructions": 243,
+    "runs": 1944,
+    "skipped": 0
+   },
+   "DSU*": {
+    "instructions": 4,
+    "runs": 32,
+    "skipped": 0
+   },
+   "EXIT": {
+    "instructions": 253,
+    "runs": 3036,
+    "skipped": 0
+   },
+   "GOTO": {
+    "instructions": 211,
+    "runs": 2532,
+    "skipped": 0
+   },
+   "INCR,1": {
+    "instructions": 9,
+    "runs": 108,
+    "skipped": 0
+   },
+   "INCR,2": {
+    "instructions": 8,
+    "runs": 96,
+    "skipped": 0
+   },
+   "ITA": {
+    "instructions": 3,
+    "runs": 36,
+    "skipped": 0
+   },
+   "LXA,1": {
+    "instructions": 29,
+    "runs": 348,
+    "skipped": 0
+   },
+   "LXA,2": {
+    "instructions": 29,
+    "runs": 348,
+    "skipped": 0
+   },
+   "LXC,1": {
+    "instructions": 7,
+    "runs": 84,
+    "skipped": 0
+   },
+   "LXC,2": {
+    "instructions": 9,
+    "runs": 108,
+    "skipped": 0
+   },
+   "MXV": {
+    "instructions": 48,
+    "runs": 192,
+    "skipped": 0
+   },
+   "MXV*": {
+    "instructions": 3,
+    "runs": 12,
+    "skipped": 0
+   },
+   "NORM": {
+    "instructions": 67,
+    "runs": 536,
+    "skipped": 0
+   },
+   "PDDL": {
+    "instructions": 261,
+    "runs": 3132,
+    "skipped": 0
+   },
+   "PDDL*": {
+    "instructions": 7,
+    "runs": 84,
+    "skipped": 0
+   },
+   "PDVL": {
+    "instructions": 125,
+    "runs": 1500,
+    "skipped": 0
+   },
+   "PDVL*": {
+    "instructions": 7,
+    "runs": 84,
+    "skipped": 0
+   },
+   "PUSH": {
+    "instructions": 229,
+    "runs": 2748,
+    "skipped": 0
+   },
+   "ROUND": {
+    "instructions": 8,
+    "runs": 64,
+    "skipped": 0
+   },
+   "RTB": {
+    "instructions": 118,
+    "runs": 1416,
+    "skipped": 0
+   },
+   "RVQ": {
+    "instructions": 87,
+    "runs": 1044,
+    "skipped": 0
+   },
+   "SET": {
+    "instructions": 134,
+    "runs": 1608,
+    "skipped": 0
+   },
+   "SETGO": {
+    "instructions": 12,
+    "runs": 144,
+    "skipped": 0
+   },
+   "SETPD": {
+    "instructions": 93,
+    "runs": 1116,
+    "skipped": 0
+   },
+   "SIGN": {
+    "instructions": 47,
+    "runs": 564,
+    "skipped": 0
+   },
+   "SIN": {
+    "instructions": 32,
+    "runs": 256,
+    "skipped": 0
+   },
+   "SINE": {
+    "instructions": 1,
+    "runs": 8,
+    "skipped": 0
+   },
+   "SL": {
+    "instructions": 23,
+    "runs": 184,
+    "skipped": 0
+   },
+   "SL*": {
+    "instructions": 50,
+    "runs": 400,
+    "skipped": 0
+   },
+   "SL1": {
+    "instructions": 97,
+    "runs": 776,
+    "skipped": 0
+   },
+   "SL1R": {
+    "instructions": 15,
+    "runs": 120,
+    "skipped": 0
+   },
+   "SL2": {
+    "instructions": 19,
+    "runs": 152,
+    "skipped": 0
+   },
+   "SL2R": {
+    "instructions": 3,
+    "runs": 24,
+    "skipped": 0
+   },
+   "SL3": {
+    "instructions": 13,
+    "runs": 104,
+    "skipped": 0
+   },
+   "SL3R": {
+    "instructions": 5,
+    "runs": 40,
+    "skipped": 0
+   },
+   "SL4": {
+    "instructions": 8,
+    "runs": 64,
+    "skipped": 0
+   },
+   "SL4R": {
+    "instructions": 4,
+    "runs": 32,
+    "skipped": 0
+   },
+   "SLOAD": {
+    "instructions": 75,
+    "runs": 900,
+    "skipped": 0
+   },
+   "SLOAD*": {
+    "instructions": 2,
+    "runs": 24,
+    "skipped": 0
+   },
+   "SLR": {
+    "instructions": 2,
+    "runs": 16,
+    "skipped": 0
+   },
+   "SLR*": {
+    "instructions": 11,
+    "runs": 88,
+    "skipped": 0
+   },
+   "SQRT": {
+    "instructions": 50,
+    "runs": 400,
+    "skipped": 0
+   },
+   "SR": {
+    "instructions": 21,
+    "runs": 168,
+    "skipped": 0
+   },
+   "SR*": {
+    "instructions": 26,
+    "runs": 208,
+    "skipped": 0
+   },
+   "SR1": {
+    "instructions": 62,
+    "runs": 496,
+    "skipped": 0
+   },
+   "SR1R": {
+    "instructions": 5,
+    "runs": 40,
+    "skipped": 0
+   },
+   "SR2": {
+    "instructions": 15,
+    "runs": 120,
+    "skipped": 0
+   },
+   "SR2R": {
+    "instructions": 5,
+    "runs": 40,
+    "skipped": 0
+   },
+   "SR3": {
+    "instructions": 7,
+    "runs": 56,
+    "skipped": 0
+   },
+   "SR4": {
+    "instructions": 11,
+    "runs": 88,
+    "skipped": 0
+   },
+   "SR4R": {
+    "instructions": 4,
+    "runs": 32,
+    "skipped": 0
+   },
+   "SRR": {
+    "instructions": 2,
+    "runs": 16,
+    "skipped": 0
+   },
+   "SRR*": {
+    "instructions": 20,
+    "runs": 160,
+    "skipped": 0
+   },
+   "SSP": {
+    "instructions": 51,
+    "runs": 612,
+    "skipped": 0
+   },
+   "STADR": {
+    "instructions": 72,
+    "runs": 858,
+    "skipped": 6
+   },
+   "STCALL": {
+    "instructions": 191,
+    "runs": 2288,
+    "skipped": 4
+   },
+   "STODL": {
+    "instructions": 232,
+    "runs": 2780,
+    "skipped": 4
+   },
+   "STORE": {
+    "instructions": 565,
+    "runs": 6760,
+    "skipped": 20
+   },
+   "STOVL": {
+    "instructions": 243,
+    "runs": 2916,
+    "skipped": 0
+   },
+   "STQ": {
+    "instructions": 76,
+    "runs": 912,
+    "skipped": 0
+   },
+   "SXA,1": {
+    "instructions": 33,
+    "runs": 396,
+    "skipped": 0
+   },
+   "SXA,2": {
+    "instructions": 20,
+    "runs": 240,
+    "skipped": 0
+   },
+   "TAD": {
+    "instructions": 13,
+    "runs": 104,
+    "skipped": 0
+   },
+   "TIX,1": {
+    "instructions": 13,
+    "runs": 156,
+    "skipped": 0
+   },
+   "TIX,2": {
+    "instructions": 15,
+    "runs": 180,
+    "skipped": 0
+   },
+   "TLOAD": {
+    "instructions": 14,
+    "runs": 168,
+    "skipped": 0
+   },
+   "UNIT": {
+    "instructions": 175,
+    "runs": 700,
+    "skipped": 0
+   },
+   "V/SC": {
+    "instructions": 9,
+    "runs": 86,
+    "skipped": 22
+   },
+   "VAD": {
+    "instructions": 124,
+    "runs": 496,
+    "skipped": 0
+   },
+   "VAD*": {
+    "instructions": 5,
+    "runs": 20,
+    "skipped": 0
+   },
+   "VCOMP": {
+    "instructions": 44,
+    "runs": 176,
+    "skipped": 0
+   },
+   "VDEF": {
+    "instructions": 15,
+    "runs": 120,
+    "skipped": 0
+   },
+   "VLOAD": {
+    "instructions": 305,
+    "runs": 3648,
+    "skipped": 12
+   },
+   "VLOAD*": {
+    "instructions": 32,
+    "runs": 384,
+    "skipped": 0
+   },
+   "VPROJ": {
+    "instructions": 5,
+    "runs": 20,
+    "skipped": 0
+   },
+   "VSL": {
+    "instructions": 1,
+    "runs": 4,
+    "skipped": 0
+   },
+   "VSL*": {
+    "instructions": 31,
+    "runs": 124,
+    "skipped": 0
+   },
+   "VSL1": {
+    "instructions": 96,
+    "runs": 384,
+    "skipped": 0
+   },
+   "VSL2": {
+    "instructions": 22,
+    "runs": 88,
+    "skipped": 0
+   },
+   "VSL3": {
+    "instructions": 4,
+    "runs": 16,
+    "skipped": 0
+   },
+   "VSL4": {
+    "instructions": 6,
+    "runs": 24,
+    "skipped": 0
+   },
+   "VSL5": {
+    "instructions": 1,
+    "runs": 4,
+    "skipped": 0
+   },
+   "VSL6": {
+    "instructions": 2,
+    "runs": 8,
+    "skipped": 0
+   },
+   "VSL8": {
+    "instructions": 3,
+    "runs": 12,
+    "skipped": 0
+   },
+   "VSQ": {
+    "instructions": 13,
+    "runs": 52,
+    "skipped": 0
+   },
+   "VSR": {
+    "instructions": 1,
+    "runs": 4,
+    "skipped": 0
+   },
+   "VSR*": {
+    "instructions": 24,
+    "runs": 96,
+    "skipped": 0
+   },
+   "VSR1": {
+    "instructions": 20,
+    "runs": 80,
+    "skipped": 0
+   },
+   "VSR2": {
+    "instructions": 9,
+    "runs": 36,
+    "skipped": 0
+   },
+   "VSR3": {
+    "instructions": 6,
+    "runs": 24,
+    "skipped": 0
+   },
+   "VSR4": {
+    "instructions": 3,
+    "runs": 12,
+    "skipped": 0
+   },
+   "VSR6": {
+    "instructions": 1,
+    "runs": 4,
+    "skipped": 0
+   },
+   "VSU": {
+    "instructions": 41,
+    "runs": 164,
+    "skipped": 0
+   },
+   "VSU*": {
+    "instructions": 1,
+    "runs": 4,
+    "skipped": 0
+   },
+   "VXM": {
+    "instructions": 26,
+    "runs": 104,
+    "skipped": 0
+   },
+   "VXM*": {
+    "instructions": 6,
+    "runs": 24,
+    "skipped": 0
+   },
+   "VXSC": {
+    "instructions": 154,
+    "runs": 1848,
+    "skipped": 0
+   },
+   "VXSC*": {
+    "instructions": 6,
+    "runs": 72,
+    "skipped": 0
+   },
+   "VXV": {
+    "instructions": 101,
+    "runs": 404,
+    "skipped": 0
+   },
+   "VXV*": {
+    "instructions": 2,
+    "runs": 8,
+    "skipped": 0
+   },
+   "XAD,1": {
+    "instructions": 5,
+    "runs": 60,
+    "skipped": 0
+   },
+   "XAD,2": {
+    "instructions": 10,
+    "runs": 120,
+    "skipped": 0
+   },
+   "XCHX,1": {
+    "instructions": 3,
+    "runs": 36,
+    "skipped": 0
+   },
+   "XCHX,2": {
+    "instructions": 15,
+    "runs": 180,
+    "skipped": 0
+   },
+   "XSU,1": {
+    "instructions": 8,
+    "runs": 96,
+    "skipped": 0
+   },
+   "XSU,2": {
+    "instructions": 7,
+    "runs": 84,
+    "skipped": 0
+   }
+  },
+  "failed": [],
+  "untested": [
+   {
+    "where": "POWERED_FLIGHT_SUBROUTINES.agc:185",
+    "op": "VLOAD",
+    "why": "skipped: operand overlaps the interpreter's own words"
+   }
+  ],
+  "error": {
+   "ABVAL": {
+    "worst": 16.689,
+    "where": "CONIC_SUBROUTINES.agc:1353"
+   },
+   "ARCCOS": {
+    "worst": 26.526,
+    "where": "P20-P25.agc:3641"
+   },
+   "ARCSIN": {
+    "worst": 21.693,
+    "where": "LEM_GEOMETRY.agc:102"
+   },
+   "BDDV": {
+    "worst": 1.688,
+    "where": "P12.agc:140"
+   },
+   "COS": {
+    "worst": 3.971,
+    "where": "IMU_PERFORMANCE_TESTS_2.agc:81"
+   },
+   "DDV": {
+    "worst": 3.443,
+    "where": "CONIC_SUBROUTINES.agc:1566"
+   },
+   "DMP": {
+    "worst": 0.0,
+    "where": "ASCENT_GUIDANCE.agc:563"
+   },
+   "DMPR": {
+    "worst": 0.5,
+    "where": "ORBITAL_INTEGRATION.agc:362"
+   },
+   "DOT": {
+    "worst": 0.0,
+    "where": "P20-P25.agc:265"
+   },
+   "DSQ": {
+    "worst": 0.0,
+    "where": "ORBITAL_INTEGRATION.agc:418"
+   },
+   "MXV": {
+    "worst": 0.985,
+    "where": "IMU_PERFORMANCE_TESTS_2.agc:357"
+   },
+   "ROUND": {
+    "worst": 0.489,
+    "where": "MEASUREMENT_INCORPORATION.agc:121"
+   },
+   "SIN": {
+    "worst": 3.105,
+    "where": "LEM_GEOMETRY.agc:177"
+   },
+   "SL/SR": {
+    "worst": 0.5,
+    "where": "CONIC_SUBROUTINES.agc:1306"
+   },
+   "SL1": {
+    "worst": 0.0,
+    "where": "AOTMARK.agc:235"
+   },
+   "SL1R": {
+    "worst": 0.496,
+    "where": "CONIC_SUBROUTINES.agc:1425"
+   },
+   "SL2": {
+    "worst": 0.0,
+    "where": "ATTITUDE_MANEUVER_ROUTINE.agc:900"
+   },
+   "SL2R": {
+    "worst": 0.475,
+    "where": "IMU_PERFORMANCE_TESTS_4.agc:183"
+   },
+   "SL3": {
+    "worst": 0.0,
+    "where": "CONIC_SUBROUTINES.agc:727"
+   },
+   "SL3R": {
+    "worst": 0.48,
+    "where": "CONIC_SUBROUTINES.agc:1451"
+   },
+   "SL4": {
+    "worst": 0.0,
+    "where": "AOTMARK.agc:380"
+   },
+   "SL4R": {
+    "worst": 0.485,
+    "where": "THE_LUNAR_LANDING.agc:139"
+   },
+   "SQRT": {
+    "worst": 5.239,
+    "where": "LATITUDE_LONGITUDE_SUBROUTINES.agc:165"
+   },
+   "SR1": {
+    "worst": 0.0,
+    "where": "P34-P35,_P74-P75.agc:1150"
+   },
+   "SR1R": {
+    "worst": 0.5,
+    "where": "ORBITAL_INTEGRATION.agc:222"
+   },
+   "SR2": {
+    "worst": 0.0,
+    "where": "ORBITAL_INTEGRATION.agc:438"
+   },
+   "SR2R": {
+    "worst": 0.5,
+    "where": "LATITUDE_LONGITUDE_SUBROUTINES.agc:299"
+   },
+   "SR3": {
+    "worst": 0.0,
+    "where": "P40-P47.agc:1309"
+   },
+   "SR4": {
+    "worst": 0.0,
+    "where": "CONIC_SUBROUTINES.agc:1479"
+   },
+   "SR4R": {
+    "worst": 0.455,
+    "where": "LATITUDE_LONGITUDE_SUBROUTINES.agc:167"
+   },
+   "TAD": {
+    "worst": 0.0,
+    "where": "CONIC_SUBROUTINES.agc:1049"
+   },
+   "UNIT": {
+    "worst": 144.527,
+    "where": "P20-P25.agc:4514"
+   },
+   "V/SC": {
+    "worst": 2.059,
+    "where": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1031"
+   },
+   "VPROJ": {
+    "worst": 0.61,
+    "where": "P34-P35,_P74-P75.agc:493"
+   },
+   "VSL/SR": {
+    "worst": 0.714,
+    "where": "MEASUREMENT_INCORPORATION.agc:188"
+   },
+   "VSL1": {
+    "worst": 0.0,
+    "where": "CONIC_SUBROUTINES.agc:1335"
+   },
+   "VSL2": {
+    "worst": 0.0,
+    "where": "P34-P35,_P74-P75.agc:1727"
+   },
+   "VSL3": {
+    "worst": 0.0,
+    "where": "ORBITAL_INTEGRATION.agc:424"
+   },
+   "VSL4": {
+    "worst": 0.0,
+    "where": "CONIC_SUBROUTINES.agc:943"
+   },
+   "VSL5": {
+    "worst": 0.0,
+    "where": "ORBITAL_INTEGRATION.agc:446"
+   },
+   "VSL6": {
+    "worst": 0.0,
+    "where": "P12.agc:83"
+   },
+   "VSL8": {
+    "worst": 0.0,
+    "where": "CONIC_SUBROUTINES.agc:971"
+   },
+   "VSQ": {
+    "worst": 0.0,
+    "where": "P40-P47.agc:716"
+   },
+   "VSR1": {
+    "worst": 0.5,
+    "where": "CONIC_SUBROUTINES.agc:1349"
+   },
+   "VSR2": {
+    "worst": 0.5,
+    "where": "P34-P35,_P74-P75.agc:1322"
+   },
+   "VSR3": {
+    "worst": 0.5,
+    "where": "AOTMARK.agc:539"
+   },
+   "VSR4": {
+    "worst": 0.5,
+    "where": "ORBITAL_INTEGRATION.agc:832"
+   },
+   "VSR6": {
+    "worst": 0.391,
+    "where": "ORBITAL_INTEGRATION.agc:825"
+   },
+   "VXM": {
+    "worst": 0.996,
+    "where": "SERVICER.agc:1095"
+   },
+   "VXSC": {
+    "worst": 0.5,
+    "where": "ORBITAL_INTEGRATION.agc:838"
+   },
+   "VXV": {
+    "worst": 1.874,
+    "where": "P34-P35,_P74-P75.agc:1724"
+   }
+  }
+ },
+ "stray_jumps": [],
+ "modes": {
+  "instructions": 8292,
+  "one mode": 7076,
+  "stores": 1303,
+  "stores, one mode": 1252,
+  "contradictions": []
+ },
+ "stores": {
+  "DP": 672,
+  "vector": 574,
+  "any": 45,
+  "vector+DP": 6,
+  "TP": 6
+ },
+ "unsure_stores": [
+  "AGS_INITIALIZATION.agc:116",
+  "AGS_INITIALIZATION.agc:122",
+  "ATTITUDE_MANEUVER_ROUTINE.agc:450",
+  "IMU_PERFORMANCE_TESTS_2.agc:202",
+  "INFLIGHT_ALIGNMENT_ROUTINES.agc:190",
+  "INTEGRATION_INITIALIZATION.agc:728",
+  "INTEGRATION_INITIALIZATION.agc:747",
+  "KALCMANU_STEERING.agc:50",
+  "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1080",
+  "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:731",
+  "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:788",
+  "MEASUREMENT_INCORPORATION.agc:108",
+  "P20-P25.agc:1293",
+  "P20-P25.agc:180",
+  "P20-P25.agc:3841",
+  "P20-P25.agc:3950",
+  "P20-P25.agc:4043",
+  "P20-P25.agc:4085",
+  "P20-P25.agc:4263",
+  "P32-P35,_P72-P75.agc:251",
+  "P32-P35,_P72-P75.agc:780",
+  "P40-P47.agc:1234",
+  "P51-P53.agc:1410",
+  "P51-P53.agc:1415",
+  "P51-P53.agc:856",
+  "R30.agc:435",
+  "R30.agc:441",
+  "R60,R62.agc:116",
+  "R60,R62.agc:148",
+  "R60,R62.agc:346",
+  "R63.agc:115",
+  "R63.agc:128",
+  "SERVICER.agc:1058",
+  "SERVICER.agc:1062"
+ ],
+ "walk": {
+  "entries": 461,
+  "steps": 30775,
+  "visited": 3767,
+  "wrong": []
+ },
+ "transfers": {
+  "through a saved QPRET": 80
+ }
+}

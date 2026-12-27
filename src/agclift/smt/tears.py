@@ -152,31 +152,78 @@ def _classify(prog, i, g, t, wr, m, old, new, names) -> Tear:
     return Tear(kind, i, g, t, restart_var(prog, wr.addr), seen, eb, o, n)
 
 
-def ebank_exposure(an, loc: int, limit: int = 2000) -> str | None:
-    """The first basic instruction after a restart point that uses switched erasable
-    before the code sets EBANK or enters the interpreter; None if there is none (a
-    wrong EBANK is then harmless up to there)."""
+def _sets_ebank(n) -> bool:
+    return n.kind == "basic" and n.instr is not None and n.callee != "INTPRET" and \
+        n.instr.op in ("TS", "XCH", "LXCH", "QXCH", "DXCH") and n.instr.k in (3, 5, 6)
+
+
+def _ebank_at_return(cfg, entry, memo: dict, limit: int = 3000) -> frozenset:
+    """What a routine does to EBANK, over its known returns: "kept", or "set" when the last
+    write was a constant (`TC SETBANK`). Any other write is taken to put back the caller's
+    (PHASCHNG), and a routine without a known return (`TC UPTEMP`) to keep it."""
+    if entry not in memo:
+        memo[entry] = frozenset({"kept"})             # recursion
+        seen, todo, out = {(entry, "kept")}, deque([(entry, "kept")]), set()
+        while todo and len(seen) < limit:
+            u, st = todo.popleft()
+            n = cfg.nodes[u]
+            if _sets_ebank(n):
+                w = cfg.nodes.get((u[0] - 1, 0))
+                st = "set" if n.op == "TS" and w is not None and w.kind == "basic" and w.instr is not None and \
+                    w.instr.op == "CA" and w.instr.k >= 0o2000 else "kept"
+            if any(e.kind == "return" for e in n.succ):
+                out.add(st)
+            for v, x in _onward(cfg, u, st, memo):
+                if (v, x) not in seen:
+                    seen.add((v, x))
+                    todo.append((v, x))
+        if len(seen) < limit and out:
+            memo[entry] = frozenset(out)
+    return memo[entry]
+
+
+def _onward(cfg, nid, st: str, memo: dict) -> list[tuple]:
+    """(successor, EBANK state) within the same routine; calls are stepped over. What an
+    RTB routine sets is undone by the interpreter."""
+    n = cfg.nodes[nid]
+    calls = [e.dst for e in n.succ if e.kind == "call" and e.dst in cfg.nodes]
+    after = set().union(*(_ebank_at_return(cfg, c, memo) for c in calls)) or {"kept"}
+    out = []
+    for e in thread_succ(cfg, nid):
+        if e.kind == "ret":
+            out += [(e.dst, st if x == "kept" else x) for x in after]
+        elif e.kind not in ("call", "rtb"):
+            out.append((e.dst, st))
+    return out
+
+
+def ebank_exposure(an, loc: int, limit: int = 20000) -> str | None:
+    """The nearest basic instruction after a restart point that uses switched erasable
+    before the code sets EBANK; None if there is none (a wrong EBANK is then harmless).
+    Interpretive code does not depend on EBANK, but keeps it: INTPRET saves it in BANKSET
+    and EXIT and RTB put it back, so the search goes on behind it."""
     prog, cfg = an.prog, an.cfg
     start = cfg.node_at(loc)
     if start is None:
         return None
+    memo: dict = {}
     seen, todo = {start}, deque([start])
     while todo and len(seen) < limit:
         nid = todo.popleft()
         n = cfg.nodes[nid]
-        if n.kind != "basic" or n.instr is None or n.callee == "INTPRET":
-            continue
-        op, k = n.instr.op, n.instr.k
-        if op in ("TS", "XCH", "LXCH", "QXCH", "DXCH") and k in (3, 5, 6):
-            continue
+        basic = n.kind == "basic" and n.instr is not None and n.callee != "INTPRET"
+        op, k = (n.instr.op, n.instr.k) if basic else ("", 0)
         if 0o1400 <= k <= 0o1777 and op in MEM_OPS:
             w = prog.word(n.loc)
             a = (w.ebank or 0) * 0o400 + k - 0o1400
             return f"{op} {w.operand or prog.erasable_names.get(a, oct(k))} at {prog.where(n.loc)}"
-        for e in thread_succ(cfg, nid):
-            if e.dst not in seen:
-                seen.add(e.dst)
-                todo.append(e.dst)
+        if basic and _sets_ebank(n):
+            continue
+        inside = [e.dst for e in thread_succ(cfg, nid) if e.kind in ("call", "rtb")]
+        for v in [v for v, x in _onward(cfg, nid, "kept", memo) if x == "kept"] + inside:
+            if v not in seen:
+                seen.add(v)
+                todo.append(v)
     return None
 
 

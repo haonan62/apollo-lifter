@@ -1026,62 +1026,6 @@
    "new": "R21DISP +2"
   },
   {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "P34-P35,_P74-P75.agc:964",
-   "label": "N45PROC +4",
-   "group": 4,
-   "after_write": [
-    "PHSBB4"
-   ],
-   "previous": [
-    "THE_LUNAR_LANDING.agc:294"
-   ],
-   "seen": [
-    "NOPIE +11"
-   ],
-   "exposed": [],
-   "new": "N45PROC +6"
-  },
-  {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "P34-P35,_P74-P75.agc:970",
-   "label": "CLUPDATE +2",
-   "group": 4,
-   "after_write": [
-    "PHSBB4"
-   ],
-   "previous": [
-    "THE_LUNAR_LANDING.agc:294"
-   ],
-   "seen": [
-    "NOPIE +11"
-   ],
-   "exposed": [],
-   "new": "CLUPDATE +4"
-  },
-  {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "THE_LUNAR_LANDING.agc:294",
-   "label": "LANDJUNK",
-   "group": 4,
-   "after_write": [
-    "PHSBB4"
-   ],
-   "previous": [
-    "P34-P35,_P74-P75.agc:964",
-    "P34-P35,_P74-P75.agc:970"
-   ],
-   "seen": [
-    "LRHJOB",
-    "LRHJOB +6"
-   ],
-   "exposed": [],
-   "new": "LANDJUNK +2"
-  },
-  {
    "kind": "wrong-ebank",
    "effect": "relaunches the old restart point with the new one's EBANK",
    "where": "INTEGRATION_INITIALIZATION.agc:1082",
@@ -1272,20 +1216,20 @@
   }
  ],
  "replay": {
-  "replayed": 190,
-  "confirmed": 190,
+  "replayed": 186,
+  "confirmed": 186,
   "inconclusive": [],
   "failed": []
  },
  "tear_stats": {
   "sites": 130,
-  "pairs": 1054,
-  "cuts": 4823,
-  "silent_cuts": 201,
+  "pairs": 1037,
+  "cuts": 4741,
+  "silent_cuts": 197,
   "undecided": 0
  },
  "static_r0c": {
-  "both": 26,
+  "both": 23,
   "only_static": [],
   "only_model": []
  }

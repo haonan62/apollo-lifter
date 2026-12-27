@@ -27,9 +27,8 @@ At a read in interrupt context every write of X counts.
   (a TS overflow skip arrives with A = ±1);
 - INCR/AUG/DIM transform the word's own value; `DXCH` from a `DCA` constant
   stores the constant. Anything else (arithmetic, LXCH, interpretive stores,
-  indexed writes) may store any sign. An interpretive store may write up to six
-  words from its base (its width depends on the interpreter mode, not
-  tracked), an indexed write sixteen.
+  indexed writes) may store any sign. An interpretive store writes the words its mode
+  says (`interp.modes`), an indexed write up to sixteen from its base.
 
 **TS overflow skips.** `TS` skips the next word only if A holds an overflow,
 which needs arithmetic (AD, SU, ADS, DAS) since A was last loaded, on values
@@ -61,7 +60,6 @@ NEG = {P: N, N: P, Z: M, M: Z}
 CCS_SIGN = {"ccs+1": P, "ccs+2": Z, "ccs+3": N, "ccs+4": M}
 A_PRESERVING = {"TCF", "TS", "INHINT", "RELINT", "EXTEND", "NOOP"}
 RANGED_TAINT = 16          # words after an indexed write's base that it may hit
-INTERP_TAINT = 6           # interpretive store: up to a vector
 
 
 def sign_of(v: int) -> str:
@@ -124,9 +122,8 @@ class SignRanges:
         for nid, n in cfg.nodes.items():
             e = self.eff[nid]
             if n.kind == "interp":
-                for a in sorted(e.writes):
-                    for x in range(a, a + INTERP_TAINT):
-                        self.writers.setdefault(x, []).append((nid, x == a))
+                for a in sorted(e.writes | e.maybe_writes):
+                    self.writers.setdefault(a, []).append((nid, a in e.writes))
             else:
                 for a in e.writes:
                     self.writers.setdefault(a, []).append((nid, True))

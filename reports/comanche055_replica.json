@@ -246,11 +246,11 @@
  ],
  "phase_changes": {
   "counts": {
-   "old setting": 13036,
-   "alarm 1107": 6158,
-   "new setting": 1302,
-   "silent": 345,
-   "as between instructions": 76
+   "old setting": 12114,
+   "alarm 1107": 5621,
+   "new setting": 1213,
+   "silent": 331,
+   "as between instructions": 63
   },
   "sites": 138,
   "silent": [
@@ -936,7 +936,6 @@
     "word": "PHSNAME5",
     "effect": "relaunches address 0",
     "previous": [
-     "P40-P47.agc:1668",
      "P40-P47.agc:772",
      "P40-P47.agc:806"
     ]
@@ -947,7 +946,6 @@
     "word": "PHSBB5",
     "effect": "relaunches the wrong code",
     "previous": [
-     "P40-P47.agc:1668",
      "P40-P47.agc:772",
      "P40-P47.agc:806"
     ]
@@ -1034,50 +1032,6 @@
     "effect": "relaunches the wrong code",
     "previous": [
      "P40-P47.agc:631"
-    ]
-   },
-   {
-    "where": "P40-P47.agc:772",
-    "at": "PHASE_TABLE_MAINTENANCE.agc:394",
-    "word": "PHSNAME5",
-    "effect": "relaunches address 0",
-    "previous": [
-     "P40-P47.agc:1668",
-     "P40-P47.agc:772",
-     "P40-P47.agc:806"
-    ]
-   },
-   {
-    "where": "P40-P47.agc:772",
-    "at": "PHASE_TABLE_MAINTENANCE.agc:394",
-    "word": "PHSBB5",
-    "effect": "relaunches the wrong code",
-    "previous": [
-     "P40-P47.agc:1668",
-     "P40-P47.agc:772",
-     "P40-P47.agc:806"
-    ]
-   },
-   {
-    "where": "P40-P47.agc:806",
-    "at": "PHASE_TABLE_MAINTENANCE.agc:394",
-    "word": "PHSNAME5",
-    "effect": "relaunches address 0",
-    "previous": [
-     "P40-P47.agc:1668",
-     "P40-P47.agc:772",
-     "P40-P47.agc:806"
-    ]
-   },
-   {
-    "where": "P40-P47.agc:806",
-    "at": "PHASE_TABLE_MAINTENANCE.agc:394",
-    "word": "PHSBB5",
-    "effect": "relaunches the wrong code",
-    "previous": [
-     "P40-P47.agc:1668",
-     "P40-P47.agc:772",
-     "P40-P47.agc:806"
     ]
    },
    {
@@ -1653,154 +1607,15 @@
   "phase_change": {
    "where": "INTEGRATION_INITIALIZATION.agc:647",
    "cycles": 141,
-   "points": 240,
+   "points": 1680,
    "seen": {
-    "between": 209,
-    "erased": 30,
-    "torn": 1
+    "between": 1452,
+    "erased": 222,
+    "torn": 6
    },
    "unpredicted": [],
    "predicted": 41,
-   "never_seen": [
-    [
-     "erased",
-     [
-      [
-       56,
-       -1
-      ],
-      [
-       59,
-       8195
-      ]
-     ]
-    ],
-    [
-     "erased",
-     [
-      [
-       51,
-       1674
-      ],
-      [
-       52,
-       11267
-      ],
-      [
-       59,
-       11267
-      ],
-      [
-       493,
-       -1
-      ]
-     ]
-    ],
-    [
-     "erased",
-     [
-      [
-       51,
-       1674
-      ],
-      [
-       52,
-       11267
-      ],
-      [
-       59,
-       11267
-      ],
-      [
-       801,
-       -1
-      ]
-     ]
-    ],
-    [
-     "erased",
-     [
-      [
-       51,
-       1674
-      ],
-      [
-       52,
-       11267
-      ],
-      [
-       53,
-       -1
-      ],
-      [
-       59,
-       11267
-      ],
-      [
-       800,
-       1674
-      ],
-      [
-       801,
-       11267
-      ]
-     ]
-    ],
-    [
-     "erased",
-     [
-      [
-       51,
-       1674
-      ],
-      [
-       52,
-       11267
-      ],
-      [
-       59,
-       11267
-      ],
-      [
-       492,
-       -1
-      ],
-      [
-       800,
-       1674
-      ],
-      [
-       801,
-       11267
-      ]
-     ]
-    ],
-    [
-     "between",
-     [
-      [
-       51,
-       1674
-      ],
-      [
-       52,
-       11267
-      ],
-      [
-       59,
-       9216
-      ],
-      [
-       800,
-       1674
-      ],
-      [
-       801,
-       11267
-      ]
-     ]
-    ]
-   ]
+   "never_seen": []
   },
   "erased": [
    {
@@ -1895,8 +1710,8 @@
    }
   ],
   "tears": {
-   "replayed": 23,
-   "confirmed": 23,
+   "replayed": 21,
+   "confirmed": 21,
    "inconclusive": [],
    "failed": []
   }

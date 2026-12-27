@@ -1,4 +1,4 @@
-"""Command line: agclift asm | diff | lift | restart | datalog | confirm | model | timing | replica."""
+"""Command line: agclift asm | diff | lift | restart | datalog | confirm | model | timing | replica | interp."""
 
 from __future__ import annotations
 
@@ -139,6 +139,21 @@ def cmd_replica(args) -> int:
     return 0
 
 
+def cmd_interp(args) -> int:
+    from .interp import report
+    from .lift.cfg import CFG
+    from .lift.program import Program
+    name = os.path.basename(os.path.normpath(args.source))
+    res = report.interp(CFG(Program.from_source(_main_path(args.source), name)), args.trials)
+    os.makedirs(args.out, exist_ok=True)
+    md, js = (os.path.join(args.out, f"{name.lower()}_interp{x}") for x in (".md", ".json"))
+    report.write(res, md, js)
+    c = res["check"]
+    print(f"{c['instructions']} interpretive instructions, {c['runs']} runs: {len(c['failed'])} disagree")
+    print(f"wrote {md} and {js}")
+    return 1 if c["failed"] else 0
+
+
 def cmd_restart(args) -> int:
     from .lift.program import Program
     from .restart import report
@@ -219,6 +234,12 @@ def main(argv=None) -> int:
     p.add_argument("--stride", type=int, default=1, help="try every nth time pulse of the replica's phase change")
     p.add_argument("--no-gates", action="store_true", help="only the emulator sweeps")
     p.set_defaults(fn=cmd_replica)
+    p = sub.add_parser("interp", help="check the interpretive language's definition against the program's own "
+                       "interpreter on yaAGC, and report the mode analysis (needs yaAGC sources)")
+    p.add_argument("source")
+    p.add_argument("-o", "--out", default="reports")
+    p.add_argument("--trials", type=int, default=4, help="random states per instruction and mode")
+    p.set_defaults(fn=cmd_interp)
     p = sub.add_parser("datalog", help="export restart facts, run restart.dl, cross-check with the Python analysis")
     p.add_argument("source")
     p.add_argument("-o", "--out", required=True, help="directory for facts/ and restart.dl")

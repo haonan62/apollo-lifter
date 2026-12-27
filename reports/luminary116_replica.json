@@ -242,10 +242,10 @@
  ],
  "phase_changes": {
   "counts": {
-   "old setting": 20533,
-   "alarm 1107": 6149,
-   "silent": 969,
-   "new setting": 2737,
+   "old setting": 20169,
+   "alarm 1107": 5996,
+   "silent": 954,
+   "new setting": 2692,
    "as between instructions": 24
   },
   "sites": 130,
@@ -285,8 +285,7 @@
      "P34-P35,_P74-P75.agc:964",
      "P34-P35,_P74-P75.agc:970",
      "P40-P47.agc:261",
-     "THE_LUNAR_LANDING.agc:208",
-     "THE_LUNAR_LANDING.agc:294"
+     "THE_LUNAR_LANDING.agc:208"
     ]
    },
    {
@@ -303,8 +302,7 @@
      "P34-P35,_P74-P75.agc:964",
      "P34-P35,_P74-P75.agc:970",
      "P40-P47.agc:261",
-     "THE_LUNAR_LANDING.agc:208",
-     "THE_LUNAR_LANDING.agc:294"
+     "THE_LUNAR_LANDING.agc:208"
     ]
    },
    {
@@ -340,8 +338,7 @@
      "P34-P35,_P74-P75.agc:964",
      "P34-P35,_P74-P75.agc:970",
      "P40-P47.agc:261",
-     "THE_LUNAR_LANDING.agc:208",
-     "THE_LUNAR_LANDING.agc:294"
+     "THE_LUNAR_LANDING.agc:208"
     ]
    },
    {
@@ -356,8 +353,7 @@
      "P34-P35,_P74-P75.agc:964",
      "P34-P35,_P74-P75.agc:970",
      "P40-P47.agc:261",
-     "THE_LUNAR_LANDING.agc:208",
-     "THE_LUNAR_LANDING.agc:294"
+     "THE_LUNAR_LANDING.agc:208"
     ]
    },
    {
@@ -1776,8 +1772,7 @@
     "effect": "relaunches address 0",
     "previous": [
      "P34-P35,_P74-P75.agc:964",
-     "P34-P35,_P74-P75.agc:970",
-     "THE_LUNAR_LANDING.agc:294"
+     "P34-P35,_P74-P75.agc:970"
     ]
    },
    {
@@ -1787,8 +1782,7 @@
     "effect": "relaunches the wrong code",
     "previous": [
      "P34-P35,_P74-P75.agc:964",
-     "P34-P35,_P74-P75.agc:970",
-     "THE_LUNAR_LANDING.agc:294"
+     "P34-P35,_P74-P75.agc:970"
     ]
    },
    {
@@ -1807,8 +1801,7 @@
     "effect": "relaunches address 0",
     "previous": [
      "P34-P35,_P74-P75.agc:964",
-     "P34-P35,_P74-P75.agc:970",
-     "THE_LUNAR_LANDING.agc:294"
+     "P34-P35,_P74-P75.agc:970"
     ]
    },
    {
@@ -1818,8 +1811,7 @@
     "effect": "relaunches the wrong code",
     "previous": [
      "P34-P35,_P74-P75.agc:964",
-     "P34-P35,_P74-P75.agc:970",
-     "THE_LUNAR_LANDING.agc:294"
+     "P34-P35,_P74-P75.agc:970"
     ]
    },
    {
@@ -2463,37 +2455,6 @@
     ]
    },
    {
-    "where": "THE_LUNAR_LANDING.agc:294",
-    "at": "PHASE_TABLE_MAINTENANCE.agc:262",
-    "word": "PHSPRDT4",
-    "effect": "relaunches it as the other kind of job",
-    "previous": [
-     "P32-P35,_P72-P75.agc:1387"
-    ]
-   },
-   {
-    "where": "THE_LUNAR_LANDING.agc:294",
-    "at": "PHASE_TABLE_MAINTENANCE.agc:400",
-    "word": "PHSNAME4",
-    "effect": "relaunches address 0",
-    "previous": [
-     "P34-P35,_P74-P75.agc:964",
-     "P34-P35,_P74-P75.agc:970",
-     "THE_LUNAR_LANDING.agc:294"
-    ]
-   },
-   {
-    "where": "THE_LUNAR_LANDING.agc:294",
-    "at": "PHASE_TABLE_MAINTENANCE.agc:400",
-    "word": "PHSBB4",
-    "effect": "relaunches the wrong code",
-    "previous": [
-     "P34-P35,_P74-P75.agc:964",
-     "P34-P35,_P74-P75.agc:970",
-     "THE_LUNAR_LANDING.agc:294"
-    ]
-   },
-   {
     "where": "UPDATE_PROGRAM.agc:192",
     "at": "PHASE_TABLE_MAINTENANCE.agc:395",
     "word": "PHSPRDT6",
@@ -2601,277 +2562,15 @@
   "phase_change": {
    "where": "UPDATE_PROGRAM.agc:192",
    "cycles": 150,
-   "points": 256,
+   "points": 1788,
    "seen": {
-    "between": 227,
-    "erased": 28,
-    "torn": 1
+    "between": 1566,
+    "erased": 210,
+    "torn": 12
    },
    "unpredicted": [],
    "predicted": 49,
-   "never_seen": [
-    [
-     "erased",
-     [
-      [
-       53,
-       -1
-      ]
-     ]
-    ],
-    [
-     "erased",
-     [
-      [
-       49,
-       -1
-      ],
-      [
-       53,
-       3606
-      ],
-      [
-       59,
-       4099
-      ]
-     ]
-    ],
-    [
-     "erased",
-     [
-      [
-       50,
-       -1
-      ],
-      [
-       56,
-       12288
-      ],
-      [
-       59,
-       8195
-      ]
-     ]
-    ],
-    [
-     "erased",
-     [
-      [
-       50,
-       450
-      ],
-      [
-       51,
-       -1
-      ],
-      [
-       52,
-       4162
-      ],
-      [
-       56,
-       12288
-      ],
-      [
-       59,
-       8195
-      ]
-     ]
-    ],
-    [
-     "erased",
-     [
-      [
-       49,
-       -1
-      ],
-      [
-       50,
-       450
-      ],
-      [
-       51,
-       1979
-      ],
-      [
-       52,
-       4162
-      ],
-      [
-       56,
-       12288
-      ],
-      [
-       59,
-       4099
-      ]
-     ]
-    ],
-    [
-     "erased",
-     [
-      [
-       49,
-       -1
-      ],
-      [
-       50,
-       450
-      ],
-      [
-       51,
-       1979
-      ],
-      [
-       52,
-       4162
-      ],
-      [
-       56,
-       12288
-      ],
-      [
-       59,
-       4099
-      ],
-      [
-       500,
-       450
-      ],
-      [
-       565,
-       12288
-      ]
-     ]
-    ],
-    [
-     "torn",
-     [
-      [
-       50,
-       450
-      ],
-      [
-       51,
-       1979
-      ],
-      [
-       52,
-       4162
-      ],
-      [
-       56,
-       12288
-      ],
-      [
-       59,
-       4099
-      ],
-      [
-       500,
-       450
-      ],
-      [
-       565,
-       12288
-      ],
-      [
-       809,
-       4162
-      ]
-     ]
-    ],
-    [
-     "erased",
-     [
-      [
-       49,
-       -1
-      ],
-      [
-       50,
-       450
-      ],
-      [
-       51,
-       1979
-      ],
-      [
-       52,
-       4162
-      ],
-      [
-       56,
-       12288
-      ],
-      [
-       59,
-       4099
-      ],
-      [
-       500,
-       450
-      ],
-      [
-       565,
-       12288
-      ],
-      [
-       808,
-       1979
-      ],
-      [
-       809,
-       4162
-      ]
-     ]
-    ],
-    [
-     "between",
-     [
-      [
-       50,
-       450
-      ],
-      [
-       51,
-       1979
-      ],
-      [
-       52,
-       4162
-      ],
-      [
-       56,
-       12288
-      ],
-      [
-       59,
-       4096
-      ],
-      [
-       499,
-       32317
-      ],
-      [
-       500,
-       450
-      ],
-      [
-       565,
-       12288
-      ],
-      [
-       808,
-       1979
-      ],
-      [
-       809,
-       4162
-      ]
-     ]
-    ]
-   ]
+   "never_seen": []
   },
   "erased": [
    {
@@ -2971,8 +2670,8 @@
    }
   ],
   "tears": {
-   "replayed": 31,
-   "confirmed": 31,
+   "replayed": 28,
+   "confirmed": 28,
    "inconclusive": [],
    "failed": []
   }

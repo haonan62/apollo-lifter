@@ -568,42 +568,6 @@
   {
    "kind": "wrong-code",
    "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "P40-P47.agc:772",
-   "label": "UPDATEVG +15",
-   "group": 5,
-   "after_write": [
-    "PHSBB5"
-   ],
-   "previous": [
-    "P40-P47.agc:1668"
-   ],
-   "seen": [
-    "TRIMONLY +11"
-   ],
-   "exposed": [],
-   "new": "UPDATEVG +17"
-  },
-  {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "P40-P47.agc:806",
-   "label": "SURELY.9 +5",
-   "group": 5,
-   "after_write": [
-    "PHSBB5"
-   ],
-   "previous": [
-    "P40-P47.agc:1668"
-   ],
-   "seen": [
-    "TRIMONLY +11"
-   ],
-   "exposed": [],
-   "new": "SURELY.9 +8"
-  },
-  {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
    "where": "P40-P47.agc:868",
    "label": "SERVXT +29",
    "group": 5,
@@ -775,6 +739,7 @@
     "UPDATEVG +17 (EBANK 7)"
    ],
    "exposed": [
+    "SURELY.9 +8: CA DAPDATR1 at P40-P47.agc:1687",
     "UPDATEVG +17: CA NBRCYCLP at P40-P47.agc:775"
    ],
    "new": "SERVXT +32"
@@ -858,7 +823,6 @@
     "-PHASE6"
    ],
    "previous": [
-    "P40-P47.agc:1121",
     "P40-P47.agc:133",
     "any other phase"
    ],
@@ -911,7 +875,6 @@
     "-PHASE6"
    ],
    "previous": [
-    "P40-P47.agc:1121",
     "P40-P47.agc:133",
     "any other phase"
    ],
@@ -1046,20 +1009,20 @@
   }
  ],
  "replay": {
-  "replayed": 67,
-  "confirmed": 67,
+  "replayed": 65,
+  "confirmed": 65,
   "inconclusive": [],
   "failed": []
  },
  "tear_stats": {
   "sites": 138,
-  "pairs": 892,
-  "cuts": 3899,
-  "silent_cuts": 99,
+  "pairs": 839,
+  "cuts": 3646,
+  "silent_cuts": 95,
   "undecided": 0
  },
  "static_r0c": {
-  "both": 18,
+  "both": 16,
   "only_static": [],
   "only_model": []
  }

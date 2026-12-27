@@ -32,7 +32,8 @@ def to_markdown(res: dict) -> str:
          "other interrupts. *Lost* means a run in which a real interrupt lands between the job's read and its "
          "write-back ends in a state that neither running order gives; the interrupt applies the effect of the "
          "program's own writer. Which programs are active together in a mission is not known, so a lost update "
-         "is possible, not certain to occur.", "", "## Lost updates (R11)", ""]
+         "is possible, not certain to occur. A flag may also hold the writer off: `TICKTEST` leaves `TFF` and "
+         "`-TPER` alone until the job has set `V82FLAGS`, which it does after its write.", "", "## Lost updates (R11)", ""]
     c = Counter(r["verdict"] for r in res["races"])
     L += [f"- **{v}** ({c[v]}): {MEANING[v]}" for v in MEANING if c[v]]
     L.append("")

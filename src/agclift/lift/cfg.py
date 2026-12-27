@@ -10,6 +10,7 @@ Edge kinds:
   branch    conditional or unconditional jump
   skip      CCS skip, TS overflow skip
   call      to a subroutine entry (the matching return points get `ret` edges)
+  return    to the caller (RVQ, TC Q, a jump through a saved QPRET); no target
   ret       from a call site to where the callee comes back
   table     one target of an INDEX-modified jump
   interp    basic code entering the interpreter (TC INTPRET)
@@ -23,6 +24,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, field
+from functools import cached_property
 
 from ..asm import tables as T
 from .conventions import CONVENTIONS, Conv, phaschng_inline, poly_inline
@@ -36,6 +38,8 @@ INTERRUPT_VECTORS = {
     0o4024: "KEYRUPT1", 0o4030: "KEYRUPT2", 0o4034: "UPRUPT", 0o4040: "DOWNRUPT",
     0o4044: "RADARUPT", 0o4050: "HANDRUPT",
 }
+
+QPRET = 42                   # the interpreter's return address, in the work area
 
 # Interpretive control ops.
 I_GOTO = {"GOTO"}
@@ -76,6 +80,7 @@ class Node:
     succ: list[Edge] = field(default_factory=list)
     callee: str | None = None         # convention name for calls into known routines
     events: list[Event] = field(default_factory=list)
+    modes: frozenset = frozenset()    # interp: MPAC modes it may start in (interp.modes); empty: not analysed
     indexed: bool = False             # basic: modified by a preceding INDEX
 
     @property
@@ -519,9 +524,47 @@ class CFG:
             return None, True     # erasable operand: transfer through the address stored there
         return t, False
 
+    @cached_property
+    def saved_returns(self) -> set[int]:
+        """Words that hold a return address: QPRET, and what STQ saves it in. A transfer
+        through one (`GOTO QSAVE`, `STCALL X / QSAVE`) returns to this routine's caller."""
+        out = {QPRET}
+        for w in self.prog.words.values():
+            if w.kind == "interp_operand" and w.target is not None:
+                slots = [nm for nm in w.interp for _ in range(T.INTERP[nm].nops if nm in T.INTERP else 0)]
+                if 0 <= w.slot < len(slots) and slots[w.slot] in ("STQ", "ITA"):
+                    out.add(w.target)
+        return out
+
+    @cached_property
+    def _index_targets(self) -> dict[tuple[int, str], list[int]]:
+        """(index register, source file) -> code addresses AXT puts there, for `GOTO X1`."""
+        out: dict = {}
+        for w in self.prog.words.values():
+            if w.kind != "interp_operand" or w.target is None:
+                continue
+            slots = [nm for nm in w.interp for _ in range(T.INTERP[nm].nops if nm in T.INTERP else 0)]
+            nm = slots[w.slot] if 0 <= w.slot < len(slots) else ""
+            t = loc_of_fixed_pseudo(w.target)
+            tw = self.prog.word(t) if t is not None else None
+            if nm in ("AXT,1", "AXT,2") and tw is not None and tw.kind in ("interp_op", "store"):
+                out.setdefault((QPRET - 4 + (nm[-1] == "2"), w.line.file), []).append(t)
+        return {k: sorted(set(v)) for k, v in out.items()}
+
+    def _returns(self, oloc: int | None) -> bool:
+        w = self.prog.word(oloc) if oloc is not None else None
+        return w is not None and w.kind == "interp_operand" and w.target in self.saved_returns
+
     def _interp_edges(self, node: Node, nm: str, opnds: list[int], nxt: NodeId, after: int) -> None:
         opnds = list(opnds) + [None, None]
         def tgt_edge(oloc: int | None, kind: str) -> None:
+            w = self.prog.word(oloc) if oloc is not None else None
+            via = self._index_targets.get((w.target, w.line.file), []) if w is not None else []
+            node.succ.extend(Edge((t, 0), "table", f"{nm} through an index register") for t in via)
+            if self._returns(oloc):
+                node.succ.append(Edge(None, "return", f"{nm} through a saved QPRET"))
+            if via or self._returns(oloc):
+                return
             if oloc is None:
                 node.succ.append(Edge(None, "computed", f"{nm} push-down"))
                 self.unresolved.append((node.id, f"interpretive {nm} target from push-down"))
@@ -537,7 +580,8 @@ class CFG:
             tgt_edge(opnds[0], "branch")
         elif nm in I_CALL:
             tgt_edge(opnds[0], "call")
-            node.succ.append(Edge(nxt, "ret"))
+            if not self._returns(opnds[0]):
+                node.succ.append(Edge(nxt, "ret"))
         elif nm in I_RETURN:
             node.succ.append(Edge(None, "return"))
         elif nm in I_EXIT:
@@ -575,6 +619,9 @@ class CFG:
             n.succ.append(Edge((loc + 2 if has else loc + 1, 0), "fall"))
         elif op == "STCALL":
             n = self._add(Node((loc, 0), "interp", op, operands=[loc + 1]))
+            if self._returns(loc + 1):
+                n.succ.append(Edge(None, "return", "STCALL through a saved QPRET"))
+                return
             t, _ = self._operand_target(loc + 1)
             n.succ.append(Edge((t, 0) if t is not None else None, "call"))
             if t is None:

@@ -146,11 +146,11 @@ Assumes: phases are not negative (R9).
 
 The refuted contracts (M4, M5) say such tears are possible in general. These are the program's own phase changes where one is possible, given the settings the phase flow allows before them.
 
-- 130 sites, 1054 (site, previous setting) pairs, 4823 restart points, 201 silent, 0 undecided
-- Against the static R0c check: 26 in both, 0 only static, 0 only here
-- Replayed on yaAGC (half of the `PHSNAME` DXCH, then a GOJAM): 190 of 190 start the code and EBANK predicted, 0 inconclusive, 0 contradict it
+- 130 sites, 1037 (site, previous setting) pairs, 4741 restart points, 197 silent, 0 undecided
+- Against the static R0c check: 23 in both, 0 only static, 0 only here
+- Replayed on yaAGC (half of the `PHSNAME` DXCH, then a GOJAM): 186 of 186 start the code and EBANK predicted, 0 inconclusive, 0 contradict it
 
-### wrong-code (26): relaunches code that is neither the old nor the new restart point
+### wrong-code (23): relaunches code that is neither the old nor the new restart point
 
 | Site | Group | Last word written | Previous settings | Would relaunch | Instead of |
 |---|---|---|---|---|---|
@@ -177,9 +177,6 @@ The refuted contracts (M4, M5) say such tears are possible in general. These are
 | `P20-P25.agc:696` (R22LEM96 +3) | 2 | PHSBB2 | `INTEGRATION_INITIALIZATION.agc:1091`, `INTEGRATION_INITIALIZATION.agc:615`, `INTEGRATION_INITIALIZATION.agc:796` +3 | `P20LEMB3 +9`, `P20LEMC1 +11`, `R21SRCH` +3 | `R22LEM96 +5` |
 | `P20-P25.agc:879` (R21SRCH) | 2 | PHSBB2 | `INTEGRATION_INITIALIZATION.agc:1091`, `INTEGRATION_INITIALIZATION.agc:615`, `INTEGRATION_INITIALIZATION.agc:796` +2 | `P20LEMB3 +9`, `P20LEMC1 +11`, `R23LEM11 +8` +2 | `R21SRCH +2` |
 | `P20-P25.agc:968` (R21DISP) | 2 | PHSBB2 | `INTEGRATION_INITIALIZATION.agc:1091`, `INTEGRATION_INITIALIZATION.agc:615`, `INTEGRATION_INITIALIZATION.agc:796` +2 | `P20LEMB3 +9`, `P20LEMC1 +11`, `R23LEM11 +8` +2 | `R21DISP +2` |
-| `P34-P35,_P74-P75.agc:964` (N45PROC +4) | 4 | PHSBB4 | `THE_LUNAR_LANDING.agc:294` | `NOPIE +11` | `N45PROC +6` |
-| `P34-P35,_P74-P75.agc:970` (CLUPDATE +2) | 4 | PHSBB4 | `THE_LUNAR_LANDING.agc:294` | `NOPIE +11` | `CLUPDATE +4` |
-| `THE_LUNAR_LANDING.agc:294` (LANDJUNK) | 4 | PHSBB4 | `P34-P35,_P74-P75.agc:964`, `P34-P35,_P74-P75.agc:970` | `LRHJOB`, `LRHJOB +6` | `LANDJUNK +2` |
 
 ### wrong-ebank (5): relaunches the old restart point with the new one's EBANK
 

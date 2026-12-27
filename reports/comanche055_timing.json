@@ -853,7 +853,7 @@
    "verdict": "not replayed",
    "replay": {
     "verdict": "not replayed",
-    "note": "the window runs interpretive code"
+    "note": "the writers change nothing in the states tried"
    },
    "writers": [
     {
@@ -873,10 +873,37 @@
    "how": "runs from job entry V82GON1",
    "observed": "not run",
    "restart_code": false,
-   "verdict": "not replayed",
+   "verdict": "lost",
    "replay": {
-    "verdict": "not replayed",
-    "note": "the window runs interpretive code"
+    "verdict": "lost",
+    "generic_writer": true,
+    "writers_lost": [
+     "bit 1",
+     "bit 10",
+     "bit 11",
+     "bit 12",
+     "bit 13",
+     "bit 14",
+     "bit 15",
+     "bit 2",
+     "bit 3",
+     "bit 4",
+     "bit 5",
+     "bit 6",
+     "bit 7",
+     "bit 8",
+     "bit 9"
+    ],
+    "writers_tried": 15,
+    "read_to_write_mct": 195,
+    "exposed_mct": 130,
+    "deferred": false,
+    "starts_at": "R30.agc:229",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": "",
+    "interpretive": true
    },
    "writers": [
     {
@@ -899,7 +926,7 @@
    "verdict": "not replayed",
    "replay": {
     "verdict": "not replayed",
-    "note": "the window runs interpretive code"
+    "note": "the writers change nothing in the states tried"
    },
    "writers": [
     {
@@ -919,10 +946,37 @@
    "how": "runs from job entry V82GON1",
    "observed": "not run",
    "restart_code": false,
-   "verdict": "not replayed",
+   "verdict": "lost",
    "replay": {
-    "verdict": "not replayed",
-    "note": "the window runs interpretive code"
+    "verdict": "lost",
+    "generic_writer": true,
+    "writers_lost": [
+     "bit 1",
+     "bit 10",
+     "bit 11",
+     "bit 12",
+     "bit 13",
+     "bit 14",
+     "bit 15",
+     "bit 2",
+     "bit 3",
+     "bit 4",
+     "bit 5",
+     "bit 6",
+     "bit 7",
+     "bit 8",
+     "bit 9"
+    ],
+    "writers_tried": 15,
+    "read_to_write_mct": 195,
+    "exposed_mct": 130,
+    "deferred": false,
+    "starts_at": "R30.agc:240",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": "",
+    "interpretive": true
    },
    "writers": [
     {
@@ -942,10 +996,23 @@
    "how": "runs from job entry ATERJOB",
    "observed": "not run",
    "restart_code": false,
-   "verdict": "not replayed",
+   "verdict": "lost",
    "replay": {
-    "verdict": "not replayed",
-    "note": "the window runs interpretive code"
+    "verdict": "lost",
+    "generic_writer": false,
+    "writers_lost": [
+     "RCS-CSM_DIGITAL_AUTOPILOT.agc:466"
+    ],
+    "writers_tried": 1,
+    "read_to_write_mct": 215,
+    "exposed_mct": 63,
+    "deferred": false,
+    "starts_at": "P11.agc:670",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": "",
+    "interpretive": true
    },
    "writers": [
     {
@@ -975,6 +1042,110 @@
     {
      "where": "RCS-CSM_DIGITAL_AUTOPILOT.agc:951",
      "from": "RCSATT"
+    }
+   ]
+  },
+  {
+   "word": "AK1",
+   "kind": "data",
+   "read": "P11.agc:670",
+   "label": "STEERSAT +1",
+   "write": "P11.agc:673",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry ATERJOB",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": true,
+    "writers_lost": [
+     "bit 1",
+     "bit 10",
+     "bit 11",
+     "bit 12",
+     "bit 13",
+     "bit 14",
+     "bit 15",
+     "bit 2",
+     "bit 3",
+     "bit 4",
+     "bit 5",
+     "bit 6",
+     "bit 7",
+     "bit 8",
+     "bit 9"
+    ],
+    "writers_tried": 15,
+    "read_to_write_mct": 215,
+    "exposed_mct": 76,
+    "deferred": false,
+    "starts_at": "P11.agc:670",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": "",
+    "interpretive": true
+   },
+   "writers": [
+    {
+     "where": "EXTENDED_VERBS.agc:595",
+     "from": "ATTCK1"
+    },
+    {
+     "where": "RCS-CSM_DIGITAL_AUTOPILOT.agc:927",
+     "from": "RCSATT"
+    }
+   ]
+  },
+  {
+   "word": "AK2",
+   "kind": "data",
+   "read": "P11.agc:670",
+   "label": "STEERSAT +1",
+   "write": "P11.agc:673",
+   "certain": false,
+   "enabled": "yes",
+   "how": "runs from job entry ATERJOB",
+   "observed": "not run",
+   "restart_code": false,
+   "verdict": "lost",
+   "replay": {
+    "verdict": "lost",
+    "generic_writer": true,
+    "writers_lost": [
+     "bit 1",
+     "bit 10",
+     "bit 11",
+     "bit 12",
+     "bit 13",
+     "bit 14",
+     "bit 15",
+     "bit 2",
+     "bit 3",
+     "bit 4",
+     "bit 5",
+     "bit 6",
+     "bit 7",
+     "bit 8",
+     "bit 9"
+    ],
+    "writers_tried": 15,
+    "read_to_write_mct": 215,
+    "exposed_mct": 85,
+    "deferred": false,
+    "starts_at": "P11.agc:670",
+    "calls": [],
+    "only_if": "",
+    "own_inhint": false,
+    "note": "",
+    "interpretive": true
+   },
+   "writers": [
+    {
+     "where": "EXTENDED_VERBS.agc:597",
+     "from": "ATTCK1"
     }
    ]
   },
@@ -1122,7 +1293,7 @@
    }
   ],
   "tbase_late_found": 9,
-  "torn_name_sites": 18,
+  "torn_name_sites": 16,
   "requests": [
    {
     "code": "R3-unprotected",

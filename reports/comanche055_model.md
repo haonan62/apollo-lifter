@@ -146,11 +146,11 @@ Assumes: phases are not negative (R9).
 
 The refuted contracts (M4, M5) say such tears are possible in general. These are the program's own phase changes where one is possible, given the settings the phase flow allows before them.
 
-- 138 sites, 892 (site, previous setting) pairs, 3899 restart points, 99 silent, 0 undecided
-- Against the static R0c check: 18 in both, 0 only static, 0 only here
-- Replayed on yaAGC (half of the `PHSNAME` DXCH, then a GOJAM): 67 of 67 start the code and EBANK predicted, 0 inconclusive, 0 contradict it
+- 138 sites, 839 (site, previous setting) pairs, 3646 restart points, 95 silent, 0 undecided
+- Against the static R0c check: 16 in both, 0 only static, 0 only here
+- Replayed on yaAGC (half of the `PHSNAME` DXCH, then a GOJAM): 65 of 65 start the code and EBANK predicted, 0 inconclusive, 0 contradict it
 
-### wrong-code (18): relaunches code that is neither the old nor the new restart point
+### wrong-code (16): relaunches code that is neither the old nor the new restart point
 
 | Site | Group | Last word written | Previous settings | Would relaunch | Instead of |
 |---|---|---|---|---|---|
@@ -164,8 +164,6 @@ The refuted contracts (M4, M5) say such tears are possible in general. These are
 | `P20-P25.agc:277` (P22OVER +1) | 2 | PHSBB2 | `INTEGRATION_INITIALIZATION.agc:1186`, `INTEGRATION_INITIALIZATION.agc:647`, `INTEGRATION_INITIALIZATION.agc:836` +1 | `9DWAAB +2`, `9DWNEXEP +5`, `S22F244 +24` +1 | `P22OVER +3` |
 | `P20-P25.agc:2993` (R23.2 +4) | 2 | PHSBB2 | `INTEGRATION_INITIALIZATION.agc:1186`, `INTEGRATION_INITIALIZATION.agc:647`, `INTEGRATION_INITIALIZATION.agc:836` +1 | `HORIZ.1 +14`, `JCAXIS +5`, `R23.3 +4` +1 | `R23.2 +6` |
 | `P40-P47.agc:1668` (SPBIT1 +11) | 5 | PHSBB5 | `P40-P47.agc:772`, `P40-P47.agc:806` | `CORCOPY +5`, `ENABL1 +1` | `SPBIT1 +13` |
-| `P40-P47.agc:772` (UPDATEVG +15) | 5 | PHSBB5 | `P40-P47.agc:1668` | `TRIMONLY +11` | `UPDATEVG +17` |
-| `P40-P47.agc:806` (SURELY.9 +5) | 5 | PHSBB5 | `P40-P47.agc:1668` | `TRIMONLY +11` | `SURELY.9 +8` |
 | `P40-P47.agc:868` (SERVXT +29) | 5 | PHSBB5 | `P40-P47.agc:1668` | `TRIMONLY +11` | `SERVXT +32` |
 | `P40-P47.agc:977` (V99E) | 4 | PHSBB4 | `P30,P37.agc:82` | `SETUPDYN +2` | `V99EJOB` |
 | `P40-P47.agc:986` (V99T) | 4 | PHSBB4 | `P30,P37.agc:82` | `SETUPDYN +2` | `V99TJOB` |
@@ -179,7 +177,7 @@ The refuted contracts (M4, M5) say such tears are possible in general. These are
 |---|---|---|---|---|---|---|
 | `INTEGRATION_INITIALIZATION.agc:1177` (INTWAKUP +5) | 6 | PHSBB6 | `UPDATE_PROGRAM.agc:361`, `UPDATE_PROGRAM.agc:405`, `UPDATE_PROGRAM.agc:414` +1 | `DELTAOK +5 (EBANK 0)`, `TIMEDIDR +16 (EBANK 0)`, `UPEND70 +28 (EBANK 0)` +1 | `INTWAKUP +7` | `UPWAKE +3: DAS TETCSM at UPDATE_PROGRAM.agc:520` |
 | `P11.agc:221` (REP11A +23) | 3 | PHSBB3 | `P11.agc:204` | `REP11A +13 (EBANK 7)` | `REP11A +26` | `REP11A +13: DXCH TEPHEM at P11.agc:211` |
-| `P40-P47.agc:868` (SERVXT +29) | 5 | PHSBB5 | `P40-P47.agc:772`, `P40-P47.agc:806` | `SURELY.9 +8 (EBANK 7)`, `UPDATEVG +17 (EBANK 7)` | `SERVXT +32` | `UPDATEVG +17: CA NBRCYCLP at P40-P47.agc:775` |
+| `P40-P47.agc:868` (SERVXT +29) | 5 | PHSBB5 | `P40-P47.agc:772`, `P40-P47.agc:806` | `SURELY.9 +8 (EBANK 7)`, `UPDATEVG +17 (EBANK 7)` | `SERVXT +32` | `SURELY.9 +8: CA DAPDATR1 at P40-P47.agc:1687`, `UPDATEVG +17: CA NBRCYCLP at P40-P47.agc:775` |
 | `UPDATE_PROGRAM.agc:361` (UPWAKE +1) | 6 | PHSBB6 | `INTEGRATION_INITIALIZATION.agc:1177` | `INTWAKUP +7 (EBANK 3)` | `UPWAKE +3` | not found |
 | `UPDATE_PROGRAM.agc:514` (UPEND70 +11) | 6 | PHSBB6 | `INTEGRATION_INITIALIZATION.agc:1177` | `INTWAKUP +7 (EBANK 3)` | `UPEND70 +13` | not found |
 
@@ -189,10 +187,10 @@ The refuted contracts (M4, M5) say such tears are possible in general. These are
 |---|---|---|---|---|---|
 | `CM_ENTRY_DIGITAL_AUTOPILOT.agc:283` (CM/DAP2C +25) | 6 | -PHASE6 | `any other phase` | table phase |  |
 | `P11.agc:242` (REP11A +38) | 4 | -PHASE4 | `IMU_CALIBRATION_AND_ALIGNMENT.agc:510`, `any other phase` | table phase |  |
-| `P30,P37.agc:82` (COMPTGO +10) | 6 | -PHASE6 | `P40-P47.agc:1121`, `P40-P47.agc:133`, `any other phase` | table phase |  |
+| `P30,P37.agc:82` (COMPTGO +10) | 6 | -PHASE6 | `P40-P47.agc:133`, `any other phase` | table phase |  |
 | `P40-P47.agc:1136` (V99FLASH +2) | 4 | -PHASE4 | `P40-P47.agc:1121`, `any other phase` | table phase |  |
 | `P40-P47.agc:133` (TRIMONLY +14) | 6 | -PHASE6 | `P30,P37.agc:82`, `P40-P47.agc:297`, `any other phase` | table phase |  |
-| `P40-P47.agc:297` (P41/DSP +9) | 6 | -PHASE6 | `P40-P47.agc:1121`, `P40-P47.agc:133`, `any other phase` | table phase |  |
+| `P40-P47.agc:297` (P41/DSP +9) | 6 | -PHASE6 | `P40-P47.agc:133`, `any other phase` | table phase |  |
 | `P40-P47.agc:497` (TIG-5 +6) | 4 | -PHASE4 | `P40-P47.agc:133`, `P40-P47.agc:168`, `P40-P47.agc:297` +2 | table phase |  |
 | `P40-P47.agc:631` (IMPLBURN +10) | 3 | -PHASE3 | `P40-P47.agc:1136`, `P40-P47.agc:497`, `any other phase` | table phase |  |
 | `P40-P47.agc:868` (SERVXT +29) | 3 | -PHASE3 | `any other phase` | table phase |  |

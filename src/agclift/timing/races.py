@@ -15,6 +15,9 @@ does the interrupt's write then get lost?
    serial order: writer first and then the job, or the job and then the writer.
    Comparing whole states also catches a job that acts on the old value and then
    clears the word (a lost RODCOUNT click), where the word alone looks right.
+   Interpretive windows run the same way (`replay_interp`), by the program's own
+   interpreter, from the dispatch of the reading instruction to the dispatch of
+   the one after the write.
 
 The writer's effect is its straight-line code (`CS X; MASK BIT; ADS X`) run in
 the emulator. When that depends on other state, single-bit changes stand in for
@@ -225,23 +228,163 @@ def _lead_in(an, th, path) -> list[int]:
     return out[::-1]
 
 
+def _writer_effects(an, race) -> tuple[dict, bool]:
+    effects = {}
+    for v in race["writers"]:
+        f = writer_effect(an.prog, v[0], race["addr"]) if an.cfg.nodes[v].kind == "basic" else None
+        if f is not None:
+            effects.setdefault(an.prog.where(v[0]), f)
+    if effects:
+        return effects, False
+    return {f"bit {b + 1}": (lambda v, b=b: v ^ (1 << b)) for b in range(15)}, True
+
+
+def _run_interp(sim, path, dispatch, resume, x, inject=None, effect=None, skip=frozenset()):
+    """Run the interpretive path from its first instruction, already set up in `sim`, until the
+    interpreter asks for the one after the last. As `_run`: (state or None, landing, trace),
+    with trace [(rope location, cycle, index of the interpretive instruction)]."""
+    lib, i, at = sim.lib, 0, None
+    trace = [(sim.loc, sim.mct, 0)]
+    if inject == 0:
+        lib.sim_request_interrupt(sim.h, RUPT)
+    last = sim.loc
+    for _ in range(60000):
+        sim.run(1)
+        if lib.sim_in_isr(sim.h):
+            if at is None:
+                at = len(trace) - 1
+                sim.set(x, effect(sim.get(x)))
+                lib.sim_jump(sim.h, resume, -1)
+            continue
+        l = sim.loc
+        if l == last or (l == resume and at is not None):
+            continue
+        last = l
+        if l in dispatch and l != trace[-1][0]:
+            pos = dispatch[l](sim)
+            if pos is not None:                       # about to decode another instruction
+                i += 1
+                if i == len(path):
+                    trace.append((l, sim.mct, i))
+                    return tuple(v for a, v in enumerate(sim.dump()) if a not in IGNORE and a not in skip), at, trace
+                if pos != path[i]:
+                    return None, at, trace
+        trace.append((l, sim.mct, i))
+        if len(trace) - 1 == inject:
+            lib.sim_request_interrupt(sim.h, RUPT)
+    return None, at, trace
+
+
+def replay_interp(an, race) -> dict:
+    """`replay` for a window of interpretive code: the flight interpreter runs it."""
+    from ..interp.check import SCRATCH, Checker
+    from ..interp.machine import neg
+    from ..lift.effects import node_effects
+    cfg, prog, x, path = an.cfg, an.prog, race["addr"], race["path"]
+    S, F = prog.erasable_symbols, prog.erasable_symbols["VAC1USE"] + 1
+    skip = {S[n] + i for n, k in SCRATCH for i in range(k)}
+
+    def start_of(nid):
+        """(LOC, EDOP) with which the interpreter begins this instruction."""
+        if nid[1] == 0:
+            return nid[0], 0
+        return nid[0] + len(cfg.nodes[(nid[0], 0)].operands), (neg(prog.value(nid[0])) - 1) >> 7
+    if start_of(path[0])[1] or prog.word(path[0][0]).extend:
+        path = [(path[0][0], 0), *path]               # begin with the word's first instruction
+    begin = {start_of(u): u for u in cfg.nodes if u in set(path)}
+    left_stop, new_stop = prog.loc("NOIBNKSW"), prog.loc("NEWOPS")
+    sup = path[0][0] >= 0o40 * 1024
+    here = lambda s: Checker.rope_loc(s.get("LOC"), s.get("BANKSET"), sup)
+
+    def at_left(s):                                   # a right-hand opcode is left, or a new word follows
+        return begin.get((here(s), s.get("EDOP")), "elsewhere") if s.get("EDOP") else None
+
+    def at_new(s):
+        return begin.get((here(s), 0), "elsewhere")
+    dispatch = {left_stop: at_left, new_stop: at_new}
+    effects, generic = _writer_effects(an, race)
+    resume, base = _resume_loc(prog), _boot(prog)
+    for _ in range(100000):
+        if not base.lib.sim_in_isr(base.h):
+            break
+        base.run(1)
+    loc = path[0][0]
+    fb = Checker.fcadr(loc // 1024 * 1024)
+    reads = set().union(*(node_effects(prog, cfg.nodes[u]).reads for u in path)) - {x}
+    modes = sorted(cfg.nodes[path[0]].modes or (0,))
+    rng = random.Random(loc)
+    order = [a for a in range(0o4000) if a not in IGNORE and a not in skip]
+    xi = order.index(x)
+
+    def start(v, others):
+        s = base.clone()
+        s.lib.sim_jump(s.h, (0o40 if sup else 0o30) * 1024, 0)       # sets the superbank bit
+        s.lib.sim_jump(s.h, new_stop, 0)
+        s.lib.sim_set_allow(s.h, 1)
+        for a, o in others.items():
+            s.set(a, o)
+        s.set(x, v)
+        for a, o in ((S["FIXLOC"], F), (S["PUSHLOC"], F + 12), (S["NEWJOB"], 0), (S["OVFIND"], 0),
+                     (S["LOC"], loc % 1024 + (0o2000 if loc // 1024 not in (2, 3) else loc // 1024 * 0o2000)),
+                     (S["BANKSET"], fb), (S["INTBIT15"], fb & 0o40000), (0o23, 0), (6, fb), (4, fb), (3, 0)):
+            s.set(a, o)
+        return s
+    lost: dict[str, set] = {}
+    landed, trace, tried = set(), None, False
+    base.lib.sim_mask_interrupts(RUPT)
+    base.lib.sim_alarms(1, 0)
+    try:
+        for t in range(12):
+            v = (0, 1, 0o77777, 0o76543)[t] if t < 4 else rng.randrange(0o100000)
+            m = S["MPAC"]
+            others = {a: rng.randrange(0o20000) for a in [*reads, *range(m, m + 7), *range(F, F + 36)]}
+            others[S["MODE"]] = modes[t % len(modes)] % 0o77777
+            alone, _, tr = _run_interp(start(v, others), path, dispatch, resume, x, skip=skip)
+            if alone is None or trace is not None and len(tr) != len(trace):
+                continue
+            trace = trace or tr
+            for name, g in effects.items():
+                if g(v) == v or name in lost:
+                    continue
+                first, _, _ = _run_interp(start(g(v), others), path, dispatch, resume, x, skip=skip)
+                job_first = list(alone)
+                job_first[xi] = g(alone[xi])
+                tried = True
+                for k in range(len(tr) - 1):
+                    got, at, _ = _run_interp(start(v, others), path, dispatch, resume, x, k, g, skip)
+                    if at is None or not 0 < at < len(tr) - 1:
+                        continue
+                    landed.add(k)
+                    if got is not None and got != first and got != tuple(job_first):
+                        lost.setdefault(name, set()).add(k)
+    finally:
+        base.lib.sim_mask_interrupts(-1)
+        base.lib.sim_alarms(0, 0)
+    if trace is None:
+        return {"verdict": "not replayed", "note": "no tried state follows the path to the write"}
+    if not tried:
+        return {"verdict": "not replayed", "note": "the writers change nothing in the states tried"}
+    anyk = set().union(*lost.values()) if lost else set()
+    return {"verdict": "lost" if lost else "harmless" if landed else "closed", "generic_writer": generic,
+            "writers_lost": sorted(lost), "writers_tried": len(effects),
+            "read_to_write_mct": trace[-1][1] - trace[0][1],
+            "exposed_mct": sum(trace[k + 1][1] - trace[k][1] for k in anyk or landed), "deferred": False,
+            "starts_at": prog.where(loc), "calls": [], "only_if": "", "own_inhint": False,
+            "note": "", "interpretive": True}
+
+
 def replay(an, th, race) -> dict:
     cfg, prog, x, path = an.cfg, an.prog, race["addr"], race["path"]
+    if all(cfg.nodes[u].kind == "interp" for u in path):
+        return replay_interp(an, race)
     if any(cfg.nodes[u].kind != "basic" for u in path):
-        return {"verdict": "not replayed", "note": "the window runs interpretive code"}
+        return {"verdict": "not replayed", "note": "the window mixes basic and interpretive code"}
     lead = _lead_in(an, th, path)
     route = lead + [u[0] for u in path]
     if prog.word(route[0]).extend:
         return {"verdict": "not replayed", "note": "the read cannot be started on its own"}
     calls = {l for l in route[:-1] if cfg.nodes[(l, 0)].op == "TC"}
-    effects, generic = {}, False
-    for v in race["writers"]:
-        f = writer_effect(prog, v[0], x) if cfg.nodes[v].kind == "basic" else None
-        if f is not None:
-            effects.setdefault(prog.where(v[0]), f)
-    if not effects:
-        generic = True
-        effects = {f"bit {b + 1}": (lambda v, b=b: v ^ (1 << b)) for b in range(15)}
+    effects, generic = _writer_effects(an, race)
     resume = _resume_loc(prog)
     base = _boot(prog)
     for _ in range(100000):

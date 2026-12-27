@@ -27,18 +27,18 @@ Changed in *restart during the erasable test*:
 
 ## An oscillator failure during a phase change (emulator)
 
-30412 faults over 130 sites and the settings the phase flow allows before each: 20533 old setting, 6149 alarm 1107, 969 silent, 2737 new setting, 24 as between instructions. The silent ones are at 69 sites.
+29835 faults over 130 sites and the settings the phase flow allows before each: 20169 old setting, 5996 alarm 1107, 954 silent, 2692 new setting, 24 as between instructions. The silent ones are at 68 sites.
 
 | Site | Word erased | By | Effect of the restart | Settings before |
 |---|---|---|---|---|
 | ASCENT_GUIDANCE.agc:553 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:262 | relaunches it as the other kind of job | 4 |
 | ASCENT_GUIDANCE.agc:553 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:262 | relaunches it with a wrong priority or delay | 1 |
-| ASCENT_GUIDANCE.agc:553 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 10 |
-| ASCENT_GUIDANCE.agc:553 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 10 |
+| ASCENT_GUIDANCE.agc:553 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 9 |
+| ASCENT_GUIDANCE.agc:553 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 9 |
 | ASCENT_GUIDANCE.agc:563 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:262 | relaunches it as the other kind of job | 4 |
 | ASCENT_GUIDANCE.agc:563 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:262 | relaunches it with a wrong priority or delay | 1 |
-| ASCENT_GUIDANCE.agc:563 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 8 |
-| ASCENT_GUIDANCE.agc:563 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 8 |
+| ASCENT_GUIDANCE.agc:563 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 7 |
+| ASCENT_GUIDANCE.agc:563 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 7 |
 | BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:262 | relaunches it as the other kind of job | 1 |
 | BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 4 |
 | BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 4 |
@@ -129,11 +129,11 @@ Changed in *restart during the erasable test*:
 | P32-P35,_P72-P75.agc:1387 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 1 |
 | P32-P35,_P72-P75.agc:1387 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 1 |
 | P34-P35,_P74-P75.agc:964 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:262 | relaunches it as the other kind of job | 1 |
-| P34-P35,_P74-P75.agc:964 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 3 |
-| P34-P35,_P74-P75.agc:964 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 3 |
+| P34-P35,_P74-P75.agc:964 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 2 |
+| P34-P35,_P74-P75.agc:964 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 2 |
 | P34-P35,_P74-P75.agc:970 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:262 | relaunches it as the other kind of job | 1 |
-| P34-P35,_P74-P75.agc:970 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 3 |
-| P34-P35,_P74-P75.agc:970 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 3 |
+| P34-P35,_P74-P75.agc:970 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 2 |
+| P34-P35,_P74-P75.agc:970 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 2 |
 | P40-P47.agc:261 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:262 | relaunches it as the other kind of job | 1 |
 | P40-P47.agc:261 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 1 |
 | P40-P47.agc:261 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 1 |
@@ -190,9 +190,6 @@ Changed in *restart during the erasable test*:
 | THE_LUNAR_LANDING.agc:208 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:262 | relaunches it as the other kind of job | 1 |
 | THE_LUNAR_LANDING.agc:208 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 2 |
 | THE_LUNAR_LANDING.agc:208 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 2 |
-| THE_LUNAR_LANDING.agc:294 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:262 | relaunches it as the other kind of job | 1 |
-| THE_LUNAR_LANDING.agc:294 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 3 |
-| THE_LUNAR_LANDING.agc:294 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 3 |
 | UPDATE_PROGRAM.agc:192 | PHSPRDT6 | PHASE_TABLE_MAINTENANCE.agc:395 | relaunches it as the other kind of job | 1 |
 | UPDATE_PROGRAM.agc:192 | PHSNAME6 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches address 0 | 1 |
 | UPDATE_PROGRAM.agc:192 | PHSBB6 | PHASE_TABLE_MAINTENANCE.agc:400 | relaunches the wrong code | 1 |
@@ -206,8 +203,8 @@ Changed in *restart during the erasable test*:
 
 ## The same rope on the gate-level replica
 
-- **Every state is predicted.** The phase change at UPDATE_PROGRAM.agc:192 was restarted at 256 of its 1788 time pulses. The memory left matched a state of the emulator's fault model in all but 0 (227 between, 28 erased, 1 torn); 40 of the 49 predicted states occurred.
-- **`PHSNAME` tears** (one per site and kind; GOJAM at T12, followed until the restart has queued or started a job): 31 of 31 relaunch the wrong code or EBANK; 0 inconclusive, 0 failed.
+- **Every state is predicted.** The phase change at UPDATE_PROGRAM.agc:192 was restarted at 1788 of its 1788 time pulses. The memory left matched a state of the emulator's fault model in all but 0 (1566 between, 210 erased, 12 torn); 49 of the 49 predicted states occurred.
+- **`PHSNAME` tears** (one per site and kind; GOJAM at T12, followed until the restart has queued or started a job): 28 of 28 relaunch the wrong code or EBANK; 0 inconclusive, 0 failed.
 - **Erased while `RESTARTS` reads it** (inconclusive if the job is not relaunched without the fault either):
 
 | Word | Setting | Restarts | Alarm 1107 | Job relaunched without the fault | With it |

@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 
 from .. import words as W
 from ..lift.cfg import CFG, NodeId
+from ..interp.modes import Modes
 from ..lift.effects import node_effects
 from ..lift.program import Program, fmt_erasable, fmt_loc, loc_of_fixed_pseudo
 from .dataflow import SPAWN_SERVICES, TOP, PhaseFlow, in_layer, in_os, in_ui, reach, reach_spawn, thread_succ
@@ -149,6 +150,7 @@ def _excluded(prog: Program) -> set[int]:
 
 def analyze(prog: Program, cfg: CFG | None = None, properties: bool = True) -> Analysis:
     cfg = cfg or CFG(prog)
+    Modes(cfg).attach()                  # before any effects are taken
     sites = find_sites(cfg)
     findings: list[Finding] = []
 
@@ -514,7 +516,7 @@ def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict, d
             spawns = False
             for u in reach(cfg, cfg.node_at(target), stop=lambda x: x in flow.site_at, limit=4000):
                 eff = node_effects(prog, cfg.nodes[u])
-                w |= eff.writes
+                w |= eff.writes | eff.maybe_writes
                 ch |= eff.channels_written - {0o10, 0o11}     # DSKY and lamps
                 spawns |= any(e.service in SPAWN_SERVICES for e in cfg.nodes[u].events)
             state = sorted(prog.erasable_names.get(a, fmt_erasable(a)) for a in w - excluded - display) \
@@ -851,7 +853,7 @@ def _r2(prog, cfg, sites, flow, site_relaunch, findings) -> dict:
     def window_writes(start: NodeId, group: int) -> set[int]:
         w = set()
         for u in _region(cfg, start, group, groups_at):
-            w |= eff(u).writes
+            w |= eff(u).writes | eff(u).maybe_writes
         return w
 
     flags = _flag_words(prog)

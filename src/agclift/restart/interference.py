@@ -241,7 +241,7 @@ def _r10(an, th: Threads, eff, excluded) -> dict:
                     work = set()
                     requests = []
                     for x in rest:
-                        work |= eff[x].writes - excluded
+                        work |= (eff[x].writes | eff[x].maybe_writes) - excluded
                         requests += [e for e in cfg.nodes[x].events if e.service in SPAWN_SERVICES]
                         work |= {("ch", c) for c in eff[x].channels_written}
                     if not work and not requests:
@@ -307,7 +307,7 @@ def _r11(an, th: Threads, eff, excluded, flags) -> dict:
     rupt_w: dict[int, list[NodeId]] = {}
     for nid, ks in th.kinds.items():
         if "rupt" in ks:
-            for a in eff[nid].writes:
+            for a in eff[nid].writes | eff[nid].maybe_writes:
                 rupt_w.setdefault(a, []).append(nid)
     def syms(nid: NodeId) -> set[str]:
         """Base symbols the node names its erasable operands by."""
@@ -354,7 +354,7 @@ def _r11(an, th: Threads, eff, excluded, flags) -> dict:
                     seen.add(v)
                     came[v] = u
                     ev = eff[v]
-                    if x in ev.writes and x not in ev.reads:
+                    if (x in ev.writes or x in ev.maybe_writes) and x not in ev.reads:
                         # a plain overwrite (TS, STORE): an interrupt's write since the read is lost
                         if gap and (hit is None or gap > hit[1]):
                             hit = (v, gap)

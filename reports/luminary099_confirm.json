@@ -476,53 +476,13 @@
     {
      "setting": {
       "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:643"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
       "4": "P51-P53.agc:675"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:696"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:767"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:805"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:928"
      },
      "control": 1,
      "after_restart": 0
     }
    ],
-   "note": "0 of 8 pairs of settings repeat the work"
+   "note": "0 of 3 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -552,53 +512,13 @@
     {
      "setting": {
       "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:643"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
       "4": "P51-P53.agc:675"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:696"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:767"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:805"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:928"
      },
      "control": 1,
      "after_restart": 0
     }
    ],
-   "note": "0 of 8 pairs of settings repeat the work"
+   "note": "0 of 3 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -628,53 +548,13 @@
     {
      "setting": {
       "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:643"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
       "4": "P51-P53.agc:675"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:696"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:767"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:805"
-     },
-     "control": 1,
-     "after_restart": 0
-    },
-    {
-     "setting": {
-      "2": "P20-P25.agc:1327",
-      "4": "P51-P53.agc:928"
      },
      "control": 1,
      "after_restart": 0
     }
    ],
-   "note": "delay computed at run time; 3 s used; 0 of 8 pairs of settings repeat the work"
+   "note": "delay computed at run time; 3 s used; 0 of 3 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",

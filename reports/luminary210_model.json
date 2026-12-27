@@ -1072,42 +1072,6 @@
   {
    "kind": "wrong-code",
    "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "P34-P35,_P74-P75.agc:976",
-   "label": "N45PROC +4",
-   "group": 4,
-   "after_write": [
-    "PHSBB4"
-   ],
-   "previous": [
-    "THE_LUNAR_LANDING.agc:287"
-   ],
-   "seen": [
-    "NOPIE +5"
-   ],
-   "exposed": [],
-   "new": "N45PROC +6"
-  },
-  {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "P34-P35,_P74-P75.agc:982",
-   "label": "CLUPDATE +2",
-   "group": 4,
-   "after_write": [
-    "PHSBB4"
-   ],
-   "previous": [
-    "THE_LUNAR_LANDING.agc:287"
-   ],
-   "seen": [
-    "NOPIE +5"
-   ],
-   "exposed": [],
-   "new": "CLUPDATE +4"
-  },
-  {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
    "where": "P40-P47.agc:557",
    "label": "180SETUP +8",
    "group": 5,
@@ -1404,26 +1368,6 @@
    "new": "CALOOP +15"
   },
   {
-   "kind": "wrong-code",
-   "effect": "relaunches code that is neither the old nor the new restart point",
-   "where": "THE_LUNAR_LANDING.agc:287",
-   "label": "LANDJUNK",
-   "group": 4,
-   "after_write": [
-    "PHSBB4"
-   ],
-   "previous": [
-    "P34-P35,_P74-P75.agc:976",
-    "P34-P35,_P74-P75.agc:982"
-   ],
-   "seen": [
-    "RPCOMP1 +1",
-    "RPCOMP2 +3"
-   ],
-   "exposed": [],
-   "new": "LANDJUNK +2"
-  },
-  {
    "kind": "wrong-ebank",
    "effect": "relaunches the old restart point with the new one's EBANK",
    "where": "INTEGRATION_INITIALIZATION.agc:1111",
@@ -1465,10 +1409,10 @@
     "R24LEM3 +2 (EBANK 3)"
    ],
    "exposed": [
-    "526ALRM1 +14: TS DATAGOOD at P20-P25.agc:1143",
-    "ALRMLT +3: TS DATAGOOD at P20-P25.agc:1143",
+    "526ALRM1 +14: CCS R65CNTR at P20-P25.agc:1350",
+    "ALRMLT +3: CCS R65CNTR at P20-P25.agc:1350",
     "P20LEM1 +2: TS MARKCTR at P20-P25.agc:250",
-    "P20LEMA +2: TS DATAGOOD at P20-P25.agc:1143",
+    "P20LEMA +2: CCS R65CNTR at P20-P25.agc:1350",
     "P20LEMC +2: TS LOSCOUNT at P20-P25.agc:897",
     "R21DISP +2: TS DATAGOOD at P20-P25.agc:1143",
     "R21SRCH +2: TS REPOSCNT at P20-P25.agc:942",
@@ -1476,6 +1420,7 @@
     "R22LEM1 +2: TS LRS22.1X at P20-P25.agc:3638",
     "R22LEM2 +2: TS LRS22.1X at P20-P25.agc:3638",
     "R22LEM93 +3: INCR MARKCTR at P20-P25.agc:777",
+    "R22LEM96 +5: CA N49FLAG at P20-P25.agc:768",
     "R24LEM2 +2: TS NSRCHPNT at P20-P25.agc:4382",
     "R24LEM3 +2: TS NSRCHPNT at P20-P25.agc:4382"
    ],
@@ -1499,6 +1444,7 @@
     "R61C+L05 +17 (EBANK 5)"
    ],
    "exposed": [
+    "R61C+L01 +2: CCS R65CNTR at P20-P25.agc:1350",
     "R61C+L05 +17: CCS R65CNTR at P20-P25.agc:1350"
    ],
    "new": "FAZA +2"
@@ -1916,8 +1862,8 @@
   }
  ],
  "replay": {
-  "replayed": 249,
-  "confirmed": 247,
+  "replayed": 245,
+  "confirmed": 243,
   "inconclusive": [
    "wrong-code at P40-P47.agc:947, group 5, DUMPTFF2",
    "wrong-code at P40-P47.agc:557, group 5, P63IGN +2"
@@ -1926,13 +1872,13 @@
  },
  "tear_stats": {
   "sites": 134,
-  "pairs": 1378,
-  "cuts": 6234,
-  "silent_cuts": 262,
+  "pairs": 1364,
+  "cuts": 6167,
+  "silent_cuts": 258,
   "undecided": 0
  },
  "static_r0c": {
-  "both": 43,
+  "both": 40,
   "only_static": [],
   "only_model": []
  }

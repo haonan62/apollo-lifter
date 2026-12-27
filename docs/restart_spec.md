@@ -185,7 +185,7 @@ asynchronous sources may also zero the word being accessed.
 |---|---|---|
 | R0 | emulated PHASCHNG + phase dataflow; model checked (z3) and replayed on yaAGC and on the gate-level replica | proved safe when the stored phase changes; 26 cross-bank PHSNAME tears; 5 same-bank tears that restart with the wrong EBANK; 5 `2PHSCHNG` TBASE-after-commit windows; an oscillator failure can also erase `PHSNAME`, `PHSBB` or `PHSPRDT` unseen at 70 of 130 sites |
 | R1 | table decode + emulated RESTARTS; RESTARTS model checked | all entries consistent; every setting relaunched as stored, with the time it had left |
-| R2 | must-write dataflow with callee summaries | 67 candidate sites, 1107 data words (flag words listed apart) |
+| R2 | must-write dataflow with callee summaries | 67 candidate sites, 2564 data words (flag words listed apart) |
 | R3 | phase flow (with resolved direct writes and pruned CCS/TS edges), pairwise joint flow, phase guards; cross-checked in Datalog; replayed on yaAGC | 12 unprotected state-changing requests (yaAGC: 11 lost, 1 inconclusive), 1 window (`ENGOFTSK`, 119 MCT), 5 duplicates (yaAGC: 2 reproduce) |
 | R4 | emulated STARTSB2 | locks cleared; CH14 keeps only gyro enable (bit 6); after each LGYRO writer some active restart point redoes the gyro work |
 | R5 | phase dataflow | no conflict found |
@@ -194,7 +194,7 @@ asynchronous sources may also zero the word being accessed.
 | R8 | engine-command sites | flag always updated first |
 | R9 | emulated writes + direct writers | no negative or inconsistent pairs (12 computed writers unchecked) |
 | R10 | thread contexts + requester walk; replayed on yaAGC | `P63ZOOM` (landing throttle-up and guidance hookup) and `P40ZOOM` not redone by 3.3 (`ZOOM = P40ZOOMA`; on yaAGC `THRUST` stays 0, while Luminary 116+ throttles up); `ENGOFF1` after P12's 4.2 (lost on yaAGC) |
-| R11 | thread contexts, inhibit flow, same-symbol interrupt writers; replayed on yaAGC with an interrupt at every instruction boundary | 33 candidates: 11 lose the interrupt's write (windows of 2–7 MCT), 4 more if interrupts are enabled, 12 closed, 1 harmless, 5 not replayed |
+| R11 | thread contexts, inhibit flow, same-symbol interrupt writers; replayed on yaAGC with an interrupt at every instruction boundary | 33 candidates: 13 lose the interrupt's write (windows of 2–7 MCT, and two interpretive ones of 130 MCT that `V82FLAGS` guards), 4 more if interrupts are enabled, 12 closed, 1 harmless, 3 not replayed |
 
 ## 9. Site statistics (Luminary 099)
 

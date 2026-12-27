@@ -25,7 +25,7 @@ Changed in *restart during the erasable test*:
 
 ## An oscillator failure during a phase change (emulator)
 
-20917 faults over 138 sites and the settings the phase flow allows before each: 13036 old setting, 6158 alarm 1107, 1302 new setting, 345 silent, 76 as between instructions. The silent ones are at 51 sites.
+19342 faults over 138 sites and the settings the phase flow allows before each: 12114 old setting, 5621 alarm 1107, 1213 new setting, 331 silent, 63 as between instructions. The silent ones are at 49 sites.
 
 | Site | Word erased | By | Effect of the restart | Settings before |
 |---|---|---|---|---|
@@ -87,8 +87,8 @@ Changed in *restart during the erasable test*:
 | P34-P35,_P74-P75.agc:931 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches the wrong code | 2 |
 | P40-P47.agc:1121 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches address 0 | 1 |
 | P40-P47.agc:1121 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches the wrong code | 1 |
-| P40-P47.agc:1668 | PHSNAME5 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches address 0 | 3 |
-| P40-P47.agc:1668 | PHSBB5 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches the wrong code | 3 |
+| P40-P47.agc:1668 | PHSNAME5 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches address 0 | 2 |
+| P40-P47.agc:1668 | PHSBB5 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches the wrong code | 2 |
 | P40-P47.agc:1893 | PHSPRDT1 | PHASE_TABLE_MAINTENANCE.agc:256 | relaunches it as the other kind of job | 1 |
 | P40-P47.agc:201 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:389 | relaunches it as the other kind of job | 2 |
 | P40-P47.agc:201 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches address 0 | 2 |
@@ -98,10 +98,6 @@ Changed in *restart during the erasable test*:
 | P40-P47.agc:449 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches the wrong code | 1 |
 | P40-P47.agc:631 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches address 0 | 1 |
 | P40-P47.agc:631 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches the wrong code | 1 |
-| P40-P47.agc:772 | PHSNAME5 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches address 0 | 3 |
-| P40-P47.agc:772 | PHSBB5 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches the wrong code | 3 |
-| P40-P47.agc:806 | PHSNAME5 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches address 0 | 3 |
-| P40-P47.agc:806 | PHSBB5 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches the wrong code | 3 |
 | P40-P47.agc:868 | TIME1 | PHASE_TABLE_MAINTENANCE.agc:350 | relaunches the wrong code | 3 |
 | P40-P47.agc:868 | PHSNAME5 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches address 0 | 3 |
 | P40-P47.agc:868 | PHSBB5 | PHASE_TABLE_MAINTENANCE.agc:394 | relaunches the wrong code | 3 |
@@ -163,8 +159,8 @@ Changed in *restart during the erasable test*:
 
 ## The same rope on the gate-level replica
 
-- **Every state is predicted.** The phase change at INTEGRATION_INITIALIZATION.agc:647 was restarted at 240 of its 1680 time pulses. The memory left matched a state of the emulator's fault model in all but 0 (209 between, 30 erased, 1 torn); 35 of the 41 predicted states occurred.
-- **`PHSNAME` tears** (one per site and kind; GOJAM at T12, followed until the restart has queued or started a job): 23 of 23 relaunch the wrong code or EBANK; 0 inconclusive, 0 failed.
+- **Every state is predicted.** The phase change at INTEGRATION_INITIALIZATION.agc:647 was restarted at 1680 of its 1680 time pulses. The memory left matched a state of the emulator's fault model in all but 0 (1452 between, 222 erased, 6 torn); 41 of the 41 predicted states occurred.
+- **`PHSNAME` tears** (one per site and kind; GOJAM at T12, followed until the restart has queued or started a job): 21 of 21 relaunch the wrong code or EBANK; 0 inconclusive, 0 failed.
 - **Erased while `RESTARTS` reads it** (inconclusive if the job is not relaunched without the fault either):
 
 | Word | Setting | Restarts | Alarm 1107 | Job relaunched without the fault | With it |

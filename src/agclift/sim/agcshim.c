@@ -145,6 +145,23 @@ uint64_t sim_run_until(void *p, int loc, uint64_t n) {
     return n;
 }
 
+/* Take at least one step, then run until one of the locations is reached; returns it, or -1. */
+int sim_run_stops(void *p, const int32_t *locs, int nlocs, uint64_t n) {
+    sim_t *s = (sim_t *)p;
+    agc_t *State = &s->agc;
+    int prev = cur_loc(State);
+    for (uint64_t i = 0; i < n; i++) {
+        agc_engine(State);
+        int l = cur_loc(State);
+        if (l == prev) continue;
+        prev = l;
+        moved(s, l);
+        for (int k = 0; k < nlocs; k++)
+            if (l == locs[k]) return l;
+    }
+    return -1;
+}
+
 uint64_t sim_cycles(void *p) { return ((sim_t *)p)->agc.CycleCounter; }
 /* as the hardware would count them; brings a transition not yet noted up to date */
 uint64_t sim_mct(void *p) {
@@ -173,7 +190,7 @@ int sim_get(void *p, int addr) {
 void sim_set(void *p, int addr, int value) {
     agc_t *State = &((sim_t *)p)->agc;
     value &= 077777;
-    if (addr == RegA || addr == RegQ)       /* 16-bit registers: repeat the sign, no overflow */
+    if (addr == RegA || addr == RegL || addr == RegQ)       /* 16-bit registers: repeat the sign, no overflow */
         value |= (value & 040000) << 1;
     State->Erasable[(addr >> 8) & 7][addr & 0377] = value;
 }
@@ -197,6 +214,9 @@ void sim_set_allow(void *p, int v) { ((sim_t *)p)->agc.AllowInterrupt = v; }
 uint8_t *sim_rupt_seen(void *p) { return ((sim_t *)p)->rupt; }
 void sim_dump(void *p, int32_t *out) {
     for (int a = 0; a < 04000; a++) out[a] = sim_get(p, a);
+}
+void sim_load(void *p, const int32_t *in, int start) {
+    for (int a = start; a < 04000; a++) sim_set(p, a, in[a]);
 }
 int sim_in_isr(void *p) { return ((sim_t *)p)->agc.InIsr; }
 int sim_allow_interrupt(void *p) { return ((sim_t *)p)->agc.AllowInterrupt; }

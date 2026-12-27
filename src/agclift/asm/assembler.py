@@ -541,6 +541,8 @@ class Assembler:
             out.target = k.value
             break
         w = w + self.opcode_offset
+        if out.target is not None:          # "X +2" refers to X +2, not to X
+            out.target += self.opcode_offset
         if 0 <= slot < 4 and self.switch_inc[slot]:
             w = (w + 1) & 0o37777
             if self.argtype == 2:

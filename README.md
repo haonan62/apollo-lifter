@@ -1,14 +1,82 @@
 # agclift: lifting Apollo Guidance Computer code for restart analysis
 
-`agclift` assembles AGC Block II source (Luminary, Comanche), lifts it into a
-control-flow graph with memory effects, and checks restart safety: what the
-phase tables protect, and where a hardware restart could relaunch the wrong
-code or lose work.
+`agclift` lifts the flight software of the Apollo Guidance Computer (AGC) out of
+its original assembly and checks one of its best-known features: surviving a
+computer restart in the middle of a flight.
 
-The proposal is in `assembly_lifter_agc.pdf` and the slide deck; the restart
-semantics this tool checks are in [docs/restart_spec.md](docs/restart_spec.md);
-the hardware evidence that restarts can tear two-word writes is in
-[experiments/gojam_pilot/](experiments/gojam_pilot/README.md).
+## Goal
+
+**Turn AGC assembly into a precise model that modern program analysis can work
+on, and use it to find out where a restart or an interrupt could make the
+flight software lose work, repeat it, or run the wrong code.**
+
+When the AGC hit a hardware fault or a software alarm, it restarted and picked
+up its work from "phase tables" that the programs kept up to date by hand. That
+protection was written and checked by people. This project checks it by machine,
+in three steps:
+
+1. **Lift** the code: every word, jump and memory effect, for both the basic
+   instructions and the interpretive language used for the navigation maths.
+2. **Analyse** it: restart protection, races with interrupts, and proofs of the
+   restart routines.
+3. **Confirm** the results by running the original program on the yaAGC
+   emulator and, for faults inside an instruction, on a gate-level model of the
+   hardware.
+
+The project began as a proposal (`assembly_lifter_agc.pdf` and the slide deck)
+to lift AGC code to a general intermediate language by *learning* what the
+instructions do. What is built here is different: the instruction semantics are
+written by hand and tested against the emulator, and the lifted form is
+agclift's own control-flow graph with memory effects.
+
+## What we have achieved
+
+Five flight programs are covered: Luminary 099, 116, 131 and 210 (lunar module;
+099 is Apollo 11, 116 is Apollo 12) and Comanche 055 (Apollo 11 command module).
+
+**The model matches the original**
+- The assembler reproduces all five published ropes word for word.
+- The definition of the interpretive language agrees with the flight interpreter
+  in all 432,917 test runs of 42,519 instructions. One instruction per program
+  couldn't be tested.
+- z3 proves the main properties of the restart routines for every input, and
+  refutes the ones that really can fail.
+- Of 867 predicted restart faults in phase changes, 865 happen as predicted on
+  yaAGC; the other 2 are inconclusive. All 167 tried on the gate-level model
+  happen too.
+
+**What it found in the flight software**
+
+| Finding | Where |
+|---|---|
+| A restart between ignition and throttle-up loses the throttle-up. In the landing burn it also loses the hand-over to landing guidance. | Luminary 099; the replays on 116 and 131 do throttle up |
+| A restart in the first 27 to 30 instructions of a `POODOO` abort loses the abort. | All four Luminary programs |
+| A restart inside a phase change can resume at the wrong address or with the wrong memory bank, and the computer's own table check can't see it. | All five programs |
+| 12 requests for scheduled work that changes program state have no restart protection; replays agree on 11, and 1 is inconclusive. | Luminary 099 |
+| 53 places where a job can overwrite an interrupt's update, such as a rate-of-descent click. At least the `TFF`/`-TPER` ones are guarded in practice by a flag. | All five programs |
+| A jump lands on an operand instead of an instruction, so a 10-second step is skipped and a stray value is stored. | Luminary 116 |
+
+**What it found in the tools**
+- yaAGC's divide instruction is off by one in a rare case (positive A, L = -0).
+  This hasn't been reported upstream.
+- yaAGC only restarts between instructions. The gate-level model shows that a
+  restart can also split a two-word write.
+
+**How to read these results.** They show what the code does from a given state,
+not that it happened, or was likely to, on a mission. The replays start from an
+idle computer rather than a flight in progress. Some checks over-report: only 9
+of 39 "duplicated work" findings reproduce. See [Limitations](#limitations).
+
+## Find your way around
+
+- [Setup](#setup) and [Commands](#commands): run it yourself.
+- [What is in place](#what-is-in-place): what each of the nine milestones added.
+- [Results on Luminary 099](#results-on-luminary-099): the findings in detail.
+- [reports/](reports/): generated reports for every program.
+- [docs/restart_spec.md](docs/restart_spec.md): the restart rules being checked
+  (R0 to R11).
+- [experiments/gojam_pilot/](experiments/gojam_pilot/README.md): the hardware
+  evidence that restarts can tear two-word writes.
 
 ## Setup
 
@@ -76,9 +144,17 @@ PYTHONPATH=src python3 -m agclift replica third_party/virtualagc/Luminary099
 ```
 
 ```bash
+# Check the interpretive language's definition on yaAGC, and report the modes
+PYTHONPATH=src python3 -m agclift interp third_party/virtualagc/Luminary099
+```
+
+```bash
 python3 -m pytest -q
 ```
 
+`interp` runs every interpretive instruction of the rope on the program's own
+interpreter and compares it with the definition; it writes
+`reports/<program>_interp.md` and `.json` (about three minutes).
 `replica` sweeps restarts inside instructions and writes
 `reports/<program>_replica.md` and `.json`. With a full sweep of the gate-level
 phase change it takes about 15 minutes; `--stride 7` samples that part and
@@ -311,6 +387,38 @@ files and `restart.dl`; with Soufflé installed they also run as
   state left inside a real phase change, and the `PHSNAME` tears followed to the
   relaunch.
 
+**Milestone 9: the interpretive language** (`src/agclift/interp/`)
+- **An executable definition** (`machine.py`). `Machine.step` does what one
+  interpretive instruction does to memory, the accumulator `MPAC`, its mode,
+  the push-down list, the index registers and the flags. Arithmetic results are
+  the exact value with a stated rounding tolerance.
+- **Checked against the flight interpreter** (`check.py`). Every interpretive
+  instruction of the rope is run with its real operands, from random states in
+  each mode it may start in, on yaAGC and by the definition. All of erasable
+  memory and the next instruction must match, and the transfer must be an edge
+  of the lifter's graph.
+- **Modes** (`modes.py`). A calling-context analysis of whether `MPAC` holds a
+  double, a triple or a vector at each instruction. Random runs of the program
+  on the definition check it.
+- **Used by the other analyses.** Effects now have exact widths and leave out
+  the job's own work area; R2, R10, R11 and the sign analysis use them. Race
+  replays run interpretive windows, and the search for code that uses a wrong
+  `EBANK` goes on behind interpretive code.
+- **Mistakes this turned up,** all fixed, with every report regenerated:
+  - the assembler recorded an interpretive operand's target without its `+n` or
+    `-n` (192 operands on Luminary 099, 205 on Comanche 055). The rope words
+    were right, but the CFG and the effects used the wrong address;
+  - a jump through a saved `QPRET` (`STCALL X / QSAVE`) was an unknown transfer
+    instead of a return, and Comanche's `GOTO X1` tables weren't followed.
+    Phase settings leaked through those returns: 11 torn-`PHSNAME` findings in
+    the other four builds are gone, none on Luminary 099;
+  - `NORM` and `SSP` write their operand but counted as reads, `LXA` and the
+    like weren't recorded, and work-area addresses counted as shared memory;
+  - **yaAGC's `DV` is off by one** when A is positive and L is -0:
+    3216,-0 / 14464 gives 3641, the gate-level replica 3642. The flight `DDV`
+    gets there. The local build corrects a copy of the engine; the sources in
+    `third_party/` are untouched, and it hasn't been reported upstream.
+
 ## Results on Luminary 099
 
 These are from `reports/luminary099_restart.md`; the other four builds have
@@ -365,16 +473,18 @@ their own reports.
     later 4.2 phase change), is in every Luminary build.
 - **R11 and timing** (`reports/luminary099_timing.md`). 33 candidates, 4 of
   them with interrupts certainly enabled in the static flow:
-  - **11 lose an interrupt's write on yaAGC.** The windows are 2 to 7 MCT (23 to
-    82 us). Among them: P70 clearing `DAPBOOLS` bits while the DAP writes them;
+  - **13 lose an interrupt's write on yaAGC.** In basic code the windows are 2
+    to 7 MCT (23 to 82 us). Two are interpretive (`TFF`, `-TPER`; 130 MCT) and
+    in practice guarded by `V82FLAGS`. Among them: P70 clearing `DAPBOOLS` bits while the DAP writes them;
     `RODCOUNT`, where a rate-of-descent click during the landing guidance's read
     and reset is lost (6 MCT); the AOT mark counters `MARKSTAT` and `MARKCNTR`;
     and `RADMODES`, when `RRANGLES` overflows into `LUNDESCH`, which calls
     `RMODINV` without the `INHINT` the normal path has;
   - 4 would lose it, but whether interrupts are enabled is unresolved;
   - 12 are closed: interrupts are inhibited from the read to the write;
-  - 1 is harmless, and 5 weren't replayed (4 run interpretive code).
-  - **All five builds:** 40 lost, 15 lost if enabled, 51 closed, 5 harmless, 25
+  - 1 is harmless, and 3 weren't replayed (for two, the writers only change
+    the high word by a carry).
+  - **All five builds:** 53 lost, 15 lost if enabled, 51 closed, 5 harmless, 14
     not replayed.
 - **Exposure.** A phase change takes 79 to 188 MCT (median 144, 1.7 ms), a
   restart 1132 MCT (13.3 ms) up to `ENDRSTRT`, and an abort can be lost for
@@ -421,13 +531,16 @@ their own reports.
     five, relaunched code then uses switched erasable before setting `EBANK`:
     a restart inside `FAZA`'s phase change can make R61 read its counter
     `R65CNTR` from the wrong bank, and one inside `INTWAKUP`'s can make the P27
-    clock update work on the wrong words.
+    clock update work on the wrong words. Searching on through interpretive
+    code found no more here, and one more in Comanche 055 (`SURELY.9`, which
+    reads `DAPDATR1` after a long interpretive stretch).
   - **On yaAGC** all 185 `PHSNAME` tears start the predicted code with the
     predicted `EBANK`, and every untorn control starts the old one. Across all
-    builds 879 of 881 are confirmed; the other 2 are inconclusive, because the
+    builds 865 of 867 are confirmed; the other 2 are inconclusive, because the
     untorn control does not start either.
-- **R2.** 67 sites with 1107 candidate data words, down from 77 sites and
-  3157 in milestone 2. Another 280 flag-word candidates are listed separately.
+- **R2.** 67 sites with 2564 candidate data words. Milestone 8 had 1107; it
+  counted only two words of a vector and used the wrong operand targets.
+  Another 278 flag-word candidates are listed separately.
 - **R4.** `STARTSB2` clears `IMUCADR`, `OPTCADR`, `RADCADR`, `ATTCADR`,
   `LGYRO` and `DSPLOCK`, and leaves only bit 6 (gyro enable) set in channel
   14. Some active group's restart point redoes the gyro work after each of
@@ -457,7 +570,7 @@ their own reports.
     1788 of its time pulses. Every memory state left was one of the 49 the
     emulator predicts, and all 49 occurred.
   - **The tears are real on the gates too.** 31 of 31 on Luminary 099 relaunch
-    the predicted wrong code or `EBANK`; 178 of 178 across the five builds, one
+    the predicted wrong code or `EBANK`; 167 of 167 across the five builds, one
     per site and kind.
   - **An oscillator failure can erase a word unseen.** Erased phase words are
     always caught (alarm 1107). The rest of the restart table has no check: an
@@ -469,6 +582,25 @@ their own reports.
     priority: the routine reads it before it marks the table as changing.
   - Other exposed words: `TIME1`/`TIME2` while they count, and the self-check's
     saved words, whose loss leaves the memory under test unrestored.
+
+- **Interpretive language** ([report](reports/luminary099_interp.md)).
+  - **The definition agrees with the flight interpreter** on all 83,439 runs of
+    8212 instructions; over the five builds, 432,917 runs of 42,519. One `VLOAD`
+    per build can't be tried, because its operand overlaps the interpreter's own
+    words.
+  - **Modes.** 1270 of 1324 stores have one possible mode (683 double, 582
+    vector, 5 triple). No random run reached a mode the analysis excludes.
+  - **A vector operation on a scalar:** `VCOMP` at `ORBITAL_INTEGRATION.agc:609`,
+    after `CALL LUNVEL`. In the LM, `LUNVEL` is a bare return "to fool
+    integration".
+  - **Luminary 116 (Apollo 12) jumps into an operand.** `GOTO R21LEM12 +2`
+    (`P20-P25.agc:919`) means to resume at `DAD TENSEC`, which adds 10 s before
+    the rendezvous radar's line of sight is computed again. In 116 `RTB` and
+    `DAD` share one word, so `+2` is the operand `TENSEC`. The interpreter runs
+    it as `STORE,2`: the 10 s aren't added, and the time is also stored over two
+    words near `LAT`, at an address that depends on X2. The word is in the
+    published listing. 099 has the two in separate words, and 131 and 210 jump to
+    a label instead. The effect on a mission is not worked out here.
 
 ## Limitations
 
@@ -482,8 +614,9 @@ their own reports.
 - **Race replays are partial.** One path per race is run, on otherwise idle
   state. The interrupt applies the writer's effect to the word rather than
   running the whole handler; where the effect can't be derived it is taken as
-  any one-bit change. Windows that run interpretive code aren't replayed, and
-  some context entry points are still guessed from how code exits.
+  any one-bit change. A flag that holds the writer off isn't seen: `TFF` and
+  `-TPER` are ticked only once the job has set `V82FLAGS`, after its write. Some
+  context entry points are still guessed from how code exits.
   - The phase flow behind R2/R3 is still sequential.
   - R10 does not follow calls, because without calling context returns join
     unrelated programs, and callee summaries include abort paths.
@@ -494,12 +627,14 @@ their own reports.
   - Flag bits are still per word.
 - **File-based layers.** The service layers and the crew/ground-test
   categories are identified by source file name.
-- **No interpretive mode tracking.** Interpretive store widths are
-  approximate. The sign analysis assumes a store may write up to six words.
-- **Unresolved transfers.** 208 transfers can't be resolved statically
+- **Interpretive code.** 54 of 1324 stores may run in more than one mode, so
+  their width isn't exact. Indexed stores may hit a range of words. The check
+  covers one instruction at a time, from random states, up to a rounding error
+  of a few units in the last bit (more for short vectors, `ARCSIN` and `ARCCOS`).
+- **Unresolved transfers.** 125 transfers can't be resolved statically
   (computed jumps, code in erasable, push-down targets). The CFG lists them.
 - **Partial emulator.** It covers basic instructions only: no interrupts,
-  timing or interpreter.
+  timing or interpreter (`interp.machine` defines that separately).
 - **Mid-instruction coverage.** The `POODOO` abort sweep and the R3/R10 replays
   still restart only between instructions. The mid-instruction sweeps cover the
   hardware restart and the phase changes, not other program data (R2) that a
@@ -523,5 +658,4 @@ their own reports.
     still misread (R6).
 
   Per-site tears depend on the static phase flow for what was set before, and
-  on the source's `EBANK=` for the caller's bank. The search for code that uses
-  a wrong `EBANK` stops at the interpreter.
+  on the source's `EBANK=` for the caller's bank.

@@ -27,7 +27,7 @@ Changed in *restart during the erasable test*:
 
 ## An oscillator failure during a phase change (emulator)
 
-40132 faults over 134 sites and the settings the phase flow allows before each: 26639 old setting, 8802 alarm 1107, 1179 silent, 3476 new setting, 36 as between instructions. The silent ones are at 69 sites.
+39664 faults over 134 sites and the settings the phase flow allows before each: 26351 old setting, 8667 alarm 1107, 1168 silent, 3442 new setting, 36 as between instructions. The silent ones are at 68 sites.
 
 | Site | Word erased | By | Effect of the restart | Settings before |
 |---|---|---|---|---|
@@ -137,11 +137,11 @@ Changed in *restart during the erasable test*:
 | P32-P35,_P72-P75.agc:1390 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches address 0 | 1 |
 | P32-P35,_P72-P75.agc:1390 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches the wrong code | 1 |
 | P34-P35,_P74-P75.agc:976 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:265 | relaunches it as the other kind of job | 1 |
-| P34-P35,_P74-P75.agc:976 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches address 0 | 3 |
-| P34-P35,_P74-P75.agc:976 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches the wrong code | 3 |
+| P34-P35,_P74-P75.agc:976 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches address 0 | 2 |
+| P34-P35,_P74-P75.agc:976 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches the wrong code | 2 |
 | P34-P35,_P74-P75.agc:982 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:265 | relaunches it as the other kind of job | 1 |
-| P34-P35,_P74-P75.agc:982 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches address 0 | 3 |
-| P34-P35,_P74-P75.agc:982 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches the wrong code | 3 |
+| P34-P35,_P74-P75.agc:982 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches address 0 | 2 |
+| P34-P35,_P74-P75.agc:982 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches the wrong code | 2 |
 | P40-P47.agc:290 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:265 | relaunches it as the other kind of job | 1 |
 | P40-P47.agc:290 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches address 0 | 2 |
 | P40-P47.agc:290 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches the wrong code | 2 |
@@ -204,14 +204,11 @@ Changed in *restart during the erasable test*:
 | THE_LUNAR_LANDING.agc:206 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:265 | relaunches it as the other kind of job | 1 |
 | THE_LUNAR_LANDING.agc:206 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches address 0 | 2 |
 | THE_LUNAR_LANDING.agc:206 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches the wrong code | 2 |
-| THE_LUNAR_LANDING.agc:287 | PHSPRDT4 | PHASE_TABLE_MAINTENANCE.agc:265 | relaunches it as the other kind of job | 1 |
-| THE_LUNAR_LANDING.agc:287 | PHSNAME4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches address 0 | 3 |
-| THE_LUNAR_LANDING.agc:287 | PHSBB4 | PHASE_TABLE_MAINTENANCE.agc:404 | relaunches the wrong code | 3 |
 
 ## The same rope on the gate-level replica
 
-- **Every state is predicted.** The phase change at UPDATE_PROGRAM.agc:187 was restarted at 256 of its 1788 time pulses. The memory left matched a state of the emulator's fault model in all but 0 (227 between, 28 erased, 1 torn); 40 of the 49 predicted states occurred.
-- **`PHSNAME` tears** (one per site and kind; GOJAM at T12, followed until the restart has queued or started a job): 62 of 62 relaunch the wrong code or EBANK; 0 inconclusive, 0 failed.
+- **Every state is predicted.** The phase change at UPDATE_PROGRAM.agc:187 was restarted at 1788 of its 1788 time pulses. The memory left matched a state of the emulator's fault model in all but 0 (1566 between, 210 erased, 12 torn); 49 of the 49 predicted states occurred.
+- **`PHSNAME` tears** (one per site and kind; GOJAM at T12, followed until the restart has queued or started a job): 59 of 59 relaunch the wrong code or EBANK; 0 inconclusive, 0 failed.
 - **Erased while `RESTARTS` reads it** (inconclusive if the job is not relaunched without the fault either):
 
 | Word | Setting | Restarts | Alarm 1107 | Job relaunched without the fault | With it |

@@ -146,11 +146,11 @@ Assumes: phases are not negative (R9).
 
 The refuted contracts (M4, M5) say such tears are possible in general. These are the program's own phase changes where one is possible, given the settings the phase flow allows before them.
 
-- 134 sites, 1378 (site, previous setting) pairs, 6234 restart points, 262 silent, 0 undecided
-- Against the static R0c check: 43 in both, 0 only static, 0 only here
-- Replayed on yaAGC (half of the `PHSNAME` DXCH, then a GOJAM): 247 of 249 start the code and EBANK predicted, 2 inconclusive, 0 contradict it
+- 134 sites, 1364 (site, previous setting) pairs, 6167 restart points, 258 silent, 0 undecided
+- Against the static R0c check: 40 in both, 0 only static, 0 only here
+- Replayed on yaAGC (half of the `PHSNAME` DXCH, then a GOJAM): 243 of 245 start the code and EBANK predicted, 2 inconclusive, 0 contradict it
 
-### wrong-code (43): relaunches code that is neither the old nor the new restart point
+### wrong-code (40): relaunches code that is neither the old nor the new restart point
 
 | Site | Group | Last word written | Previous settings | Would relaunch | Instead of |
 |---|---|---|---|---|---|
@@ -180,8 +180,6 @@ The refuted contracts (M4, M5) say such tears are possible in general. These are
 | `P20-P25.agc:743` (R22LEM93 +1) | 2 | PHSBB2 | `INTEGRATION_INITIALIZATION.agc:619`, `INTEGRATION_INITIALIZATION.agc:801`, `MEASUREMENT_INCORPORATION.agc:252` +2 | `526ALRM1 +11`, `P20LEMB3 +7`, `P21PROG2 +3` +2 | `R22LEM93 +3` |
 | `P20-P25.agc:749` (R22LEM96 +3) | 2 | PHSBB2 | `INTEGRATION_INITIALIZATION.agc:619`, `INTEGRATION_INITIALIZATION.agc:801`, `MEASUREMENT_INCORPORATION.agc:252` +2 | `526ALRM1 +11`, `P20LEMB3 +7`, `P21PROG2 +3` +2 | `R22LEM96 +5` |
 | `P20-P25.agc:933` (R21SRCH) | 2 | PHSBB2 | `INTEGRATION_INITIALIZATION.agc:619`, `INTEGRATION_INITIALIZATION.agc:801`, `P20-P25.agc:1256` +1 | `526ALRM1 +11`, `P20LEMB3 +7`, `P21PROG2 +3` +1 | `R21SRCH +2` |
-| `P34-P35,_P74-P75.agc:976` (N45PROC +4) | 4 | PHSBB4 | `THE_LUNAR_LANDING.agc:287` | `NOPIE +5` | `N45PROC +6` |
-| `P34-P35,_P74-P75.agc:982` (CLUPDATE +2) | 4 | PHSBB4 | `THE_LUNAR_LANDING.agc:287` | `NOPIE +5` | `CLUPDATE +4` |
 | `P40-P47.agc:557` (180SETUP +8) | 5 | PHSBB5 | `P40-P47.agc:947` | `P63IGN +2` | `ENDSTEER` |
 | `P40-P47.agc:947` (BDTOK +4) | 5 | PHSBB5 | `P40-P47.agc:557` | `DUMPTFF2` | `BDTOK +6` |
 | `P51-P53.agc:1673` (PROGRAV) | 4 | PHSBB4 | `P51-P53.agc:2001` | `POSITF +14` | `PROGRAV +2` |
@@ -196,14 +194,13 @@ The refuted contracts (M4, M5) say such tears are possible in general. These are
 | `P51-P53.agc:706` (R51.3 +15) | 4 | PHSBB4 | `P51-P53.agc:1827`, `P51-P53.agc:1836`, `P51-P53.agc:1912` +2 | `COARSE +3`, `GYCOARS +7`, `R51.3 +4` +2 | `R51.3 +17` |
 | `P51-P53.agc:777` (GYCOARS +16) | 4 | PHSBB4 | `P51-P53.agc:1827`, `P51-P53.agc:1836`, `P51-P53.agc:1912` +2 | `COARSE +3`, `GYCOARS +7`, `R51.3 +4` +2 | `GYCOARS +18` |
 | `P51-P53.agc:902` (CALOOP +13) | 4 | PHSBB4 | `P51-P53.agc:1827`, `P51-P53.agc:1836`, `P51-P53.agc:1912` +2 | `COARSE +3`, `GYCOARS +7`, `R51.3 +4` +2 | `CALOOP +15` |
-| `THE_LUNAR_LANDING.agc:287` (LANDJUNK) | 4 | PHSBB4 | `P34-P35,_P74-P75.agc:976`, `P34-P35,_P74-P75.agc:982` | `RPCOMP1 +1`, `RPCOMP2 +3` | `LANDJUNK +2` |
 
 ### wrong-ebank (19): relaunches the old restart point with the new one's EBANK
 
 | Site | Group | Last word written | Previous settings | Would relaunch | Instead of | Uses the wrong EBANK |
 |---|---|---|---|---|---|---|
-| `INTEGRATION_INITIALIZATION.agc:1111` (GRP2PC +2) | 2 | PHSBB2 | `P20-P25.agc:1025`, `P20-P25.agc:1146`, `P20-P25.agc:1189` +11 | `526ALRM1 +14 (EBANK 3)`, `ALRMLT +3 (EBANK 3)`, `P20LEM1 +2 (EBANK 3)` +11 | `GRP2PC +4` | `526ALRM1 +14: TS DATAGOOD at P20-P25.agc:1143`, `ALRMLT +3: TS DATAGOOD at P20-P25.agc:1143`, `P20LEM1 +2: TS MARKCTR at P20-P25.agc:250` +10 |
-| `MEASUREMENT_INCORPORATION.agc:252` (FAZA) | 2 | PHSBB2 | `P20-P25.agc:1256`, `P20-P25.agc:1342` | `R61C+L01 +2 (EBANK 5)`, `R61C+L05 +17 (EBANK 5)` | `FAZA +2` | `R61C+L05 +17: CCS R65CNTR at P20-P25.agc:1350` |
+| `INTEGRATION_INITIALIZATION.agc:1111` (GRP2PC +2) | 2 | PHSBB2 | `P20-P25.agc:1025`, `P20-P25.agc:1146`, `P20-P25.agc:1189` +11 | `526ALRM1 +14 (EBANK 3)`, `ALRMLT +3 (EBANK 3)`, `P20LEM1 +2 (EBANK 3)` +11 | `GRP2PC +4` | `526ALRM1 +14: CCS R65CNTR at P20-P25.agc:1350`, `ALRMLT +3: CCS R65CNTR at P20-P25.agc:1350`, `P20LEM1 +2: TS MARKCTR at P20-P25.agc:250` +11 |
+| `MEASUREMENT_INCORPORATION.agc:252` (FAZA) | 2 | PHSBB2 | `P20-P25.agc:1256`, `P20-P25.agc:1342` | `R61C+L01 +2 (EBANK 5)`, `R61C+L05 +17 (EBANK 5)` | `FAZA +2` | `R61C+L01 +2: CCS R65CNTR at P20-P25.agc:1350`, `R61C+L05 +17: CCS R65CNTR at P20-P25.agc:1350` |
 | `P20-P25.agc:1025` (R21DISP) | 2 | PHSBB2 | `INTEGRATION_INITIALIZATION.agc:1111` | `GRP2PC +4 (EBANK 7)` | `R21DISP +2` | not found |
 | `P20-P25.agc:1146` (R24LEM2) | 2 | PHSBB2 | `INTEGRATION_INITIALIZATION.agc:1111` | `GRP2PC +4 (EBANK 7)` | `R24LEM2 +2` | not found |
 | `P20-P25.agc:1189` (R24LEM3) | 2 | PHSBB2 | `INTEGRATION_INITIALIZATION.agc:1111` | `GRP2PC +4 (EBANK 7)` | `R24LEM3 +2` | not found |
