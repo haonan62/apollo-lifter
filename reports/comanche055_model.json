@@ -1,0 +1,1105 @@
+{
+ "program": "Comanche055",
+ "checks": [
+  {
+   "id": "M1",
+   "title": "PHASCHNG stores what its parameter words say",
+   "claim": "For every parameter word of type A, B or C, every inline argument, clock and prior memory: the group's phase pair, PHSPRDT, PHSNAME, PHSBB and TBASE, and LONGBASE, get the documented values, no other restart word changes, and control returns past the inline words with the caller's banks.",
+   "status": "proved",
+   "assumptions": [
+    "groups 1-6, bits the format requires to be 0 are 0"
+   ],
+   "paths": 216,
+   "queries": 3125,
+   "longest": 85,
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "M2",
+   "title": "2PHSCHNG stores what its parameter words say",
+   "claim": "For every parameter word of type A, B or C, every inline argument, clock and prior memory: the group's phase pair, PHSPRDT, PHSNAME, PHSBB and TBASE, and LONGBASE, get the documented values, no other restart word changes, and control returns past the inline words with the caller's banks.",
+   "status": "proved",
+   "assumptions": [
+    "groups 1-6, bits the format requires to be 0 are 0",
+    "the two groups differ",
+    "the first word is type A, as documented"
+   ],
+   "paths": 2160,
+   "queries": 27653,
+   "longest": 105,
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "M3a",
+   "title": "A restart inside PHASCHNG is safe when the stored phase changes",
+   "claim": "If the stored phase of its group changes, a restart after any single write sees the old setting, the new setting, or a broken pair that alarm 1107 catches.",
+   "status": "proved",
+   "assumptions": [
+    "the phase pairs were consistent and not negative before the call"
+   ],
+   "paths": 216,
+   "queries": 210,
+   "longest": 85,
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "M3b",
+   "title": "A restart inside 2PHSCHNG is safe when the stored phase changes",
+   "claim": "If the stored phase of its second group changes, a restart after any single write sees the old setting, the new setting, or a broken pair that alarm 1107 catches.",
+   "status": "proved",
+   "assumptions": [
+    "the phase pairs were consistent and not negative before the call"
+   ],
+   "paths": 2160,
+   "queries": 2100,
+   "longest": 105,
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "M4a",
+   "title": "A restart inside PHASCHNG is safe when the stored phase stays the same",
+   "claim": "The same, for an update that stores the phase value already there (e.g. one type C job after another in a group).",
+   "status": "refuted",
+   "assumptions": [
+    "the phase pairs were consistent and not negative before the call"
+   ],
+   "paths": 216,
+   "queries": 1104,
+   "longest": 85,
+   "counterexample": {
+    "violates": "restart after the write to TBASE3 at PHASE_TABLE_MAINTENANCE.agc:360",
+    "W": "60043",
+    "old phase": "00004",
+    "old name": "00000",
+    "new name": "00000",
+    "old TBASE": "00000",
+    "new TBASE": "77777"
+   },
+   "note": ""
+  },
+  {
+   "id": "M4b",
+   "title": "A restart inside 2PHSCHNG is safe when the stored phase stays the same",
+   "claim": "The same, for an update that stores the phase value already there (e.g. one type C job after another in a group).",
+   "status": "refuted",
+   "assumptions": [
+    "the phase pairs were consistent and not negative before the call"
+   ],
+   "paths": 2160,
+   "queries": 14940,
+   "longest": 105,
+   "counterexample": {
+    "violates": "restart after the write to TBASE4 at PHASE_TABLE_MAINTENANCE.agc:360",
+    "W": "60024",
+    "old phase": "00002",
+    "old name": "00000",
+    "new name": "00000",
+    "old TBASE": "00000",
+    "new TBASE": "77777"
+   },
+   "note": ""
+  },
+  {
+   "id": "M5",
+   "title": "A restart inside 2PHSCHNG is safe for its first group",
+   "claim": "A restart after any single write sees the first group's old or new setting, or a broken pair.",
+   "status": "refuted",
+   "assumptions": [
+    "the phase pairs were consistent and not negative before the call",
+    "LONGBASE is left alone (the second word's L bit is off)"
+   ],
+   "paths": 2160,
+   "queries": 2700,
+   "longest": 105,
+   "counterexample": {
+    "violates": "restart after the write to -PHASE3 at PHASE_TABLE_MAINTENANCE.agc:344",
+    "W": "41723",
+    "old phase": "01605",
+    "old name": "00000",
+    "new name": "00000",
+    "old TBASE": "00000",
+    "new TBASE": "77777"
+   },
+   "note": ""
+  },
+  {
+   "id": "M6",
+   "title": "GOPROG3 checks the phase table and restarts exactly the active groups",
+   "claim": "For every phase table: alarm 1107 if and only if some pair is inconsistent; otherwise RESTARTS is entered once for each group with a nonzero phase, in the order 6 to 1, with that phase; and P00 is entered if and only if no group is active and MODREG is not negative.",
+   "status": "proved",
+   "assumptions": [
+    "phases are not negative (R9)"
+   ],
+   "paths": 148,
+   "queries": 2492,
+   "longest": 168,
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "M7",
+   "title": "RESTARTS restarts a variable job as stored",
+   "claim": "For every type B or C job setting: the first request is FINDVAC with PHSPRDT when it is positive, NOVAC with -PHSPRDT otherwise, for exactly the 2CADR in PHSNAME/PHSBB; a type C phase makes no other request.",
+   "status": "proved",
+   "assumptions": [
+    "type B phases carry table phase 1 (table parts are M10, M11)"
+   ],
+   "paths": 24,
+   "queries": 262,
+   "longest": 42,
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "M8",
+   "title": "RESTARTS reschedules a variable task for the time it was due",
+   "claim": "For every type C task setting with a direct delay, every TBASE and clock: WAITLIST is called for the stored 2CADR with delay - ((TIME1 - start) mod 2^14) centiseconds, or 1 when that is not positive; a stored -0 gives 1.",
+   "status": "proved",
+   "assumptions": [
+    "the start time stored in TBASE is not negative",
+    "the clock did not wrap past the start again (163.84 s, R6)"
+   ],
+   "paths": 66,
+   "queries": 465,
+   "longest": 47,
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "M8b",
+   "title": "RESTARTS reschedules variable tasks with indirect delays",
+   "claim": "For every type C task site whose delay word is a -GENADR: the same, with the delay read from the named erasable in the EBANK of the task's BBCON.",
+   "status": "vacuous",
+   "assumptions": [
+    "the start time in TBASE and the delay word are not negative",
+    "the clock did not wrap past the start again (R6)"
+   ],
+   "paths": 0,
+   "queries": 0,
+   "longest": 0,
+   "counterexample": null,
+   "note": "0 sites"
+  },
+  {
+   "id": "M9",
+   "title": "RESTARTS restarts table jobs as listed",
+   "claim": "For every table phase a site sets, the requests are the entries of the table, in order, with their kinds, 2CADRs and priorities, whatever else is in memory.",
+   "status": "proved",
+   "assumptions": [],
+   "paths": 149,
+   "queries": 362,
+   "longest": 93,
+   "counterexample": null,
+   "note": "51 table phases"
+  },
+  {
+   "id": "M10",
+   "title": "RESTARTS reschedules table tasks for the time they were due",
+   "claim": "For every task entry, every TBASE, clock and (for indirect delays) delay word: WAITLIST gets delay - ((TIME1 - start) mod 2^14), or 1 when that is not positive.",
+   "status": "proved",
+   "assumptions": [
+    "the start time in TBASE is not negative",
+    "delay words are not negative",
+    "the clock did not wrap past the start again (R6)"
+   ],
+   "paths": 105,
+   "queries": 369,
+   "longest": 93,
+   "counterexample": null,
+   "note": "51 table phases"
+  },
+  {
+   "id": "M11",
+   "title": "RESTARTS reschedules long calls for the time they were due",
+   "claim": "For every long-call entry, every LONGBASE, two-word clock and delay: with left = delay - (TIME2:TIME1 - LONGBASE), LONGCALL gets left when it is positive, WAITLIST gets 1 otherwise.",
+   "status": "proved",
+   "assumptions": [
+    "LONGBASE, the clock and the delay are not negative",
+    "LONGBASE is not after now"
+   ],
+   "paths": 18,
+   "queries": 106,
+   "longest": 65,
+   "counterexample": null,
+   "note": "51 table phases"
+  },
+  {
+   "id": "M12",
+   "title": "LONGCALL splits a long delay without losing time",
+   "claim": "For every positive two-word delay, including words of opposite sign as DAS leaves them: LONGCALL does not abort, and either schedules its last task with exactly the time left, or schedules another cycle of 2^13 cs and keeps the rest, still positive.",
+   "status": "proved",
+   "assumptions": [],
+   "paths": 9,
+   "queries": 57,
+   "longest": 21,
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "M13",
+   "title": "The restart entry keeps the restart table",
+   "claim": "From address 4000 with any memory, no write before GOPROG3 touches a phase pair, PHSNAME, PHSPRDT, TBASE or LONGBASE. With M6-M11 (the same for GOPROG3 and RESTARTS), any number of restarts during a restart ends in the same requests as one, with delays measured from the same base.",
+   "status": "proved",
+   "assumptions": [
+    "no erasable test was interrupted (ERESTORE = +0)",
+    "the crew is not holding the fresh-start buttons (LIGHTSET returns)",
+    "the AGC warning light is off (Comanche takes a fresh start when it is on)"
+   ],
+   "paths": 48,
+   "queries": 310,
+   "longest": 732,
+   "counterexample": null,
+   "note": ""
+  }
+ ],
+ "tears": [
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "INTEGRATION_INITIALIZATION.agc:1186",
+   "label": "GRP2PC +2",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:647",
+    "INTEGRATION_INITIALIZATION.agc:836",
+    "MEASUREMENT_INCORPORATION.agc:267",
+    "P20-P25.agc:1150",
+    "P20-P25.agc:2076",
+    "P20-P25.agc:2088",
+    "P20-P25.agc:2918",
+    "P20-P25.agc:2993"
+   ],
+   "seen": [
+    "INTWAKEC +7",
+    "INTWAKEU +20",
+    "P41CSM +7",
+    "TFFEL1 +16",
+    "TFFXTEST +26",
+    "UPSTORE +4",
+    "UPVERIFY +11"
+   ],
+   "exposed": [],
+   "new": "GRP2PC +4"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "INTEGRATION_INITIALIZATION.agc:647",
+   "label": "ANDOUT +3",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1186",
+    "MEASUREMENT_INCORPORATION.agc:267",
+    "ORBITAL_INTEGRATION.agc:741",
+    "P20-P25.agc:1150",
+    "P20-P25.agc:2076",
+    "P20-P25.agc:2088",
+    "P20-P25.agc:2918",
+    "P20-P25.agc:2993"
+   ],
+   "seen": [
+    "ATOPCSM +8",
+    "ENTMID1 +2",
+    "MOVEPCSM +5",
+    "OKTOGRAB",
+    "PTOACSM",
+    "RVCON +3",
+    "TSTRLSRM +5"
+   ],
+   "exposed": [],
+   "new": "ANDOUT +5"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "INTEGRATION_INITIALIZATION.agc:836",
+   "label": "INTWAKE +7",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1186",
+    "MEASUREMENT_INCORPORATION.agc:267",
+    "ORBITAL_INTEGRATION.agc:741",
+    "P20-P25.agc:1150",
+    "P20-P25.agc:2076",
+    "P20-P25.agc:2088",
+    "P20-P25.agc:2918",
+    "P20-P25.agc:2993"
+   ],
+   "seen": [
+    "ATOPCSM +8",
+    "ENTMID1 +2",
+    "MOVEPCSM +5",
+    "OKTOGRAB",
+    "PTOACSM",
+    "RVCON +3",
+    "TSTRLSRM +5"
+   ],
+   "exposed": [],
+   "new": "INTWAKE +9"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "MEASUREMENT_INCORPORATION.agc:267",
+   "label": "FAZA",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1186",
+    "INTEGRATION_INITIALIZATION.agc:647",
+    "INTEGRATION_INITIALIZATION.agc:836",
+    "P20-P25.agc:1150",
+    "P20-P25.agc:2076",
+    "P20-P25.agc:2088",
+    "P20-P25.agc:2918",
+    "P20-P25.agc:2993"
+   ],
+   "seen": [
+    "INCORP2 +2",
+    "P37E +1",
+    "P37GFRB1 +1",
+    "RTE367 +7",
+    "RTE380 +14",
+    "RTE380 +2",
+    "Z123 +6"
+   ],
+   "exposed": [],
+   "new": "FAZA +2"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "ORBITAL_INTEGRATION.agc:741",
+   "label": "ENDSTATE +12",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1186",
+    "INTEGRATION_INITIALIZATION.agc:647",
+    "INTEGRATION_INITIALIZATION.agc:836"
+   ],
+   "seen": [
+    "DIFEQ+2 +5",
+    "GAMCOMP +78",
+    "QUALITY3 +36"
+   ],
+   "exposed": [],
+   "new": "ENDSTATE +14"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P20-P25.agc:1150",
+   "label": "RENDISP +11",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1186",
+    "INTEGRATION_INITIALIZATION.agc:647",
+    "INTEGRATION_INITIALIZATION.agc:836",
+    "MEASUREMENT_INCORPORATION.agc:267"
+   ],
+   "seen": [
+    "CRS61.2 +27",
+    "CRS61.2A",
+    "REND14A +3",
+    "REND5A +15"
+   ],
+   "exposed": [],
+   "new": "RENDISP +13"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P20-P25.agc:2076",
+   "label": "S22I=N +1",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1186",
+    "INTEGRATION_INITIALIZATION.agc:647",
+    "INTEGRATION_INITIALIZATION.agc:836",
+    "MEASUREMENT_INCORPORATION.agc:267"
+   ],
+   "seen": [
+    "9DWAAB +2",
+    "9DWNEXEP +5",
+    "S22F244 +24",
+    "S2INTS1 +13"
+   ],
+   "exposed": [],
+   "new": "S22I=N +3"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P20-P25.agc:277",
+   "label": "P22OVER +1",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1186",
+    "INTEGRATION_INITIALIZATION.agc:647",
+    "INTEGRATION_INITIALIZATION.agc:836",
+    "MEASUREMENT_INCORPORATION.agc:267"
+   ],
+   "seen": [
+    "9DWAAB +2",
+    "9DWNEXEP +5",
+    "S22F244 +24",
+    "S2INTS1 +13"
+   ],
+   "exposed": [],
+   "new": "P22OVER +3"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P20-P25.agc:2993",
+   "label": "R23.2 +4",
+   "group": 2,
+   "after_write": [
+    "PHSBB2"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1186",
+    "INTEGRATION_INITIALIZATION.agc:647",
+    "INTEGRATION_INITIALIZATION.agc:836",
+    "MEASUREMENT_INCORPORATION.agc:267"
+   ],
+   "seen": [
+    "HORIZ.1 +14",
+    "JCAXIS +5",
+    "R23.3 +4",
+    "S30.1 +17"
+   ],
+   "exposed": [],
+   "new": "R23.2 +6"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P30,P37.agc:82",
+   "label": "COMPTGO +10",
+   "group": 4,
+   "after_write": [
+    "PHSBB4"
+   ],
+   "previous": [
+    "P40-P47.agc:977",
+    "P40-P47.agc:986"
+   ],
+   "seen": [
+    "CNTNUP30 +4",
+    "PARAM30 +2"
+   ],
+   "exposed": [],
+   "new": "COMPTGO +14"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P40-P47.agc:1668",
+   "label": "SPBIT1 +11",
+   "group": 5,
+   "after_write": [
+    "PHSBB5"
+   ],
+   "previous": [
+    "P40-P47.agc:772",
+    "P40-P47.agc:806",
+    "P40-P47.agc:868"
+   ],
+   "seen": [
+    "CORCOPY +5",
+    "ENABL1 +1",
+    "EXRSTRT +2"
+   ],
+   "exposed": [],
+   "new": "SPBIT1 +13"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P40-P47.agc:772",
+   "label": "UPDATEVG +15",
+   "group": 5,
+   "after_write": [
+    "PHSBB5"
+   ],
+   "previous": [
+    "P40-P47.agc:1668"
+   ],
+   "seen": [
+    "TRIMONLY +11"
+   ],
+   "exposed": [],
+   "new": "UPDATEVG +17"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P40-P47.agc:806",
+   "label": "SURELY.9 +5",
+   "group": 5,
+   "after_write": [
+    "PHSBB5"
+   ],
+   "previous": [
+    "P40-P47.agc:1668"
+   ],
+   "seen": [
+    "TRIMONLY +11"
+   ],
+   "exposed": [],
+   "new": "SURELY.9 +8"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P40-P47.agc:868",
+   "label": "SERVXT +29",
+   "group": 5,
+   "after_write": [
+    "PHSBB5"
+   ],
+   "previous": [
+    "P40-P47.agc:1668"
+   ],
+   "seen": [
+    "TRIMONLY +11"
+   ],
+   "exposed": [],
+   "new": "SERVXT +32"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P40-P47.agc:986",
+   "label": "V99T",
+   "group": 4,
+   "after_write": [
+    "PHSBB4"
+   ],
+   "previous": [
+    "P30,P37.agc:82"
+   ],
+   "seen": [
+    "SETUPDYN +2"
+   ],
+   "exposed": [],
+   "new": "V99TJOB"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P51-P53.agc:1202",
+   "label": "COARFINE +1",
+   "group": 4,
+   "after_write": [
+    "PHSBB4"
+   ],
+   "previous": [
+    "P51-P53.agc:231"
+   ],
+   "seen": [
+    "R52HA +7"
+   ],
+   "exposed": [],
+   "new": "COARFINE +3"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P51-P53.agc:231",
+   "label": "P52C",
+   "group": 4,
+   "after_write": [
+    "PHSBB4"
+   ],
+   "previous": [
+    "P51-P53.agc:1202"
+   ],
+   "seen": [
+    "4D/SDZ +1"
+   ],
+   "exposed": [],
+   "new": "P52C +2"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "P61-P67.agc:405",
+   "label": "P65 +6",
+   "group": 5,
+   "after_write": [
+    "PHSBB5"
+   ],
+   "previous": [
+    "REENTRY_CONTROL.agc:1349",
+    "REENTRY_CONTROL.agc:168"
+   ],
+   "seen": [
+    "EARTHL",
+    "LUNVEL +2"
+   ],
+   "exposed": [],
+   "new": "P65 +9"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "REENTRY_CONTROL.agc:1349",
+   "label": "STEEROFF +7",
+   "group": 5,
+   "after_write": [
+    "PHSBB5"
+   ],
+   "previous": [
+    "P61-P67.agc:405"
+   ],
+   "seen": [
+    "HUNTEST1 +8"
+   ],
+   "exposed": [],
+   "new": "STEEROFF +10"
+  },
+  {
+   "kind": "wrong-code",
+   "effect": "relaunches code that is neither the old nor the new restart point",
+   "where": "REENTRY_CONTROL.agc:168",
+   "label": "REFAZE10",
+   "group": 5,
+   "after_write": [
+    "PHSBB5"
+   ],
+   "previous": [
+    "P61-P67.agc:405"
+   ],
+   "seen": [
+    "HUNTEST1 +8"
+   ],
+   "exposed": [],
+   "new": "REFAZE10 +2"
+  },
+  {
+   "kind": "wrong-ebank",
+   "effect": "relaunches the old restart point with the new one's EBANK",
+   "where": "INTEGRATION_INITIALIZATION.agc:1177",
+   "label": "INTWAKUP +5",
+   "group": 6,
+   "after_write": [
+    "PHSBB6"
+   ],
+   "previous": [
+    "UPDATE_PROGRAM.agc:361",
+    "UPDATE_PROGRAM.agc:405",
+    "UPDATE_PROGRAM.agc:414",
+    "UPDATE_PROGRAM.agc:534"
+   ],
+   "seen": [
+    "DELTAOK +5 (EBANK 0)",
+    "TIMEDIDR +16 (EBANK 0)",
+    "UPEND70 +28 (EBANK 0)",
+    "UPWAKE +3 (EBANK 0)"
+   ],
+   "exposed": [
+    "UPWAKE +3: DAS TETCSM at UPDATE_PROGRAM.agc:520"
+   ],
+   "new": "INTWAKUP +7"
+  },
+  {
+   "kind": "wrong-ebank",
+   "effect": "relaunches the old restart point with the new one's EBANK",
+   "where": "P11.agc:221",
+   "label": "REP11A +23",
+   "group": 3,
+   "after_write": [
+    "PHSBB3"
+   ],
+   "previous": [
+    "P11.agc:204"
+   ],
+   "seen": [
+    "REP11A +13 (EBANK 7)"
+   ],
+   "exposed": [
+    "REP11A +13: DXCH TEPHEM at P11.agc:211"
+   ],
+   "new": "REP11A +26"
+  },
+  {
+   "kind": "wrong-ebank",
+   "effect": "relaunches the old restart point with the new one's EBANK",
+   "where": "P40-P47.agc:772",
+   "label": "UPDATEVG +15",
+   "group": 5,
+   "after_write": [
+    "PHSBB5"
+   ],
+   "previous": [
+    "P40-P47.agc:868"
+   ],
+   "seen": [
+    "SERVXT +32 (EBANK 6)"
+   ],
+   "exposed": [],
+   "new": "UPDATEVG +17"
+  },
+  {
+   "kind": "wrong-ebank",
+   "effect": "relaunches the old restart point with the new one's EBANK",
+   "where": "P40-P47.agc:806",
+   "label": "SURELY.9 +5",
+   "group": 5,
+   "after_write": [
+    "PHSBB5"
+   ],
+   "previous": [
+    "P40-P47.agc:868"
+   ],
+   "seen": [
+    "SERVXT +32 (EBANK 6)"
+   ],
+   "exposed": [],
+   "new": "SURELY.9 +8"
+  },
+  {
+   "kind": "wrong-ebank",
+   "effect": "relaunches the old restart point with the new one's EBANK",
+   "where": "P40-P47.agc:868",
+   "label": "SERVXT +29",
+   "group": 5,
+   "after_write": [
+    "PHSBB5"
+   ],
+   "previous": [
+    "P40-P47.agc:772",
+    "P40-P47.agc:806"
+   ],
+   "seen": [
+    "SURELY.9 +8 (EBANK 7)",
+    "UPDATEVG +17 (EBANK 7)"
+   ],
+   "exposed": [
+    "UPDATEVG +17: CA NBRCYCLP at P40-P47.agc:775"
+   ],
+   "new": "SERVXT +32"
+  },
+  {
+   "kind": "wrong-ebank",
+   "effect": "relaunches the old restart point with the new one's EBANK",
+   "where": "UPDATE_PROGRAM.agc:361",
+   "label": "UPWAKE +1",
+   "group": 6,
+   "after_write": [
+    "PHSBB6"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1177"
+   ],
+   "seen": [
+    "INTWAKUP +7 (EBANK 3)"
+   ],
+   "exposed": [],
+   "new": "UPWAKE +3"
+  },
+  {
+   "kind": "wrong-ebank",
+   "effect": "relaunches the old restart point with the new one's EBANK",
+   "where": "UPDATE_PROGRAM.agc:514",
+   "label": "UPEND70 +11",
+   "group": 6,
+   "after_write": [
+    "PHSBB6"
+   ],
+   "previous": [
+    "INTEGRATION_INITIALIZATION.agc:1177"
+   ],
+   "seen": [
+    "INTWAKUP +7 (EBANK 3)"
+   ],
+   "exposed": [],
+   "new": "UPEND70 +13"
+  },
+  {
+   "kind": "stale-tbase",
+   "effect": "times the new setting from the old TBASE",
+   "where": "CM_ENTRY_DIGITAL_AUTOPILOT.agc:283",
+   "label": "CM/DAP2C +25",
+   "group": 6,
+   "after_write": [
+    "-PHASE6"
+   ],
+   "previous": [
+    "any other phase"
+   ],
+   "seen": [],
+   "exposed": [],
+   "new": null
+  },
+  {
+   "kind": "stale-tbase",
+   "effect": "times the new setting from the old TBASE",
+   "where": "P11.agc:242",
+   "label": "REP11A +38",
+   "group": 4,
+   "after_write": [
+    "-PHASE4"
+   ],
+   "previous": [
+    "IMU_CALIBRATION_AND_ALIGNMENT.agc:510",
+    "any other phase"
+   ],
+   "seen": [],
+   "exposed": [],
+   "new": null
+  },
+  {
+   "kind": "stale-tbase",
+   "effect": "times the new setting from the old TBASE",
+   "where": "P30,P37.agc:82",
+   "label": "COMPTGO +10",
+   "group": 6,
+   "after_write": [
+    "-PHASE6"
+   ],
+   "previous": [
+    "P40-P47.agc:1121",
+    "P40-P47.agc:133",
+    "P40-P47.agc:977",
+    "P40-P47.agc:986",
+    "any other phase"
+   ],
+   "seen": [],
+   "exposed": [],
+   "new": null
+  },
+  {
+   "kind": "stale-tbase",
+   "effect": "times the new setting from the old TBASE",
+   "where": "P40-P47.agc:1136",
+   "label": "V99FLASH +2",
+   "group": 4,
+   "after_write": [
+    "-PHASE4"
+   ],
+   "previous": [
+    "P40-P47.agc:1121",
+    "any other phase"
+   ],
+   "seen": [],
+   "exposed": [],
+   "new": null
+  },
+  {
+   "kind": "stale-tbase",
+   "effect": "times the new setting from the old TBASE",
+   "where": "P40-P47.agc:133",
+   "label": "TRIMONLY +14",
+   "group": 6,
+   "after_write": [
+    "-PHASE6"
+   ],
+   "previous": [
+    "P30,P37.agc:82",
+    "P40-P47.agc:297",
+    "P40-P47.agc:977",
+    "P40-P47.agc:986",
+    "any other phase"
+   ],
+   "seen": [],
+   "exposed": [],
+   "new": null
+  },
+  {
+   "kind": "stale-tbase",
+   "effect": "times the new setting from the old TBASE",
+   "where": "P40-P47.agc:297",
+   "label": "P41/DSP +9",
+   "group": 6,
+   "after_write": [
+    "-PHASE6"
+   ],
+   "previous": [
+    "P40-P47.agc:1121",
+    "P40-P47.agc:133",
+    "P40-P47.agc:977",
+    "P40-P47.agc:986",
+    "any other phase"
+   ],
+   "seen": [],
+   "exposed": [],
+   "new": null
+  },
+  {
+   "kind": "stale-tbase",
+   "effect": "times the new setting from the old TBASE",
+   "where": "P40-P47.agc:497",
+   "label": "TIG-5 +6",
+   "group": 4,
+   "after_write": [
+    "-PHASE4"
+   ],
+   "previous": [
+    "P40-P47.agc:133",
+    "P40-P47.agc:168",
+    "P40-P47.agc:297",
+    "P40-P47.agc:403",
+    "any other phase"
+   ],
+   "seen": [],
+   "exposed": [],
+   "new": null
+  },
+  {
+   "kind": "stale-tbase",
+   "effect": "times the new setting from the old TBASE",
+   "where": "P40-P47.agc:631",
+   "label": "IMPLBURN +10",
+   "group": 3,
+   "after_write": [
+    "-PHASE3"
+   ],
+   "previous": [
+    "P40-P47.agc:1136",
+    "P40-P47.agc:497",
+    "P40-P47.agc:661",
+    "any other phase"
+   ],
+   "seen": [],
+   "exposed": [],
+   "new": null
+  },
+  {
+   "kind": "stale-tbase",
+   "effect": "times the new setting from the old TBASE",
+   "where": "P40-P47.agc:868",
+   "label": "SERVXT +29",
+   "group": 3,
+   "after_write": [
+    "-PHASE3"
+   ],
+   "previous": [
+    "any other phase"
+   ],
+   "seen": [],
+   "exposed": [],
+   "new": null
+  },
+  {
+   "kind": "torn-longbase",
+   "effect": "times a long call from a half-written LONGBASE",
+   "where": "P40-P47.agc:168",
+   "label": "P40SET +11",
+   "group": 4,
+   "after_write": [
+    "LONGBASE+1"
+   ],
+   "previous": [
+    "P40-P47.agc:168"
+   ],
+   "seen": [],
+   "exposed": [],
+   "new": null
+  },
+  {
+   "kind": "priority",
+   "effect": "relaunches the old job with the new priority",
+   "where": "P30,P37.agc:82",
+   "label": "COMPTGO +10",
+   "group": 4,
+   "after_write": [
+    "PHSPRDT4"
+   ],
+   "previous": [
+    "P40-P47.agc:977",
+    "P40-P47.agc:986"
+   ],
+   "seen": [
+    "V99EJOB",
+    "V99TJOB"
+   ],
+   "exposed": [],
+   "new": "COMPTGO +14"
+  },
+  {
+   "kind": "priority",
+   "effect": "relaunches the old job with the new priority",
+   "where": "P40-P47.agc:201",
+   "label": "TIGNOW",
+   "group": 4,
+   "after_write": [
+    "PHSBB4",
+    "PHSPRDT4"
+   ],
+   "previous": [
+    "P40-P47.agc:977"
+   ],
+   "seen": [
+    "V99EJOB"
+   ],
+   "exposed": [],
+   "new": "TIGNOW +3"
+  },
+  {
+   "kind": "priority",
+   "effect": "relaunches the old job with the new priority",
+   "where": "P40-P47.agc:986",
+   "label": "V99T",
+   "group": 4,
+   "after_write": [
+    "PHSPRDT4"
+   ],
+   "previous": [
+    "P30,P37.agc:82"
+   ],
+   "seen": [
+    "COMPTGO +14"
+   ],
+   "exposed": [],
+   "new": "V99TJOB"
+  }
+ ],
+ "replay": {
+  "replayed": 73,
+  "confirmed": 73,
+  "inconclusive": [],
+  "failed": []
+ },
+ "tear_stats": {
+  "sites": 138,
+  "pairs": 887,
+  "cuts": 3873,
+  "silent_cuts": 113,
+  "undecided": 0
+ },
+ "static_r0c": {
+  "both": 20,
+  "only_static": [],
+  "only_model": []
+ }
+}

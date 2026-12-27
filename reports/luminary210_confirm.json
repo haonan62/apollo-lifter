@@ -64,14 +64,518 @@
    "runs": [
     {
      "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 15
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 13
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 28
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 4
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 22
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:323",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:323",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:323",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:323",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 35
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 35
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:933",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 10
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:933",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
       "2": "P20-P25.agc:933",
       "4": "P40-P47.agc:290"
      },
      "control": 1,
      "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:933",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 9
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P40-P47.agc:290"
+     },
+     "control": 1,
+     "after_restart": 36
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 1
     }
    ],
-   "note": ""
+   "note": "38 of 64 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -84,14 +588,518 @@
    "runs": [
     {
      "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
       "2": "P20-P25.agc:323",
       "4": "P40-P47.agc:127"
      },
      "control": 1,
      "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:323",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:323",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:323",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:933",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:933",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:933",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:933",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
     }
    ],
-   "note": ""
+   "note": "0 of 64 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -104,14 +1112,518 @@
    "runs": [
     {
      "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1256",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:247",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:288",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:304",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
       "2": "P20-P25.agc:323",
       "4": "P40-P47.agc:127"
      },
      "control": 1,
      "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:323",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:323",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:323",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:329",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:409",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:660",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:686",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:711",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:743",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:749",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:804",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:933",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:933",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:933",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:933",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1146",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P40-P47.agc:127"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P40-P47.agc:246"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P40-P47.agc:361"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1189",
+      "4": "P51-P53.agc:691"
+     },
+     "control": 1,
+     "after_restart": 0
     }
    ],
-   "note": "delay computed at run time; 3 s used"
+   "note": "delay computed at run time; 3 s used; 0 of 64 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",
@@ -367,13 +1879,93 @@
     {
      "setting": {
       "1": "SERVICER.agc:716",
+      "2": "P20-P25.agc:1256"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:716",
+      "2": "P20-P25.agc:247"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:716",
+      "2": "P20-P25.agc:288"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:716",
+      "2": "P20-P25.agc:304"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:716",
+      "2": "P20-P25.agc:323"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:716",
       "2": "P20-P25.agc:329"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:716",
+      "2": "P20-P25.agc:409"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:716",
+      "2": "P20-P25.agc:686"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:716",
+      "2": "P20-P25.agc:933"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:716",
+      "2": "P20-P25.agc:1146"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:716",
+      "2": "P20-P25.agc:1189"
      },
      "control": 1,
      "after_restart": 0
     }
    ],
-   "note": ""
+   "note": "0 of 11 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -393,7 +1985,7 @@
      "after_restart": 1
     }
    ],
-   "note": ""
+   "note": "0 of 1 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -413,7 +2005,7 @@
      "after_restart": 1
     }
    ],
-   "note": ""
+   "note": "0 of 1 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",
@@ -494,7 +2086,7 @@
      "after_restart": 0
     }
    ],
-   "note": "delay read from ZOOMTIME; 3 s preset"
+   "note": "delay read from ZOOMTIME; 3 s preset; 0 of 1 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",
@@ -534,7 +2126,7 @@
    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:703",
    "request": "TWIDDLE CLOKTASK",
    "mode": "pair",
-   "verdict": "lost",
+   "verdict": "duplicated",
    "delay_s": 3.0,
    "then": [],
    "runs": [
@@ -545,9 +2137,57 @@
      },
      "control": 3,
      "after_restart": 0
+    },
+    {
+     "setting": {
+      "3": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:128",
+      "4": "THE_LUNAR_LANDING.agc:206"
+     },
+     "control": 3,
+     "after_restart": 4
+    },
+    {
+     "setting": {
+      "3": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:128",
+      "4": "SERVICER.agc:328"
+     },
+     "control": 3,
+     "after_restart": 4
+    },
+    {
+     "setting": {
+      "3": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:128",
+      "6": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:705"
+     },
+     "control": 3,
+     "after_restart": 5
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:153",
+      "6": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:705"
+     },
+     "control": 3,
+     "after_restart": 5
+    },
+    {
+     "setting": {
+      "4": "THE_LUNAR_LANDING.agc:35",
+      "6": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:705"
+     },
+     "control": 3,
+     "after_restart": 5
+    },
+    {
+     "setting": {
+      "4": "THE_LUNAR_LANDING.agc:206",
+      "6": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:705"
+     },
+     "control": 3,
+     "after_restart": 5
     }
    ],
-   "note": "delay computed at run time; 3 s used"
+   "note": "delay computed at run time; 3 s used; 6 of 7 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",
@@ -680,8 +2320,8 @@
  },
  "summary": {
   "R3-unprotected lost": 9,
-  "R3-duplicate duplicated": 1,
-  "R3-duplicate lost": 5,
+  "R3-duplicate duplicated": 2,
+  "R3-duplicate lost": 4,
   "R3-unprotected inconclusive": 1,
   "R3-duplicate once": 2,
   "R10-pending lost": 1

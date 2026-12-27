@@ -67,6 +67,7 @@ class Site:
     updates: list[PhaseUpdate]
     ret: int | None                  # loc control returns to
     inline_locs: tuple[int, ...] = ()
+    inline_name: tuple[int, int] | None = None     # the inline 2CADR's two words, if any
 
     @property
     def loc(self) -> int:
@@ -103,5 +104,6 @@ def find_sites(cfg: CFG) -> list[Site]:
         elif p.type in ("B", "C"):
             u.name = ret
         updates.append(u)
-        out.append(Site(n, n.callee, updates, ret, ev.inline_locs))
+        name = (args[j], args[j + 1]) if p.a else None
+        out.append(Site(n, n.callee, updates, ret, ev.inline_locs, name))
     return out

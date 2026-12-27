@@ -269,6 +269,10 @@ class Emu:
     def _set_a(self, v16: int) -> None:
         self.reg16[A] = v16 & W.MASK16
 
+    def _bump(self, k: int, d: int) -> int:
+        """k plus or minus one, overflow-corrected: 37777 + 1 wraps to +0."""
+        return W.correct(W.add16(self.read16(k), W.sign_extend(W.from_int(d))))
+
     def _exec(self, ins, word: int, here: int, ext: bool) -> None:
         op = ins.op
         k = word & (0o7777 if op in ("TC", "TCF", "CA", "CS", "AD", "MASK", "DCA", "DCS", "BZF",
@@ -292,8 +296,8 @@ class Emu:
         elif op == "TCF":
             self.z = k
         elif op == "CCS":
-            v = self.read(k) if k not in (A,) else W.correct(self._a16())
-            skip, dabs = W.ccs(v)
+            # A and Q keep their overflow bit: an overflowed value is never a zero
+            skip, dabs = W.ccs16(self.reg16[k]) if k in (A, Q) else W.ccs(self.read(k))
             self._set_a(dabs)
             self.z = (self.z + skip) & 0o7777
         elif op == "INDEX":
@@ -316,7 +320,9 @@ class Emu:
         elif op == "SU":
             self._set_a(W.add16(self._a16(), ~self.read16(k) & W.MASK16))
         elif op == "MASK":
-            self._set_a(self._a16() & self.read16(k))
+            # with a memory operand A is overflow-corrected first; registers use all 16 bits
+            self._set_a(self._a16() & self.reg16[k] if k in (A, Q)
+                        else W.sign_extend(W.correct(self._a16()) & self.read(k)))
         elif op == "TS":
             a = self._a16()
             self.write(k, W.correct(a), a)
@@ -354,7 +360,7 @@ class Emu:
             self._set_a(~self.read16(k))
             self.write(L, ~v1)
         elif op == "INCR":
-            self.write(k, W.add15(self.read(k), 1))
+            self.write(k, self._bump(k, 1))
         elif op == "ADS":
             s = W.add16(self._a16(), self.read16(k))
             self._set_a(s)
@@ -363,11 +369,11 @@ class Emu:
             self._das(k)
         elif op == "AUG":
             v = self.read(k)
-            self.write(k, W.add15(v, W.from_int(-1) if W.is_neg(v) else 1))
+            self.write(k, self._bump(k, -1 if W.is_neg(v) else 1))
         elif op == "DIM":
             v = self.read(k)
             if not W.is_zero(v):
-                self.write(k, W.add15(v, 1 if W.is_neg(v) else W.from_int(-1)))
+                self.write(k, self._bump(k, 1 if W.is_neg(v) else -1))
         elif op == "MSU":
             d = (W.to_int(W.correct(self._a16())) - W.to_int(self.read(k))) % 0o100000
             self._set_a(W.sign_extend(d if d < 0o40000 else d))
@@ -422,26 +428,26 @@ class Emu:
             self._set_a(W.sign_extend(a ^ cv))
 
     def _das(self, k: int) -> None:
-        def dp(hi, lo):
-            return W.to_int(hi) * 0o40000 + W.to_int(lo)
-        s = dp(self.read(k), self.read(k + 1)) + dp(W.correct(self._a16()), self.read(L))
-        sign = -1 if s < 0 else 1
-        m = abs(s)
-        hi, lo = m >> 14, m & 0o37777
-        ov = 0
-        if hi > 0o37777:
-            hi &= 0o37777
-            ov = sign
-        self.write(k + 1, W.from_int(sign * lo))
-        self.write(k, W.from_int(sign * hi))
-        self._set_a(ov & W.MASK16 if ov >= 0 else W.MASK16 - 1)
+        # The words are added separately, with the carry out of the low word
+        # added to the high one, so their signs may differ (as in yaAGC).
+        lo = W.add16(W.sign_extend(self.read(L)), self.read16(k + 1))
+        hi = W.add16(self._a16(), self.read16(k))
+        carry = W.overflow(lo)
+        if carry:
+            hi = W.add16(hi, 1 if carry > 0 else W.MASK16 - 1)
+        ov = W.overflow(hi)
+        self.write(k + 1, W.correct(lo))
+        self.write(k, W.correct(hi), hi)
+        self._set_a(1 if ov > 0 else W.MASK16 - 1 if ov < 0 else 0)
         self.write(L, 0)
 
     def _mp(self, k: int) -> None:
         a = W.to_int(W.correct(self._a16()))
         b = W.to_int(self.read(k))
         p = a * b
-        neg = (p < 0) or (p == 0 and ((a < 0) != (b < 0)) and (a != 0 or b != 0))
+        # A = +-0 times a nonzero word gives a zero of the product's sign;
+        # anything times a zero in memory gives +0 (as in yaAGC)
+        neg = (p < 0) or (b != 0 and a == 0 and (W.is_neg(W.correct(self._a16())) != (b < 0)))
         m = abs(p)
         hi, lo = m >> 14, m & 0o37777
         if neg:

@@ -6,8 +6,8 @@
   request is installed (by running its phase change), the request is run, and
   the computer is restarted. Confirmed if, with the work starting normally
   without a restart, no setting brings it back after one.
-- R3-duplicate: the two settings the finding names are installed together;
-  confirmed if the work starts more often after the restart than without it.
+- R3-duplicate: every pair of settings the finding allows is installed together;
+  confirmed if for some pair the work starts more often after the restart than without it.
 - R10-pending: as R3, with the later phase change that drops the protection run
   after the request.
 - R7 abort: a GOJAM at every instruction boundary of the abort through POODOO.

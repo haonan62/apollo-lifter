@@ -1,4 +1,4 @@
-"""Command line: agclift asm | diff | lift | restart | datalog | confirm."""
+"""Command line: agclift asm | diff | lift | restart | datalog | confirm | model."""
 
 from __future__ import annotations
 
@@ -77,6 +77,29 @@ def cmd_confirm(args) -> int:
     return 0
 
 
+def cmd_model(args) -> int:
+    try:
+        import z3  # noqa: F401
+    except ImportError:
+        print("agclift model needs z3: pip install z3-solver", file=sys.stderr)
+        return 2
+    from .lift.program import Program
+    from .restart.rules import analyze
+    from .smt import report
+    name = os.path.basename(os.path.normpath(args.source))
+    an = analyze(Program.from_source(_main_path(args.source), name), properties=False)
+    res = report.model(an, checks=not args.tears_only, yaagc=not args.no_yaagc)
+    os.makedirs(args.out, exist_ok=True)
+    md = os.path.join(args.out, f"{name.lower()}_model.md")
+    js = os.path.join(args.out, f"{name.lower()}_model.json")
+    report.write(res, md, js)
+    for c in res["checks"]:
+        print(f"{c['id']:4} {c['status']:8} {c['title']}")
+    print(f"tears: {dict(Counter(r['kind'] for r in res['tears']))}")
+    print(f"wrote {md} and {js}")
+    return 0
+
+
 def cmd_restart(args) -> int:
     from .lift.program import Program
     from .restart import report
@@ -140,6 +163,12 @@ def main(argv=None) -> int:
     p.add_argument("-o", "--out", default="reports")
     p.add_argument("--no-abort", action="store_true", help="skip the R7 abort sweep")
     p.set_defaults(fn=cmd_confirm)
+    p = sub.add_parser("model", help="model-check the restart code with z3 (needs z3-solver; takes minutes)")
+    p.add_argument("source")
+    p.add_argument("-o", "--out", default="reports")
+    p.add_argument("--tears-only", action="store_true", help="only the per-site tear search (seconds)")
+    p.add_argument("--no-yaagc", action="store_true", help="skip the yaAGC replay")
+    p.set_defaults(fn=cmd_model)
     p = sub.add_parser("datalog", help="export restart facts, run restart.dl, cross-check with the Python analysis")
     p.add_argument("source")
     p.add_argument("-o", "--out", required=True, help="directory for facts/ and restart.dl")

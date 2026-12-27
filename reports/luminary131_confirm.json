@@ -231,10 +231,282 @@
    "where": "DAP_INTERFACE_SUBROUTINES.agc:95",
    "request": "NOVAC 1/ACCJOB",
    "mode": "pair",
-   "verdict": "once",
+   "verdict": "duplicated",
    "delay_s": 0.5,
    "then": [],
    "runs": [
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
+      "4": "P40-P47.agc:108"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
+      "4": "P40-P47.agc:265"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
+      "4": "P40-P47.agc:323"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
+      "4": "P40-P47.agc:584"
+     },
+     "control": 1,
+     "after_restart": 2
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:268",
+      "4": "P40-P47.agc:108"
+     },
+     "control": 1,
+     "after_restart": 15
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:268",
+      "4": "P40-P47.agc:265"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:268",
+      "4": "P40-P47.agc:323"
+     },
+     "control": 1,
+     "after_restart": 13
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:268",
+      "4": "P40-P47.agc:584"
+     },
+     "control": 1,
+     "after_restart": 11
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:291",
+      "4": "P40-P47.agc:108"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:291",
+      "4": "P40-P47.agc:265"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:291",
+      "4": "P40-P47.agc:323"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:291",
+      "4": "P40-P47.agc:584"
+     },
+     "control": 1,
+     "after_restart": 2
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:297",
+      "4": "P40-P47.agc:108"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:297",
+      "4": "P40-P47.agc:265"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:297",
+      "4": "P40-P47.agc:323"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:297",
+      "4": "P40-P47.agc:584"
+     },
+     "control": 1,
+     "after_restart": 2
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:370",
+      "4": "P40-P47.agc:108"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:370",
+      "4": "P40-P47.agc:265"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:370",
+      "4": "P40-P47.agc:323"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:370",
+      "4": "P40-P47.agc:584"
+     },
+     "control": 1,
+     "after_restart": 2
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:643",
+      "4": "P40-P47.agc:108"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:643",
+      "4": "P40-P47.agc:265"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:643",
+      "4": "P40-P47.agc:323"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:643",
+      "4": "P40-P47.agc:584"
+     },
+     "control": 1,
+     "after_restart": 2
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:932",
+      "4": "P40-P47.agc:108"
+     },
+     "control": 1,
+     "after_restart": 10
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:932",
+      "4": "P40-P47.agc:265"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:932",
+      "4": "P40-P47.agc:323"
+     },
+     "control": 1,
+     "after_restart": 9
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:932",
+      "4": "P40-P47.agc:584"
+     },
+     "control": 1,
+     "after_restart": 10
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1180",
+      "4": "P40-P47.agc:108"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1180",
+      "4": "P40-P47.agc:265"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1180",
+      "4": "P40-P47.agc:323"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1180",
+      "4": "P40-P47.agc:584"
+     },
+     "control": 1,
+     "after_restart": 2
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1219",
+      "4": "P40-P47.agc:108"
+     },
+     "control": 1,
+     "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1219",
+      "4": "P40-P47.agc:265"
+     },
+     "control": 1,
+     "after_restart": 3
+    },
     {
      "setting": {
       "2": "P20-P25.agc:1219",
@@ -242,9 +514,17 @@
      },
      "control": 1,
      "after_restart": 1
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1219",
+      "4": "P40-P47.agc:584"
+     },
+     "control": 1,
+     "after_restart": 2
     }
    ],
-   "note": ""
+   "note": "22 of 36 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -258,13 +538,45 @@
     {
      "setting": {
       "2": "P20-P25.agc:1340",
+      "4": "P40-P47.agc:108"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
+      "4": "P40-P47.agc:323"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
       "4": "P51-P53.agc:632"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
+      "4": "P51-P53.agc:664"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
+      "4": "P51-P53.agc:920"
      },
      "control": 1,
      "after_restart": 0
     }
    ],
-   "note": ""
+   "note": "0 of 5 pairs of settings repeat the work"
   },
   {
    "code": "R3-duplicate",
@@ -278,13 +590,45 @@
     {
      "setting": {
       "2": "P20-P25.agc:1340",
+      "4": "P40-P47.agc:108"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
+      "4": "P40-P47.agc:323"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
       "4": "P51-P53.agc:632"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
+      "4": "P51-P53.agc:664"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "2": "P20-P25.agc:1340",
+      "4": "P51-P53.agc:920"
      },
      "control": 1,
      "after_restart": 0
     }
    ],
-   "note": "delay computed at run time; 3 s used"
+   "note": "delay computed at run time; 3 s used; 0 of 5 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",
@@ -787,13 +1131,109 @@
     {
      "setting": {
       "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:268"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:291"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:297"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:370"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:643"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:669"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:693"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
       "2": "P20-P25.agc:725"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:731"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:786"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:932"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:1180"
+     },
+     "control": 1,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "1": "SERVICER.agc:689",
+      "2": "P20-P25.agc:1219"
      },
      "control": 1,
      "after_restart": 0
     }
    ],
-   "note": ""
+   "note": "0 of 13 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",
@@ -888,7 +1328,7 @@
      "after_restart": 1
     }
    ],
-   "note": ""
+   "note": "0 of 1 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",
@@ -969,7 +1409,7 @@
      "after_restart": 1
     }
    ],
-   "note": "delay read from ZOOMTIME; 3 s preset"
+   "note": "delay read from ZOOMTIME; 3 s preset; 0 of 1 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",
@@ -1016,13 +1456,61 @@
     {
      "setting": {
       "3": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:119",
+      "4": "THE_LUNAR_LANDING.agc:38"
+     },
+     "control": 3,
+     "after_restart": 0
+    },
+    {
+     "setting": {
+      "3": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:119",
       "4": "THE_LUNAR_LANDING.agc:201"
      },
      "control": 3,
      "after_restart": 4
+    },
+    {
+     "setting": {
+      "3": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:119",
+      "4": "SERVICER.agc:297"
+     },
+     "control": 3,
+     "after_restart": 5
+    },
+    {
+     "setting": {
+      "3": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:119",
+      "6": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678"
+     },
+     "control": 3,
+     "after_restart": 5
+    },
+    {
+     "setting": {
+      "4": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:139",
+      "6": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678"
+     },
+     "control": 3,
+     "after_restart": 5
+    },
+    {
+     "setting": {
+      "4": "THE_LUNAR_LANDING.agc:38",
+      "6": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678"
+     },
+     "control": 3,
+     "after_restart": 5
+    },
+    {
+     "setting": {
+      "4": "THE_LUNAR_LANDING.agc:201",
+      "6": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:678"
+     },
+     "control": 3,
+     "after_restart": 5
     }
    ],
-   "note": "delay computed at run time; 3 s used"
+   "note": "delay computed at run time; 3 s used; 6 of 7 pairs of settings repeat the work"
   },
   {
    "code": "R3-unprotected",
@@ -1181,10 +1669,10 @@
  },
  "summary": {
   "R3-unprotected lost": 14,
-  "R3-duplicate once": 3,
+  "R3-duplicate duplicated": 2,
   "R3-duplicate lost": 3,
   "R3-unprotected inconclusive": 1,
-  "R3-duplicate duplicated": 1,
+  "R3-duplicate once": 2,
   "R10-pending lost": 1
  }
 }

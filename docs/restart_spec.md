@@ -121,13 +121,16 @@ hardware restart `GOPROG` → `STARTSUB`; `ENEMA` → `STARTSB1`; `GOPROG2` →
 |---|---|---|---|
 | > 0 | — | job | priority (> 0 `FINDVAC`, < 0 `NOVAC`) |
 | < 0 | < 0 (bit 10) | task | delay, `−GENADR` of a delay word, or −0 = now |
-| < 0 | > 0 | long call | `GENADR` of a two-word delay |
+| < 0 | > 0 | long call | `GENADR` of a two-word delay (2.3's is a constant in the target's fixed bank) |
 
 - Tasks start after delay − (`TIME1` + `TBASEg`) mod 2¹⁴ (≤ 0 → 1 cs); long
   calls after delay − (`TIME2:TIME1` − `LONGBASE`).
 - The relaunch is done by code built in erasable at `GOLOC −1 … +2`
   (`VAC5 +20D`) and entered with `TC GOLOC −1`: **the IR must model code
   executed from erasable.**
+- Reading an indirect delay passes the `BBCON` through `BBANK`, which drops its
+  superbank bits. A timed entry of that form in banks 40–43 would restart in
+  the wrong bank; no build has one.
 - Relaunched work sees erasable memory as it was at the restart.
 
 ## 7. Restart timing (hardware)
@@ -165,14 +168,14 @@ asynchronous sources may also zero the word being accessed.
 
 | ID | Checked by | Result |
 |---|---|---|
-| R0 | emulated PHASCHNG + phase dataflow | 25 cross-bank PHSNAME tears; 5 `2PHSCHNG` TBASE-after-commit windows |
-| R1 | table decode + emulated RESTARTS | all entries consistent |
+| R0 | emulated PHASCHNG + phase dataflow; model checked (z3) and replayed on yaAGC | proved safe when the stored phase changes; 25 cross-bank PHSNAME tears; 5 same-bank tears that restart with the wrong EBANK; 5 `2PHSCHNG` TBASE-after-commit windows |
+| R1 | table decode + emulated RESTARTS; RESTARTS model checked | all entries consistent; every setting relaunched as stored, with the time it had left |
 | R2 | must-write dataflow with callee summaries | 67 candidate sites, 1185 data words (flag words listed apart) |
 | R3 | phase flow (with resolved direct writes and pruned CCS/TS edges), pairwise joint flow, phase guards; cross-checked in Datalog; replayed on yaAGC | 13 unprotected state-changing requests (yaAGC: 12 lost, 1 inconclusive), 1 window (`ENGOFTSK`), 4 duplicates (yaAGC: 2 reproduce) |
 | R4 | emulated STARTSB2 | locks cleared; CH14 keeps only gyro enable (bit 6); LGYRO never re-taken by a restart point |
 | R5 | phase dataflow | no conflict found |
 | R6 | constant delays + relaunched tasks | all within 1..16250 cs; activity duration not checked |
-| R7 | GOJAM injected at every instruction boundary (emulator and yaAGC) | hardware restart converges; POODOO abort lost if hit in its first 27 instructions (same window on yaAGC) |
+| R7 | GOJAM injected at every instruction boundary (emulator and yaAGC); restart path proved never to write the restart table | hardware restart converges; POODOO abort lost if hit in its first 27 instructions (same window on yaAGC) |
 | R8 | engine-command sites | flag always updated first |
 | R9 | emulated writes + direct writers | no negative or inconsistent pairs (12 computed writers unchecked) |
 | R10 | thread contexts + requester walk; replayed on yaAGC | `P40ZOOM` throttle-up not redone by 3.3 (`ZOOM = P40ZOOMA`; on yaAGC `THRUST` stays 0, while Luminary 116+ throttles up); `ENGOFF1` after P12's 4.2 (lost on yaAGC) |

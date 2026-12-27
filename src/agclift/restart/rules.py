@@ -656,12 +656,12 @@ def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict, d
         dup = []
         for i, g1 in enumerate(groups):
             for g2 in groups[i + 1:]:
-                both = [(t1, t2) for t1, t2 in pairs.together(nid, g1, g2)
+                both = [(t1, t2) for t1, t2 in sorted(pairs.together(nid, g1, g2), key=str)
                         if t1 in protecting[g1] and t2 in protecting[g2]
                         and leads_back(t1, g1, {g1: t1, g2: t2}, nid, ev.target)
                         and leads_back(t2, g2, {g1: t1, g2: t2}, nid, ev.target)]
                 if both:
-                    dup.append((g1, g2, both[0]))
+                    dup += [(g1, g2, b) for b in both]
         if dup:
             counts["duplicated"] += 1
             classes[n.loc] = "duplicated"
@@ -673,7 +673,7 @@ def _r3(prog, cfg, sites, flow, pairs, site_relaunch, findings, classes: dict, d
                 f"restart point leads back here, so a restart may request this twice",
                 {"groups": sorted({g for d in dup for g in d[:2]}),
                  "example": [_tok_where(prog, sites, t1), _tok_where(prog, sites, t2)],
-                 "tokens": {g1: t1, g2: t2}}))
+                 "pairs": len(dup), "tokens": [{a: x, b: y} for a, b, (x, y) in dup]}))
         elif len(groups) >= 2:
             counts["protected-separately"] += 1
             classes[n.loc] = "protected-separately"   # several groups protect it, never together

@@ -27,6 +27,13 @@ python3 -m pip install pytest
 (`third_party/virtualagc/yaAGC`, GPL v2, fetched by the same script) into
 `build/agcsim/` on first use. Nothing of yaAGC is committed or distributed.
 
+`agclift model` needs z3 (without it, only that command and its tests are
+unavailable):
+
+```bash
+python3 -m pip install z3-solver
+```
+
 ## Commands
 
 Run from the repo root with `PYTHONPATH=src` (or `pip install -e .`, which
@@ -53,10 +60,16 @@ PYTHONPATH=src python3 -m agclift confirm third_party/virtualagc/Luminary099
 ```
 
 ```bash
+PYTHONPATH=src python3 -m agclift model third_party/virtualagc/Luminary099
+```
+
+```bash
 python3 -m pytest -q
 ```
 
-`confirm` replays the R3, R10 and R7 findings on yaAGC and writes
+`model` proves or refutes contracts of the restart code with z3 and writes
+`reports/<program>_model.md` and `.json`. It takes several minutes;
+`--tears-only` runs just the per-site tear search, in seconds. `confirm` replays the R3, R10 and R7 findings on yaAGC and writes
 `reports/<program>_confirm.md` and `.json`. `restart` writes `reports/<program>_restart.md` and `.json`, and runs the
 Datalog cross-check unless given `--no-datalog`. `datalog` writes the fact
 files and `restart.dl`; with Soufflé installed they also run as
@@ -202,6 +215,25 @@ files and `restart.dl`; with Soufflé installed they also run as
   and its Datalog rule, now count relaunched code that runs the requested
   work's code as protection.
 
+**Milestone 6: bounded model checking with z3** (`src/agclift/smt/`)
+- **Symbolic executor** (`symex.py`). Runs lifted basic code with any word,
+  channel or register unknown, and follows every path z3 finds possible. A
+  limit that is hit is reported as "bound", never as proved.
+- **Contracts** (`checks.py`, M1–M13). The program's own `PHASCHNG`,
+  `2PHSCHNG`, `GOPROG3`, `RESTARTS` and `LONGCALL` run from arbitrary memory
+  against what the spec says they do.
+- **Per-site tears** (`tears.py`). A restart after every single write of every
+  phase change, for each setting the phase flow allows before it. Each
+  `PHSNAME` tear is then performed on yaAGC, next to an untorn control.
+- **Duplicate replays now try every pair.** `confirm` used to replay one pair
+  of settings per R3 duplicate, picked in hash order, so its verdicts could
+  change between runs. It now replays all of them, in a fixed order.
+- **The executors are checked against each other.** Every instruction form is
+  fuzzed, symbolic against emulator and emulator against yaAGC. That found five
+  errors in the emulator, now fixed, none of which changed an earlier result:
+  `DAS` normalised signs, `INCR`/`AUG` did not wrap 37777 to +0, `MASK` and
+  `CCS A` mishandled an overflowed A, and `MP` got signs of zero wrong.
+
 ## Results on Luminary 099
 
 These are from `reports/luminary099_restart.md`; the other four builds have
@@ -265,9 +297,36 @@ their own reports.
     at the call and the first 27 instructions, up to the `DXCH -PHASE4` that
     sets 4.35 (`ALARM_AND_ABORT.agc:166`). That is the static result.
   - **Other builds:** R3 unprotected agrees on 55 requests and is inconclusive
-    on 4; R10 agrees on 5 of 5. Duplicates reproduce in only 8 of 45, so R3's
-    duplicate check over-reports. The abort window matches R7 on all four
+    on 4; R10 agrees on 5 of 5. Duplicates reproduce in only 10 of 45, trying
+    every pair of settings each finding allows, so R3's duplicate check
+    over-reports. The abort window matches R7 on all four
     Luminary builds.
+- **Model checked** (`reports/luminary099_model.md`), for every input:
+  - **Proved.** `PHASCHNG` and `2PHSCHNG` store what their parameter words
+    say. When the stored phase changes, a restart after any single write sees
+    the old setting, the new one, or a pair that alarm 1107 catches (for
+    `2PHSCHNG`, its second group). `GOPROG3` raises 1107 exactly for
+    inconsistent tables and restarts exactly the active groups. `RESTARTS`
+    requests exactly the stored or listed work, and tasks and long calls get
+    the time they had left. `LONGCALL` loses no time. The restart path never
+    writes the restart table, so repeated restarts act like one.
+  - **Refuted, as R0 says.** An update that keeps the same phase value, and
+    the first group of a `2PHSCHNG` that sets `TBASE`, can be torn unseen.
+  - **Other builds.** The same contracts are proved and refuted on all five
+    builds (Comanche 055 has no indirect variable tasks, so M8b is vacuous).
+  - **Per site:** the same 25 cross-bank `PHSNAME` tears as the static check,
+    found independently, and the same 5 late `TBASE` writes.
+  - **New: 5 wrong-`EBANK` tears.** The static check called a tear harmless
+    when both restart points share a bank. But `PHSBB` also holds `EBANK`, so
+    the old restart point can come back with the new one's. In two of the
+    five, relaunched code then uses switched erasable before setting `EBANK`:
+    a restart inside `FAZA`'s phase change can make R61 read its counter
+    `R65CNTR` from the wrong bank, and one inside `INTWAKUP`'s can make the P27
+    clock update work on the wrong words.
+  - **On yaAGC** all 167 `PHSNAME` tears start the predicted code with the
+    predicted `EBANK`, and every untorn control starts the old one. Across all
+    builds 800 of 802 are confirmed; the other 2 are inconclusive, because the
+    untorn control does not start either.
 - **R2.** 67 sites with 1185 candidate data words, down from 77 sites and
   3157 in milestone 2. Another 290 flag-word candidates are listed separately.
 - **R4.** `STARTSB2` clears `IMUCADR`, `OPTCADR`, `RADCADR`, `ATTCADR`,
@@ -314,8 +373,8 @@ their own reports.
   timing or interpreter.
 - **R7 restarts only on instruction boundaries.** The R7 sweep injects
   restarts between instructions, as yaAGC does. Mid-instruction restarts,
-  which the GOJAM pilot showed are possible, are covered only by R0's
-  torn-`PHSNAME` check.
+  which the GOJAM pilot showed are possible, are covered by R0's
+  torn-`PHSNAME` check and, between writes, by the model checks M3–M5.
 - **R6 bound only.** R6 doesn't check how long a T-bit phase stays active.
 - **Replays start from P00.** `confirm` installs the phase table and performs
   the request, but the rest of the program state is that of an idle computer
@@ -323,6 +382,16 @@ their own reports.
   verdict says what the restart logic does with that phase table. It doesn't
   replay a mission: a 2PHSCHNG's other group may run its restart point on
   unset state, as Luminary 210's P40 group 4 does, which loops on restarts.
-- **Not yet done.** Bounded model checking (z3) of the restart model,
-  timing-aware interference, and mid-instruction restarts on the gate-level
+- **Not yet done.** Timing-aware interference, and mid-instruction restarts on the gate-level
   replica are later milestones.
+- **What "proved" covers.** M1–M13 hold for the routines they name, with
+  interrupts inhibited, the clock still during a run, and the assumptions the
+  report lists. In particular:
+  - one restart cuts between writes, and a write is taken as atomic, although
+    the pilot showed a word can also be left as 00000 with bad parity;
+  - elapsed time is known only modulo 163.84 s, so a `TBASE` older than that is
+    still misread (R6).
+
+  Per-site tears depend on the static phase flow for what was set before, and
+  on the source's `EBANK=` for the caller's bank. The search for code that uses
+  a wrong `EBANK` stops at the interpreter.

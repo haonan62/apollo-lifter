@@ -189,12 +189,12 @@ def _install(an, sim: Sim, settings: dict) -> str | None:
     return None
 
 
-def check_request(an, req_loc: int, *, tokens: dict | None = None, then_sites: list[Site] = (),
+def check_request(an, req_loc: int, *, tokens: list[dict] | None = None, then_sites: list[Site] = (),
                   delay_default: float = 3.0) -> RequestCheck:
     """Is the Waitlist/Executive request at req_loc redone after a restart?
 
     For each group setting the static flow says may be in force at the request
-    (mode "each"), or for the given pair of settings (mode "pair", R3
+    (mode "each"), or for each given pair of settings (mode "pair", R3
     duplicates): install it in yaAGC by running its phase change (other groups
     inactive), run the request from the instruction that loads its delay or
     priority, run `then_sites`, and branch: control (resume the idle job, no
@@ -227,7 +227,7 @@ def check_request(an, req_loc: int, *, tokens: dict | None = None, then_sites: l
     elif ev.service in ("waitlist", "twiddle"):
         note.append(f"delay computed at run time; {delay:g} s used")
     if tokens is not None:
-        mode, runs = "pair", [dict(tokens)]
+        mode, runs = "pair", [dict(t) for t in tokens]
     else:
         mode, runs = "each", []
         for g in range(1, 7):
@@ -271,9 +271,12 @@ def check_request(an, req_loc: int, *, tokens: dict | None = None, then_sites: l
     elif not ok:
         verdict = "inconclusive"
     elif mode == "pair":
-        k, base_k = ok[0]["after_restart"], ok[0]["control"]
-        # periodic work (CLOKTASK) runs several times anyway: compare with the control
-        verdict = "duplicated" if k >= 2 and k > base_k else "lost" if k == 0 else "once"
+        # any pair that repeats the work confirms it; periodic work (CLOKTASK) runs
+        # several times anyway, so compare with the control
+        dup = [r for r in ok if r["after_restart"] >= 2 and r["after_restart"] > r["control"]]
+        ok_after = max(r["after_restart"] for r in ok)
+        verdict = "duplicated" if dup else "lost" if ok_after == 0 else "once"
+        note.append(f"{len(dup)} of {len(ok)} pairs of settings repeat the work")
     else:
         verdict = "redone" if any(r["after_restart"] > 0 for r in ok) else "lost"
     return RequestCheck(prog.where(req_loc), what, mode, results, verdict, delay, "; ".join(note))

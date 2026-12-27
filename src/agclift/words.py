@@ -168,6 +168,18 @@ def ccs(w: int) -> tuple[int, int]:
     return 0, (w - 1) & MASK15
 
 
+def ccs16(a: int) -> tuple[int, int]:
+    """CCS on a 16-bit register (A or Q): as `ccs`, on the full 16-bit value."""
+    a &= MASK16
+    if a == 0:
+        return 1, 0
+    if a == MASK16:
+        return 3, 0
+    if a & BIT16:
+        return 2, (~a & MASK16) - 1
+    return 0, a - 1
+
+
 def parity_bit(w: int) -> int:
     """Odd-parity bit for a 15-bit word (the extra rope bit)."""
     return 1 if bin(w & MASK15).count("1") % 2 == 0 else 0

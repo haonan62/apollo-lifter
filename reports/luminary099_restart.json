@@ -1497,20 +1497,163 @@
    "where": "DAP_INTERFACE_SUBROUTINES.agc:98",
    "loc": "20,2134",
    "label": "CALLACCS +1",
-   "message": "NOVAC 1/ACCJOB: groups 2 and 4 can be in force together here (set at P20-P25.agc:937 and P40-P47.agc:276), and each one's restart point leads back here, so a restart may request this twice",
+   "message": "NOVAC 1/ACCJOB: groups 2 and 4 can be in force together here (set at P20-P25.agc:1327 and P40-P47.agc:121), and each one's restart point leads back here, so a restart may request this twice",
    "detail": {
     "groups": [
      2,
      4
     ],
     "example": [
-     "P20-P25.agc:937",
-     "P40-P47.agc:276"
+     "P20-P25.agc:1327",
+     "P40-P47.agc:121"
     ],
-    "tokens": {
-     "2": 68,
-     "4": 121
-    }
+    "pairs": 36,
+    "tokens": [
+     {
+      "2": 49,
+      "4": 119
+     },
+     {
+      "2": 49,
+      "4": 121
+     },
+     {
+      "2": 49,
+      "4": 122
+     },
+     {
+      "2": 49,
+      "4": 127
+     },
+     {
+      "2": 53,
+      "4": 119
+     },
+     {
+      "2": 53,
+      "4": 121
+     },
+     {
+      "2": 53,
+      "4": 122
+     },
+     {
+      "2": 53,
+      "4": 127
+     },
+     {
+      "2": 54,
+      "4": 119
+     },
+     {
+      "2": 54,
+      "4": 121
+     },
+     {
+      "2": 54,
+      "4": 122
+     },
+     {
+      "2": 54,
+      "4": 127
+     },
+     {
+      "2": 55,
+      "4": 119
+     },
+     {
+      "2": 55,
+      "4": 121
+     },
+     {
+      "2": 55,
+      "4": 122
+     },
+     {
+      "2": 55,
+      "4": 127
+     },
+     {
+      "2": 56,
+      "4": 119
+     },
+     {
+      "2": 56,
+      "4": 121
+     },
+     {
+      "2": 56,
+      "4": 122
+     },
+     {
+      "2": 56,
+      "4": 127
+     },
+     {
+      "2": 61,
+      "4": 119
+     },
+     {
+      "2": 61,
+      "4": 121
+     },
+     {
+      "2": 61,
+      "4": 122
+     },
+     {
+      "2": 61,
+      "4": 127
+     },
+     {
+      "2": 68,
+      "4": 119
+     },
+     {
+      "2": 68,
+      "4": 121
+     },
+     {
+      "2": 68,
+      "4": 122
+     },
+     {
+      "2": 68,
+      "4": 127
+     },
+     {
+      "2": 70,
+      "4": 119
+     },
+     {
+      "2": 70,
+      "4": 121
+     },
+     {
+      "2": 70,
+      "4": 122
+     },
+     {
+      "2": 70,
+      "4": 127
+     },
+     {
+      "2": 71,
+      "4": 119
+     },
+     {
+      "2": 71,
+      "4": 121
+     },
+     {
+      "2": 71,
+      "4": 122
+     },
+     {
+      "2": 71,
+      "4": 127
+     }
+    ]
    }
   },
   {
@@ -1520,7 +1663,7 @@
    "where": "ATTITUDE_MANEUVER_ROUTINE.agc:1024",
    "loc": "22,2736",
    "label": "NOGO +4",
-   "message": "WAITLIST GOODMANU: groups 2 and 4 can be in force together here (set at P20-P25.agc:1327 and P51-P53.agc:675), and each one's restart point leads back here, so a restart may request this twice",
+   "message": "WAITLIST GOODMANU: groups 2 and 4 can be in force together here (set at P20-P25.agc:1327 and P40-P47.agc:121), and each one's restart point leads back here, so a restart may request this twice",
    "detail": {
     "groups": [
      2,
@@ -1528,12 +1671,31 @@
     ],
     "example": [
      "P20-P25.agc:1327",
-     "P51-P53.agc:675"
+     "P40-P47.agc:121"
     ],
-    "tokens": {
-     "2": 49,
-     "4": 20
-    }
+    "pairs": 5,
+    "tokens": [
+     {
+      "2": 49,
+      "4": 119
+     },
+     {
+      "2": 49,
+      "4": 122
+     },
+     {
+      "2": 49,
+      "4": 19
+     },
+     {
+      "2": 49,
+      "4": 20
+     },
+     {
+      "2": 49,
+      "4": 25
+     }
+    ]
    }
   },
   {
@@ -1543,7 +1705,7 @@
    "where": "KALCMANU_STEERING.agc:186",
    "loc": "22,3200",
    "label": "MANUCALL +1",
-   "message": "WAITLIST UPDTCALL: groups 2 and 4 can be in force together here (set at P20-P25.agc:1327 and P51-P53.agc:675), and each one's restart point leads back here, so a restart may request this twice",
+   "message": "WAITLIST UPDTCALL: groups 2 and 4 can be in force together here (set at P20-P25.agc:1327 and P40-P47.agc:121), and each one's restart point leads back here, so a restart may request this twice",
    "detail": {
     "groups": [
      2,
@@ -1551,12 +1713,31 @@
     ],
     "example": [
      "P20-P25.agc:1327",
-     "P51-P53.agc:675"
+     "P40-P47.agc:121"
     ],
-    "tokens": {
-     "2": 49,
-     "4": 20
-    }
+    "pairs": 5,
+    "tokens": [
+     {
+      "2": 49,
+      "4": 119
+     },
+     {
+      "2": 49,
+      "4": 122
+     },
+     {
+      "2": 49,
+      "4": 19
+     },
+     {
+      "2": 49,
+      "4": 20
+     },
+     {
+      "2": 49,
+      "4": 25
+     }
+    ]
    }
   },
   {
@@ -1897,7 +2078,7 @@
    "where": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:704",
    "loc": "36,2707",
    "label": "STCLOK3 +18",
-   "message": "TWIDDLE CLOKTASK: groups 3 and 4 can be in force together here (set at LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:129 and THE_LUNAR_LANDING.agc:210), and each one's restart point leads back here, so a restart may request this twice",
+   "message": "TWIDDLE CLOKTASK: groups 3 and 4 can be in force together here (set at LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:129 and THE_LUNAR_LANDING.agc:47), and each one's restart point leads back here, so a restart may request this twice",
    "detail": {
     "groups": [
      3,
@@ -1906,12 +2087,39 @@
     ],
     "example": [
      "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:129",
-     "THE_LUNAR_LANDING.agc:210"
+     "THE_LUNAR_LANDING.agc:47"
     ],
-    "tokens": {
-     "3": 86,
-     "4": 90
-    }
+    "pairs": 7,
+    "tokens": [
+     {
+      "3": 86,
+      "4": 89
+     },
+     {
+      "3": 86,
+      "4": 90
+     },
+     {
+      "3": 86,
+      "4": 98
+     },
+     {
+      "3": 86,
+      "6": 114
+     },
+     {
+      "4": 103,
+      "6": 114
+     },
+     {
+      "4": 89,
+      "6": 114
+     },
+     {
+      "4": 90,
+      "6": 114
+     }
+    ]
    }
   },
   {
